@@ -1,0 +1,52 @@
+{
+  "slug": "moorea-apart",
+  "localidad": "Mar Azul",
+  "alojamiento": "Moorea Apart",
+  "web": "https://apartmoorea.com.ar/",
+  "email": "",
+  "telefono": "(02255) 47 3578",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://apartmoorea.com.ar/",
+    "finalUrl": "https://apartmoorea.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 1137421,
+    "loadMs": 1306,
+    "words": 448,
+    "images": 3,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "(02255) 47 3578",
+      "(011) 15 3059 4206"
+    ],
+    "title": "Apart Moorea en Mar Azul | Alojamiento cerca del mar",
+    "error": null
+  },
+  "puntaje": 15,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "poco_contenido"
+  ]
+}

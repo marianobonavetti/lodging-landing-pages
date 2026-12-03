@@ -1,0 +1,57 @@
+{
+  "slug": "la-empedrada",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "La Empedrada",
+  "web": "https://laempedrada.com.ar/",
+  "email": "",
+  "telefono": "(02255) 45-9570",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://laempedrada.com.ar/",
+    "finalUrl": "https://laempedrada.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 9170403,
+    "loadMs": 4806,
+    "words": 93,
+    "images": 13,
+    "tablesLayout": 0,
+    "emails": [
+      "info@laempedrada.com.ar"
+    ],
+    "phones": [
+      "(02255) 45-9570",
+      "(02255) 15-404412"
+    ],
+    "title": "Complejo de Cabañas La Empedrada – Mar de las Pampas",
+    "error": null
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (9.2 MB, 4.8 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

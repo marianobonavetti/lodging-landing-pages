@@ -1,0 +1,62 @@
+{
+  "slug": "viva-zapata",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Viva Zapata",
+  "web": "https://www.complejovivazapata.com.ar/",
+  "email": "info@complejovivazapata.com.ar",
+  "telefono": "+54 9 2255 625975",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.complejovivazapata.com.ar/",
+    "finalUrl": "https://www.complejovivazapata.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "WebSite X5 (builder de escritorio)"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 20163394,
+    "loadMs": 2385,
+    "words": 96,
+    "images": 13,
+    "tablesLayout": 0,
+    "emails": [
+      "info@complejovivazapata.com.ar"
+    ],
+    "phones": [
+      "+54 9 2255 625975",
+      "(02255) 466495"
+    ],
+    "title": "Complejo Viva Zapata - Mar de las Pampas - Argentina",
+    "error": null
+  },
+  "puntaje": 35,
+  "prioridad": "B",
+  "problemas": [
+    "Tecnología vieja: WebSite X5 (builder de escritorio)",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (20.2 MB, 2.4 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

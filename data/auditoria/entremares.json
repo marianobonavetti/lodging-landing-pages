@@ -1,0 +1,71 @@
+{
+  "slug": "entremares",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Entremares",
+  "web": "http://www.entremares.com.ar",
+  "email": "entremares@gesell.com.ar",
+  "telefono": "02477 15565869",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "http://www.entremares.com.ar",
+    "finalUrl": "http://www.entremares.com.ar/",
+    "https": false,
+    "mobileFriendly": false,
+    "copyrightYear": 2011,
+    "oldTech": [
+      "maquetado con tablas",
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 1649031,
+    "loadMs": 3160,
+    "words": 163,
+    "images": 17,
+    "tablesLayout": 3,
+    "emails": [
+      "entremares@gesell.com.ar"
+    ],
+    "phones": [
+      "02477 15565869"
+    ],
+    "title": "ENTREMARES / CABAï¿½AS Y LOFTS",
+    "error": null
+  },
+  "puntaje": 75,
+  "prioridad": "A",
+  "problemas": [
+    "No se adapta al celular",
+    "Sin HTTPS (el navegador la marca \"No segura\")",
+    "Copyright © 2011: se ve abandonada",
+    "Tecnología vieja: maquetado con tablas, jQuery 1.x",
+    "No tiene botón de WhatsApp",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Diseño pensado primero para el teléfono",
+    "HTTPS incluido",
+    "Contenido y fechas al día",
+    "Página liviana y actual, sin dependencias",
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_celular",
+    "sin_https",
+    "copyright_viejo",
+    "tecnologia_vieja",
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "poco_contenido"
+  ]
+}

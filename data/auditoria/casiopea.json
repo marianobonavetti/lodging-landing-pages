@@ -1,0 +1,54 @@
+{
+  "slug": "casiopea",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Casiopea",
+  "web": "https://casiopeamdpampas.com/",
+  "email": "reservas@casiopeamdpampas.com",
+  "telefono": "02255-478577",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://casiopeamdpampas.com/",
+    "finalUrl": "https://casiopeamdpampas.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": true,
+    "bytes": 3902866,
+    "loadMs": 1460,
+    "words": 668,
+    "images": 2,
+    "tablesLayout": 0,
+    "emails": [
+      "reservas@casiopeamdpampas.com",
+      "info@casiopeamdpampas.com"
+    ],
+    "phones": [
+      "5492255604840",
+      "5492255508641",
+      "02255-478577",
+      "02255-462289"
+    ],
+    "title": "Casiopea Apart Hotel & Spa en Mar de las Pampas | Alojamiento en el bosque",
+    "error": null
+  },
+  "puntaje": 10,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "poco_contenido"
+  ]
+}

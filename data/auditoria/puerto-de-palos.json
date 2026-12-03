@@ -1,0 +1,60 @@
+{
+  "slug": "puerto-de-palos",
+  "localidad": "Mar Azul",
+  "alojamiento": "Puerto de Palos",
+  "web": "https://puertodepalosmarazul.info/",
+  "email": "puertodepalosmarazul@hotmail.com",
+  "telefono": "+54 341 215-3491",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://puertodepalosmarazul.info/",
+    "finalUrl": "https://www.puertodepalosmarazul.info/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 6593516,
+    "loadMs": 2996,
+    "words": 167,
+    "images": 5,
+    "tablesLayout": 0,
+    "emails": [
+      "puertodepalosmarazul@hotmail.com"
+    ],
+    "phones": [
+      "+5493412153491",
+      "+54 3412153491"
+    ],
+    "title": "Cabañas | Puerto de Palos alojamiento en Mar Azul cerca de la playa en el bosque con desayuno limpieza ropa blanca carpa en el balneario",
+    "error": null
+  },
+  "puntaje": 35,
+  "prioridad": "B",
+  "problemas": [
+    "No tiene botón de WhatsApp",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (6.6 MB, 3.0 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

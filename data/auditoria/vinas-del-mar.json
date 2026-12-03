@@ -1,0 +1,52 @@
+{
+  "slug": "vinas-del-mar",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Viñas del Mar",
+  "web": "https://www.vinasdelmar.com.ar/",
+  "email": "info@vinasdelmar.com.ar",
+  "telefono": "011 15-4490-0757",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.vinasdelmar.com.ar/",
+    "finalUrl": "https://vinasdelmar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 3854826,
+    "loadMs": 691,
+    "words": 698,
+    "images": 20,
+    "tablesLayout": 0,
+    "emails": [
+      "info@vinasdelmar.com.ar"
+    ],
+    "phones": [
+      "011 15-4490-0757",
+      "2254 59-5623",
+      "02255 47-4138"
+    ],
+    "title": "Viñas del Mar — Apart & Spa · Las Gaviotas",
+    "error": null
+  },
+  "puntaje": 10,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva"
+  ]
+}

@@ -21,7 +21,7 @@
 
 ## Prospectos
 - [Diagnóstico tanda 1](wiki/prospectos/diagnostico-tanda-1.md): ranking de las 12 prioridad A y propuesta de primera demo.
-Primera lectura manual (49 alojamientos): [costa-2026-12-lectura-inicial.csv](data/relevamiento/costa-2026-12-lectura-inicial.csv). El ranking automático sale en `data/candidatos.csv` con `/auditar`. Páginas de los prioridad A (Entremares tiene ficha completa y demo en `sites/entremares/`):
+Primera lectura manual (49 alojamientos): [costa-2026-12-lectura-inicial.csv](data/relevamiento/costa-2026-12-lectura-inicial.csv). El ranking automático sale en `data/candidatos.csv` con `/auditar` (auditoría 2026-12-03: 49 sitios, A: 3 — Entremares 75, Abuelo Berto 55, Médano 29 55 —, B: 13, C: 33; capturas en `data/auditoria/capturas/`). Páginas de los prioridad A (Entremares tiene ficha completa y demo en `sites/entremares/`):
 - [Entremares](wiki/prospectos/entremares.md): Las Gaviotas, puntaje 10. © 2011; maquetado con tablas; no se adapta al celular; sin HTTPS.
 - [Médano 29](wiki/prospectos/medano-29.md): Las Gaviotas, puntaje 9. Maquetado con tablas; no se adapta al celular; 3 fotos de stock.
 - [Nuevo Día Cabañas](wiki/prospectos/nuevo-dia-cabanas.md): Mar Azul, puntaje 9. © 2016; HTML estático; todo en mayúsculas; poco contenido.

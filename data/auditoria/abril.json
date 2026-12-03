@@ -1,0 +1,54 @@
+{
+  "slug": "abril",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Abril",
+  "web": "https://abrilmardelaspampas.com.ar/",
+  "email": "info@abrilmardelaspampas.com.ar",
+  "telefono": "+54 9 11 3954 2731",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://abrilmardelaspampas.com.ar/",
+    "finalUrl": "https://abrilmardelaspampas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "Mobirise"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": true,
+    "bytes": 32181763,
+    "loadMs": 5997,
+    "words": 80,
+    "images": 91,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [],
+    "title": "ABRIL MAS DE LAS PAMPAS",
+    "error": null
+  },
+  "puntaje": 30,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: Mobirise",
+    "No muestra tarifas",
+    "Pesada o lenta (32.2 MB, 6.0 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

@@ -35,3 +35,18 @@ Escapadas octubre 2026 (3 noches): Loft $240.000, Mediana $270.000, Grande $300.
 
 ## Demo
 Carpeta `sites/entremares/` (index.html + img/). Ver [[plantilla]] y [[mail-diagnostico]].
+
+## Auditoría automática (2026-12-03)
+**75/100 · Prioridad A · puesto 1 de 49.** Ver [[puntaje]].
+
+Lo que vería el dueño:
+- "Desde el celular la página sale chiquita, hay que hacer zoom para leer."
+- "Chrome dice 'No seguro' al lado de la dirección."
+- "Abajo dice Copyright 2011: parece que nadie la toca hace años."
+- "No hay botón de WhatsApp ni precios; el que quiere saber cuánto sale tiene que mandar un mail."
+- "En la pestaña del navegador dice 'CABAï¿½AS' en vez de 'CABAÑAS'."
+
+Mejoras de la landing nueva: diseño para el teléfono primero, HTTPS, WhatsApp fijo con mensaje armado, tarifas o "desde $", formulario con fechas y personas, secciones completas (unidades, servicios, ubicación, galería).
+
+Contacto: entremares@gesell.com.ar · 02477 15565869.
+Capturas: `data/auditoria/capturas/entremares-compu.jpg` y `entremares-celular.jpg`.

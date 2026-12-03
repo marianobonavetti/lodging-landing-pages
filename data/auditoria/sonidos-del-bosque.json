@@ -1,0 +1,52 @@
+{
+  "slug": "sonidos-del-bosque",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Sonidos del Bosque",
+  "web": "https://www.sonidosdelbosque.com.ar/",
+  "email": "info@sonidosdelbosque.com.ar",
+  "telefono": "+54 11 7138-2204",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.sonidosdelbosque.com.ar/",
+    "finalUrl": "https://sonidosdelbosque.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 3709704,
+    "loadMs": 1526,
+    "words": 889,
+    "images": 10,
+    "tablesLayout": 0,
+    "emails": [
+      "info@sonidosdelbosque.com.ar"
+    ],
+    "phones": [
+      "1126412180",
+      "1157024705",
+      "2255 62-9448"
+    ],
+    "title": "Apart Hotel en Mar de las Pampas con spa y piscina | Sonidos del Bosque",
+    "error": null
+  },
+  "puntaje": 10,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva"
+  ]
+}

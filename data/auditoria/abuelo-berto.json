@@ -1,0 +1,68 @@
+{
+  "slug": "abuelo-berto",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Abuelo Berto",
+  "web": "https://www.abueloberto.com.ar/",
+  "email": "reservasabueloberto@gmail.com",
+  "telefono": "(2255) 475970",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.abueloberto.com.ar/",
+    "finalUrl": "https://abueloberto.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "WordPress desactualizado"
+    ],
+    "visibleErrors": [
+      "tiene \"noindex\": no aparece en Google"
+    ],
+    "whatsapp": false,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 28363919,
+    "loadMs": 6933,
+    "words": 598,
+    "images": 224,
+    "tablesLayout": 0,
+    "emails": [
+      "reservasabueloberto@gmail.com"
+    ],
+    "phones": [
+      "2255) 475970",
+      "221) 459-6239",
+      "221) 459-6220"
+    ],
+    "title": "ABUELO BERTO",
+    "error": null
+  },
+  "puntaje": 55,
+  "prioridad": "A",
+  "problemas": [
+    "Tecnología vieja: WordPress desactualizado",
+    "Errores visibles: tiene \"noindex\": no aparece en Google",
+    "No tiene botón de WhatsApp",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (28.4 MB, 6.9 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Textos revisados, sin errores",
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "errores_visibles",
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

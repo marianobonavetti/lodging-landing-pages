@@ -1,0 +1,57 @@
+{
+  "slug": "entre-pinos",
+  "localidad": "Mar Azul",
+  "alojamiento": "Entre Pinos",
+  "web": "https://www.entrepinos.com.ar/",
+  "email": "reservasentrepinos@gmail.com",
+  "telefono": "011 155-002-2086",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.entrepinos.com.ar/",
+    "finalUrl": "https://entrepinos.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 10769250,
+    "loadMs": 4576,
+    "words": 177,
+    "images": 8,
+    "tablesLayout": 0,
+    "emails": [
+      "reservasentrepinos@gmail.com"
+    ],
+    "phones": [
+      "0341 302-1522",
+      "155-002-2086"
+    ],
+    "title": "Entre Pinos Cabañas en Mar Azul – Cabañas en Mar Azul",
+    "error": null
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (10.8 MB, 4.6 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

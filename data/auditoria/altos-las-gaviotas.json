@@ -1,0 +1,56 @@
+{
+  "slug": "altos-las-gaviotas",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Altos las Gaviotas",
+  "web": "https://www.altoslasgaviotas.com.ar/",
+  "email": "info@altoslasgaviotas.com.ar",
+  "telefono": "+54 9 11 6579-3000",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.altoslasgaviotas.com.ar/",
+    "finalUrl": "https://altoslasgaviotas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 4966858,
+    "loadMs": 5400,
+    "words": 85,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "info@altoslasgaviotas.com.ar"
+    ],
+    "phones": [
+      "+54 9 11 6579-3000"
+    ],
+    "title": "Home - Altos Las Gaviotas",
+    "error": null
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (5.0 MB, 5.4 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}
