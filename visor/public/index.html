@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor del workflow</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏖</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="marca"><span class="logo">🏖</span><div><b>Visor del workflow</b><small>Landings para alojamientos</small></div></div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="candidatos" class="activo">Candidatos</button>
+    <button data-tab="ejecuciones">Ejecuciones <span id="nCorriendo" class="contador" hidden></span></button>
+  </nav>
+  <div class="acciones-top">
+    <span id="simulado" class="badge aviso" hidden title="Los agentes son de mentira: no se gasta nada ni se toca ningún archivo">Simulación</span>
+    <form id="formRelevar" class="inline">
+      <input id="zona" placeholder="Zona, ej. Mar Azul" aria-label="Zona a relevar">
+      <button class="sec">🧭 Relevar</button>
+    </form>
+    <button id="btnAuditar" class="sec" title="Mide todas las webs nuevas y ordena data/candidatos.csv">📊 Auditar</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-candidatos" class="tab activo">
+    <div class="filtros">
+      <input id="buscar" type="search" placeholder="Buscar alojamiento, localidad o problema…">
+      <select id="fPrioridad"><option value="">Todas las prioridades</option><option>A</option><option>B</option><option>C</option></select>
+      <select id="fEstado"><option value="">Todos los estados</option></select>
+      <label class="check"><input type="checkbox" id="fDescartados"> Ver descartados</label>
+      <span id="fuenteAviso" class="nota"></span>
+    </div>
+    <div class="tabla-wrap"><table id="tabla">
+      <thead><tr>
+        <th class="c-sel"><input type="checkbox" id="selTodos" aria-label="Elegir todos"></th>
+        <th>Prio</th><th>Puntaje</th><th>Alojamiento</th><th class="c-prob">Problemas</th><th>Estado</th><th>Archivos</th><th>Última ejecución</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div id="vacio" class="vacio" hidden></div>
+    <div id="barraLanzar" class="barra" hidden>
+      <span id="nElegidos"></span>
+      <label>Empezar desde
+        <select id="desde"><option value="auto">Según su estado</option></select>
+      </label>
+      <button id="btnLanzar" class="pri">▶ Lanzar workflow</button>
+    </div>
+  </section>
+
+  <section id="tab-ejecuciones" class="tab">
+    <div class="ejec-layout">
+      <aside id="listaEjec" class="lista-ejec"></aside>
+      <div id="detalleEjec" class="detalle-ejec"><div class="vacio">Elegí una ejecución de la lista, o lanzá una desde Candidatos.</div></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

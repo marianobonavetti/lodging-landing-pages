@@ -25,6 +25,14 @@ Dentro de Claude Code:
 6. `/publicar <slug>` — la sube a `https://<slug>-demo.pages.dev` (Cloudflare Pages, gratis).
 7. `/mail <slug>` — borrador del mail para el dueño (lo mandás vos).
 
+### O con el visor (sin comandos)
+
+```bash
+npm run visor
+```
+
+Abre http://localhost:4321: tabla de candidatos con filtros, elegís varios, tocás **Lanzar workflow** y ves cada uno como una fila de nodos (Construir → Verificar → Tu aprobación → Publicar → Mail) con el registro en vivo. Corren hasta 3 a la vez (`VISOR_PARALELO=5 npm run visor` para más). Si un paso falla, dice qué pasó y qué hacer, y se reintenta desde ese paso. Nada se publica sin tu clic en **Aprobar**. Para probarlo sin gastar nada: `npm run visor -- --simular`.
+
 Ver una landing en local: `npm run preview` y abrir http://localhost:4173/entremares/
 
 ## Publicar gratis (Cloudflare Pages)

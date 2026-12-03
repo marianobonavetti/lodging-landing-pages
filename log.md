@@ -23,3 +23,6 @@ Se copiaron los textos de las 7 secciones de entremares.com.ar y 34 fotos (son d
 
 ## [2026-12-03] decisión | El proceso pasa a un repo con un agente por etapa
 Marian pidió (2026-12-03) subir todo a un repo `lodging-landing-pages` con agentes separados: relevar, CSV de candidatos ordenado por problemas, elección manual, construcción, publicación gratis y un verificador que compare la web vieja con la nueva. Se armaron 6 agentes y 7 comandos en `.claude/`, la plantilla reutilizable `templates/lodging/` (Entremares se regenera igual desde `content.json`), los scripts `audit`, `extract`, `fotos`, `build`, `verify`, `deploy`, y el puntaje 0-100 en [[puntaje]]. Hosting: Cloudflare Pages gratis (Vercel Hobby no permite uso comercial). La verificación de Entremares da 0 errores y 1 aviso (no muestra el segundo mail, entremareslg@gmail.com).
+
+## [2026-12-03] herramienta | Visor del workflow
+Marian pidió (2026-12-03) una web estilo n8n para ver los pasos, elegir candidatos, lanzar varias ejecuciones a la vez y ver errores descriptivos. Se armó `visor/` (`npm run visor`): corre en la Mac, cada paso de agente es `claude -p --agent <agente>` (usa el plan de Claude Code, sin costo extra), publicar pasa por un nodo de aprobación, y el visor es el único que cambia `estado` en `candidatos.csv`. Detalle en [[visor]].
