@@ -14,6 +14,8 @@ export const CONFIG = {
     'Bash(ls *)', 'Bash(mkdir *)', 'Bash(mv *)', 'Bash(cp *)', 'Bash(cat *)', 'Bash(head *)',
     'Bash(tail *)', 'Bash(wc *)', 'Bash(file *)', 'Bash(find *)', 'Bash(grep *)', 'Bash(sips *)', 'Bash(curl *)',
   ],
+  // Después de cada paso que sale bien, commitear sus archivos y hacer push (VISOR_GIT=0 lo apaga).
+  git: process.env.VISOR_GIT !== '0',
   // Tope de vueltas por agente, para que uno trabado no consuma el plan entero.
   maxTurnos: +(process.env.VISOR_MAX_TURNOS || 80),
 };

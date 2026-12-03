@@ -16,7 +16,7 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 | 6. Publicar | `/publicar <slug>` | `publicador` | landing verificada | `https://<slug>-demo.pages.dev` (Cloudflare Pages, gratis, noindex) |
 | 7. Contactar | `/mail <slug>` | `redactor` | diagnóstico + demo | borrador en `data/prospectos/<slug>/mail.md` |
 
-**Visor:** `npm run visor` abre una web local (http://localhost:4321) para elegir candidatos, lanzar estos pasos en paralelo, aprobar publicaciones y ver errores por paso. Ver [[visor]] (`wiki/herramientas/visor.md`).
+**Visor:** `npm run visor` abre una web local (http://localhost:4321) para elegir candidatos, lanzar estos pasos en paralelo, aprobar publicaciones y ver errores por paso. Cada paso que sale bien se commitea y se sube solo a la rama actual (`visor/git.mjs`, `VISOR_GIT=0` lo apaga). Ver [[visor]] (`wiki/herramientas/visor.md`).
 
 La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Mail enviado → Respondió / Vendido / Descartado`.
 
@@ -45,7 +45,7 @@ Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de
 - `data/prospectos/<slug>/` — `source.json`, `fotos-originales/`, `content.json`, `verificacion.md`, `mail.md`.
 - `sites/<slug>/` — la landing lista para subir (`index.html`, `img/`, `_headers`).
 - `data/ejecuciones/` — historial del visor (fuera de git).
-- `visor/` — visor local: `server.mjs`, `motor.mjs` (cola y paralelo), `workflow.mjs` (pasos), `errores.mjs`, `public/`.
+- `visor/` — visor local: `server.mjs`, `motor.mjs` (cola y paralelo), `workflow.mjs` (pasos), `errores.mjs`, `git.mjs` (commit + push por paso), `public/`.
 - `templates/lodging/` — plantilla (`render.mjs`, `styles.css`, `icons.mjs`, esquema en `README.md`).
 
 ## Conocimiento: LLM Wiki (patrón de Karpathy)

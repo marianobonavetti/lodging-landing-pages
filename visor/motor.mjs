@@ -7,6 +7,7 @@ import { ROOT, parseCSV, toCSV } from '../scripts/lib/util.mjs';
 import { CONFIG } from './config.mjs';
 import { PASOS_PROSPECTO, TAREAS, REGLAS_VISOR } from './workflow.mjs';
 import { explicar } from './errores.mjs';
+import { sincronizar } from './git.mjs';
 
 export const eventos = new EventEmitter();
 const DIR = join(ROOT, 'data/ejecuciones');
@@ -229,6 +230,11 @@ function correr(e) {
         try { await actualizarCandidato(e.slug, cambios); logPaso(e, p, 'info', `candidatos.csv → estado "${def.estadoAlTerminar}"`); }
         catch (err) { logPaso(e, p, 'err', 'No pude actualizar candidatos.csv: ' + err.message); }
       }
+    }
+    if (p.estado === 'ok' && CONFIG.git && !simular && def.sincronizar) {
+      const rutas = [...def.sincronizar(e.slug), 'data/candidatos.csv', 'log.md', 'index.md'];
+      const msg = e.tipo === 'prospecto' ? `${def.nombre}: ${e.slug} (visor)` : `${e.titulo} (visor)`;
+      await sincronizar(rutas, msg, (tipo, t) => logPaso(e, p, tipo, t));
     }
     finalizar(e);
   });
