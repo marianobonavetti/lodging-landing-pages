@@ -1,0 +1,25 @@
+# Bitácora
+
+## [2026-12-03] setup | Estructura inicial del LLM Wiki
+Se crearon el esquema (`CLAUDE.md`), `index.md`, `log.md` y las carpetas `raw/`, `wiki/` y `site/`. Falta la primera fuente sobre el producto.
+
+## [2026-12-03] ingest | Idea del proyecto de Marian
+El proyecto no es una landing propia sino un servicio: detectar webs viejas de alojamientos de la costa, rehacerlas como demo y venderlas por mail. Se reorganizaron las categorías y se crearon visión, pipeline, criterios, zona inicial, mail y preguntas abiertas.
+
+## [2026-12-03] ingest | Relevamiento de skills existentes
+Ninguna skill pública cubre el flujo completo. Sirven homepage-audit y page-cro para diagnosticar, website-refactor como referencia para regenerar y cold-email para el contacto.
+
+## [2026-12-03] decisión | Arranca la etapa 1 (relevamiento)
+Marian aprobó empezar por el relevamiento. Prioridad: webs más antiguas o casi vacías primero; las que tienen reserva online se evalúan pero van después.
+
+## [2026-12-03] ingest | Relevamiento de Mar de las Pampas, Mar Azul y Las Gaviotas
+49 webs propias leídas y puntuadas. 12 quedan en prioridad A (las más viejas), 9 en B, 12 en C y 16 modernas. Planilla en `relevamiento-costa-2026-12.csv`, páginas de prospectos A creadas, zona y criterios actualizados. Quedan ~70 webs de los directorios sin leer y 11 que no cargaron.
+
+## [2026-12-03] diagnóstico | Tanda 1: 12 webs prioridad A
+Revisadas en celular y computadora con capturas (`raw/assets/capturas/`), peso y tiempo de carga. 7 siguen en prioridad A; Médano 29, Montyamar, Casabosque, Altos las Gaviotas y Cucalambe bajan a B. Propuesta de primera demo: Entremares, Ayres de Mar, Abuelo Berto (suplente Viva Zapata). Ver `wiki/prospectos/diagnostico-tanda-1.md`.
+
+## [2026-12-03] build | Primera demo: Entremares
+Se copiaron los textos de las 7 secciones de entremares.com.ar y 34 fotos (son de 375 px con marca de agua: se recortaron y agrandaron). Landing nueva en `site/entremares/` (zip en `site/entremares-demo.zip`), capturas y antes/después en `site/entremares-previews/`. Plantilla documentada en `wiki/plantilla/landing-alojamiento.md`. Pendiente: confirmar tarifas 2027 con el cliente. Marian decidió (2026-12-03) no publicarla todavía: queda como archivo.
+
+## [2026-12-03] decisión | El proceso pasa a un repo con un agente por etapa
+Marian pidió (2026-12-03) subir todo a un repo `lodging-landing-pages` con agentes separados: relevar, CSV de candidatos ordenado por problemas, elección manual, construcción, publicación gratis y un verificador que compare la web vieja con la nueva. Se armaron 6 agentes y 7 comandos en `.claude/`, la plantilla reutilizable `templates/lodging/` (Entremares se regenera igual desde `content.json`), los scripts `audit`, `extract`, `fotos`, `build`, `verify`, `deploy`, y el puntaje 0-100 en [[puntaje]]. Hosting: Cloudflare Pages gratis (Vercel Hobby no permite uso comercial). La verificación de Entremares da 0 errores y 1 aviso (no muestra el segundo mail, entremareslg@gmail.com).

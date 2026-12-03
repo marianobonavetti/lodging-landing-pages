@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entremares · Cabañas y Lofts en Las Gaviotas, a 150 m del mar</title>
+<meta name="description" content="Cabañas y lofts con desayuno, piscina climatizada y servicio de playa en Las Gaviotas (Villa Gesell), entre el mar y el bosque. Consultá disponibilidad por WhatsApp.">
+<!-- DEMO: quitar noindex al publicar en el dominio del cliente -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Entremares · Cabañas y Lofts en Las Gaviotas">
+<meta property="og:description" content="A 150 m de la playa, entre el mar y el bosque. Desayuno, piscina climatizada y servicio de playa.">
+<meta property="og:image" content="img/fotos-3.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f3b4c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Entremares Cabañas & Lofts",
+  "description": "Cabañas y lofts con desayuno, piscina climatizada y servicio de playa en Las Gaviotas (Villa Gesell), entre el mar y el bosque. Consultá disponibilidad por WhatsApp.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mar del Plata y Calle 30",
+    "addressLocality": "Las Gaviotas, Villa Gesell",
+    "addressRegion": "Buenos Aires",
+    "addressCountry": "AR"
+  },
+  "telephone": "+54 9 2477 56-5869",
+  "email": "entremares@gesell.com.ar",
+  "image": "img/fotos-3.webp"
+}
+</script>
+<style>
+:root{
+  --ink:#10232b; --muted:#5a6b72; --sea:#0f3b4c; --sea-2:#1d6178; --foam:#e8f1f2;
+  --sand:#f6f1e7; --sand-2:#ece3d2; --pine:#2f5d46; --sun:#e9a23b; --wa:#1fa855;
+  --card:#ffffff; --line:#e3e0d8; --radius:18px; --shadow:0 10px 30px rgba(16,35,43,.08);
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+h3{font-size:1.35rem}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sea-2);margin:0 0 .7rem}
+.lead{font-size:1.12rem;color:var(--muted);max-width:60ch}
+section{padding:clamp(64px,9vw,112px) 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:600 1rem/1 var(--sans);padding:15px 22px;border-radius:999px;text-decoration:none;border:1.5px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-ghost{border-color:currentColor;color:var(--sea)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* demo ribbon */
+.demo{background:var(--ink);color:#d7e4e7;font-size:.8rem;text-align:center;padding:7px 12px}
+.demo b{color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(246,241,231,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{font-family:var(--serif);font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+.brand small{display:block;font:500 .66rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.menu{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.94rem;font-weight:500}
+.menu a{text-decoration:none;color:var(--ink);opacity:.82}
+.menu a:hover{opacity:1}
+.nav .btn{padding:11px 18px;font-size:.92rem}
+@media (max-width:900px){.menu{display:none}}
+
+/* hero */
+.hero{padding:clamp(36px,6vw,72px) 0 clamp(56px,8vw,96px)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+.hero h1 em{font-style:italic;color:var(--sea-2)}
+.hero .lead{margin:1.2rem 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:.86rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+.chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr;gap:12px;aspect-ratio:1/.92}
+.mosaic figure{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.mosaic figure:first-child{grid-column:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 14px;font-size:.84rem;line-height:1.3;box-shadow:var(--shadow)}
+.badge strong{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--sea)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.mosaic{aspect-ratio:4/3.3}}
+
+/* facts strip */
+.facts{background:var(--sea);color:#e6f0f2;padding:30px 0}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.facts li{display:flex;gap:12px;align-items:center;font-size:.93rem;line-height:1.3}
+.facts svg{width:30px;height:30px;flex:none;stroke:#9fd0db}
+.facts b{display:block;color:#fff;font-weight:600}
+@media (max-width:980px){.facts ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.facts ul{grid-template-columns:1fr}}
+
+/* units */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.unit{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;position:relative}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:-22px;position:relative;z-index:2;height:22px;align-items:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}
+.dots i.on{background:#fff}
+.unit-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pax{font-size:.8rem;font-weight:600;color:var(--pine);background:#e5efe8;border-radius:999px;padding:4px 10px;align-self:flex-start}
+.unit ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.unit .btn{margin-top:auto;justify-content:center;padding:12px 16px;font-size:.92rem}
+@media (max-width:1050px){.units{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.units{grid-template-columns:1fr}}
+
+/* rates */
+.rates{background:var(--foam)}
+.rates-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.price-cards{display:grid;gap:12px}
+.price{background:#fff;border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;box-shadow:var(--shadow)}
+.price span{color:var(--muted);font-size:.9rem;display:block}
+.price strong{font-family:var(--serif);font-size:1.6rem;color:var(--sea);white-space:nowrap}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--sun);color:#2a1d05;font-weight:600;border-radius:999px;padding:8px 14px;font-size:.9rem;margin-top:18px}
+@media (max-width:900px){.rates-grid{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.svc div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.svc svg{width:28px;height:28px;stroke:var(--sea-2);margin-bottom:10px}
+.svc h3{font-family:var(--sans);font-size:1rem;font-weight:600;margin-bottom:4px}
+.svc p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+@media (max-width:980px){.svc{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.svc{grid-template-columns:1fr}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px;margin-top:36px}
+.gallery button{all:unset;cursor:zoom-in;border-radius:14px;overflow:hidden;position:relative}
+.gallery button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery .w{grid-column:span 2}.gallery .t{grid-row:span 2}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(16,35,43,.7);color:#fff;font-size:.78rem;padding:4px 9px;border-radius:999px}
+@media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}}
+
+/* location */
+.loc{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:stretch}
+.dist{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dist li{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.dist b{font-family:var(--serif);font-size:1.4rem;color:var(--sea);display:block;line-height:1.1}
+.dist span{font-size:.86rem;color:var(--muted)}
+.map{border-radius:var(--radius);overflow:hidden;min-height:380px;box-shadow:var(--shadow);background:#dfe7e8}
+.map iframe{width:100%;height:100%;min-height:380px;border:0}
+@media (max-width:900px){.loc{grid-template-columns:1fr}}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.act{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.act img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.act div{padding:18px 20px}
+.act p{margin:.4rem 0 0;color:var(--muted);font-size:.92rem}
+@media (max-width:900px){.acts{grid-template-columns:1fr}}
+
+/* trust + contact */
+.contact{background:var(--sea);color:#e6f0f2}
+.contact h2{color:#fff}
+.contact .eyebrow{color:#9fd0db}
+.contact .lead{color:#c3d8dd}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.form{background:#fff;color:var(--ink);border-radius:var(--radius);padding:28px;display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.form h3{font-size:1.4rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.82rem;font-weight:600;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;background:#fbfaf7;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sea-2);background:#fff}
+.form .btn{justify-content:center;width:100%;border:0;cursor:pointer}
+.ways{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.ways a{display:flex;gap:14px;align-items:center;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.ways a:hover{background:rgba(255,255,255,.12)}
+.ways svg{width:22px;height:22px;stroke:#9fd0db;flex:none}
+.ways small{display:block;color:#9fb8be;font-size:.78rem}
+.trust{margin-top:26px;border-left:3px solid var(--sun);padding:4px 0 4px 16px;color:#d9e7ea;font-size:.95rem}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+footer{background:#0b2a36;color:#9fb8be;font-size:.86rem;padding:28px 0 96px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* floating whatsapp + mobile bar */
+.fab{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px rgba(31,168,85,.45)}
+.fab svg{width:32px;height:32px}
+.mbar{display:none}
+@media (max-width:640px){
+  .fab{display:none}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .mbar .btn{flex:1;justify-content:center;padding:13px 10px;font-size:.95rem}
+}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1000px,94vw)}
+dialog::backdrop{background:rgba(8,20,26,.88)}
+dialog img{border-radius:12px;max-height:82vh;width:auto;margin:auto}
+dialog p{color:#fff;text-align:center;margin:12px 0 0;font-size:.95rem}
+dialog .x{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+
+</style>
+</head>
+<body>
+<div class="demo"><b>Propuesta de rediseño</b> · Vista previa armada con el contenido actual de entremares.com.ar</div>
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Entremares, inicio">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--sea)"/><circle cx="20" cy="15" r="5" fill="var(--sun)"/><path d="M7 25c4-3 9-3 13 0s9 3 13 0" stroke="#9fd0db" stroke-width="2.4" stroke-linecap="round"/><path d="M9 30c3.5-2 7.5-2 11 0s7.5 2 11 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
+      <div><span>Entremares</span><small>Cabañas &amp; Lofts</small></div>
+    </a>
+    <ul class="menu"><li><a href="#alojamientos">Alojamientos</a></li><li><a href="#tarifas">Tarifas</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#galeria">Galería</a></li><li><a href="#ubicacion">Ubicación</a></li><li><a href="#contacto">Contacto</a></li></ul>
+    <a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="eyebrow">Las Gaviotas · Villa Gesell</p>
+      <h1>Entre el mar y el bosque, <em>a 150 metros de la playa</em></h1>
+      <p class="lead">Cabañas y lofts amplios en un predio parquizado de 3.150 m², con desayuno, piscina climatizada y servicio de playa. Para desconectarse de verdad, a pasos de Mar Azul y Mar de las Pampas.</p>
+      <div class="cta">
+        <a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar disponibilidad</a>
+        <a class="btn btn-ghost" href="#alojamientos">Ver alojamientos</a>
+      </div>
+      <ul class="chips"><li>Desayuno incluido</li><li>Piscina climatizada</li><li>Mucama y ropa blanca</li><li>Wi-Fi gratis</li><li>Hasta 4 cuotas sin interés</li></ul>
+    </div>
+    <div class="mosaic reveal">
+      <figure><img src="img/fotos-3.webp" alt="Cabañas y piscina del complejo entre la arboleda" fetchpriority="high"><div class="badge"><strong>150 m</strong>de la playa</div></figure>
+      <figure><img src="img/fotos-4.webp" alt="Piscina con deck y reposeras"></figure>
+      <figure><img src="img/fotos-1.webp" alt="Playa amplia de Las Gaviotas"></figure>
+    </div>
+  </div>
+</section>
+<div class="facts"><div class="wrap"><ul>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5 0"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5 0"/><circle cx="17" cy="7" r="3"/></svg><span><b>150 m del mar</b>Bajada a la playa a pie</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg><span><b>3.150 m² de parque</b>En pleno bosque</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg><span><b>Desayuno completo</b>Servido en tu unidad</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><path d="M7 15V5a2 2 0 0 1 4 0M13 15V5a2 2 0 0 1 4 0M7 9h6M7 12h6"/></svg><span><b>Piscina climatizada</b>De noviembre a Semana Santa</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span><b>Hasta 4 cuotas</b>Fijas y sin interés</span></li>
+</ul></div></div>
+<section id="alojamientos">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Alojamientos</p><h2>Elegí tu lugar</h2></div>
+      <p class="lead">Lofts de 35 m² para parejas y cabañas dúplex para familias. Todas con cocina equipada, deck con parrilla propia, calefacción y cochera cubierta.</p>
+    </div>
+    <div class="units">
+      <article class="unit reveal">
+        <div class="slides"><img src="img/cabanias-4.webp" alt="Loft Premium, vista general" loading="lazy"><img src="img/cabanias-6.webp" alt="Loft Premium, hidromasaje doble" loading="lazy"><img src="img/cabanias-3.webp" alt="Loft Premium, comedor y futón" loading="lazy"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="unit-body">
+          <span class="pax">2 a 3 personas</span>
+          <h3>Loft Premium</h3>
+          <ul><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con hidromasaje doble</li><li>Comedor y cocina</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Premium." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Premium." target="_blank" rel="noopener">Consultar este loft</a>
+        </div>
+      </article>
+      <article class="unit reveal">
+        <div class="slides"><img src="img/cabanias-9.webp" alt="Loft Standard, cama matrimonial" loading="lazy"><img src="img/cabanias-10.webp" alt="Loft Standard, deck en planta alta" loading="lazy"><img src="img/cabanias-12.webp" alt="Loft Standard, baño con bañera" loading="lazy"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="unit-body">
+          <span class="pax">2 a 3 personas</span>
+          <h3>Loft Standard</h3>
+          <ul><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con bañera</li><li>Deck propio en planta alta</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Standard." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Standard." target="_blank" rel="noopener">Consultar este loft</a>
+        </div>
+      </article>
+      <article class="unit reveal">
+        <div class="slides"><img src="img/cabanias-13.webp" alt="Cabaña mediana, frente" loading="lazy"><img src="img/cabanias-14.webp" alt="Cabaña mediana, dormitorio matrimonial" loading="lazy"><img src="img/cabanias-15.webp" alt="Cabaña mediana, comedor y cocina" loading="lazy"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="unit-body">
+          <span class="pax">3 a 4 personas</span>
+          <h3>Cabaña Mediana</h3>
+          <ul><li>Dúplex con dormitorio en planta alta que balconea al estar</li><li>Estar con sillón cama marinera</li><li>Baño con bañera y antebaño</li><li>Comedor y cocina</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Mediana." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Mediana." target="_blank" rel="noopener">Consultar esta cabaña</a>
+        </div>
+      </article>
+      <article class="unit reveal">
+        <div class="slides"><img src="img/cabanias-25.webp" alt="Cabaña grande, vista lateral" loading="lazy"><img src="img/cabanias-27.webp" alt="Cabaña grande, dormitorio principal" loading="lazy"><img src="img/cabanias-26.webp" alt="Cabaña grande, estar comedor" loading="lazy"><img src="img/cabanias-23.webp" alt="Cabaña grande, cocina" loading="lazy"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="unit-body">
+          <span class="pax">5 a 6 personas</span>
+          <h3>Cabaña Grande</h3>
+          <ul><li>Dúplex con dos dormitorios con placard</li><li>Matrimonial + cama de una plaza y cucheta</li><li>Baño con bañera, antebaño y toilette</li><li>Estar, comedor y cocina</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Grande." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Grande." target="_blank" rel="noopener">Consultar esta cabaña</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="tarifas" class="rates">
+  <div class="wrap rates-grid">
+    <div class="reveal">
+      <p class="eyebrow">Tarifas</p>
+      <h2>Escapadas de 3 noches</h2>
+      <p class="lead" style="margin-top:1rem">Cuatro días de descanso con mucama, ropa blanca, cochera cubierta y servicio de playa incluidos. Ya están las tarifas de la temporada 2027: pedilas por WhatsApp y reservá con tiempo.</p>
+      <span class="pill">Hasta 4 cuotas fijas sin interés</span>
+    </div>
+    <div class="reveal">
+      <div class="price-cards">
+        <div class="price"><div><h3>Loft</h3><span>Monoambiente · 2 a 3 personas</span></div><strong>$240.000</strong></div>
+        <div class="price"><div><h3>Cabaña Mediana</h3><span>1 dormitorio · hasta 4 personas</span></div><strong>$270.000</strong></div>
+        <div class="price"><div><h3>Cabaña Grande</h3><span>2 dormitorios · 5 a 6 personas</span></div><strong>$300.000</strong></div>
+      </div>
+      <p class="note">Valores por las 3 noches, publicados para escapadas de octubre de 2026. Consultá tarifas vigentes y de temporada.</p>
+    </div>
+  </div>
+</section>
+<section id="servicios">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Servicios</p><h2>Todo resuelto, para que solo descanses</h2></div></div>
+    <div class="svc">
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg><h3>Desayuno completo</h3><p>Servido en cada cabaña y loft.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"/><path d="M7 15V5a2 2 0 0 1 4 0M13 15V5a2 2 0 0 1 4 0M7 9h6M7 12h6"/></svg><h3>Piscina climatizada</h3><p>Climatización ecológica, solárium, sector para chicos, reposeras y toallones.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v9"/></svg><h3>Servicio de playa</h3><p>Reposeras y sombrillas. En temporada, servicio de playa y asistencia médica.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3z"/><path d="M3 12h18M8 7v10"/></svg><h3>Mucama y ropa blanca</h3><p>Limpieza diaria y blanquería incluidas.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14l-1 9H6z"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/><path d="M12 3v1"/></svg><h3>Parrilla individual</h3><p>Deck con parrilla propia, mesas y sillas en cada unidad.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M7 20v-5h10v5"/></svg><h3>Cochera cubierta</h3><p>Cobertizo techado para autos y cuatriciclos dentro del predio.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21a6 6 0 0 1 12 0"/></svg><h3>Bebés sin costo</h3><p>Cuna, ropa blanca, silla para comer e iglú para la playa.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Seguridad</h3><p>Alarmas monitoreadas, cofre en cada unidad y sereno nocturno en temporada.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg><h3>Wi-Fi gratis</h3><p>Además TV por cable y equipo de música.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M8 6h.01M8 13v3"/></svg><h3>Cocina equipada</h3><p>Horno, microondas, heladera con freezer, cafetera, juguera, tostadora y plancha.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg><h3>Calefacción</h3><p>Calefacción por tiro balanceado en cada ambiente.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l4-3 4 3v12M12 21V12l4-3 4 3v9"/><path d="M2 21h20"/></svg><h3>Juegos para chicos</h3><p>Plaza de juegos dentro del parque.</p></div>
+    </div>
+  </div>
+</section>
+<section id="galeria" style="background:#fff">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><p class="eyebrow">Galería</p><h2>El complejo y su entorno</h2></div>
+      <p class="lead">Tocá cualquier foto para verla más grande.</p>
+    </div>
+    <div class="gallery">
+      <button class="w t" data-cap="Cabañas grandes vistas desde la piscina"><img src="img/cabanias-22.webp" alt="Cabañas grandes vistas desde la piscina" loading="lazy"><figcaption>El complejo</figcaption></button>
+      <button data-cap="Piscina de noche"><img src="img/fotos-6.webp" alt="Piscina iluminada de noche" loading="lazy"></button>
+      <button data-cap="Desayuno servido en las cabañas y lofts"><img src="img/servicios-1.webp" alt="Desayuno servido" loading="lazy"></button>
+      <button data-cap="Esquina de Calle 30 y Mar del Plata"><img src="img/fotos-31.webp" alt="Esquina del complejo en Las Gaviotas" loading="lazy"></button>
+      <button data-cap="Servicio de playa en temporada"><img src="img/servicios-3.webp" alt="Sombrilla y reposeras en la playa" loading="lazy"></button>
+      <button class="w" data-cap="Bosque de pinos en Mar Azul"><img src="img/fotos-33.webp" alt="Bosque de pinos" loading="lazy"><figcaption>Bosque de pinos</figcaption></button>
+      <button data-cap="Parque con acacias y cortaderas"><img src="img/fotos-35.webp" alt="Parque del complejo" loading="lazy"></button>
+      <button data-cap="Parrilla individual"><img src="img/servicios-8.webp" alt="Parrilla individual" loading="lazy"></button>
+      <button class="w" data-cap="Atardecer en la playa"><img src="img/fotos-18.webp" alt="Atardecer en la playa" loading="lazy"><figcaption>Atardecer en la playa</figcaption></button>
+      <button data-cap="Playa Las Gaviotas"><img src="img/fotos-11.webp" alt="Sombrillas en la playa de Las Gaviotas" loading="lazy"></button>
+      <button data-cap="Juegos para chicos"><img src="img/servicios-5.webp" alt="Plaza de juegos" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+<section id="ubicacion">
+  <div class="wrap loc">
+    <div class="reveal">
+      <p class="eyebrow">Ubicación</p>
+      <h2>Mar del Plata y Calle 30, Las Gaviotas</h2>
+      <p class="lead" style="margin-top:1rem">Un rincón tranquilo de bosque para salir a caminar o a cabalgar, entre Mar Azul y Mar de las Pampas.</p>
+      <ul class="dist"><li><b>150 m</b><span>de la playa</span></li><li><b>400 m</b><span>del centro comercial de Mar Azul</span></li><li><b>800 m</b><span>de los paseos de Mar de las Pampas</span></li><li><b>7 km</b><span>de Villa Gesell</span></li><li><b>360 km</b><span>de Buenos Aires</span></li><li><b>90 km</b><span>de Mar del Plata</span></li></ul>
+    </div>
+    <div class="map reveal">
+      <iframe title="Mapa de Entremares" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mar%20del%20Plata%20y%20Calle%2030%2C%20Las%20Gaviotas%2C%20Buenos%20Aires%2C%20Argentina&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><div><p class="eyebrow">Qué hacer</p><h2>Mucho más que playa</h2></div><p class="lead">En la administración te ayudamos a organizar y reservar cualquier salida.</p></div>
+    <div class="acts">
+      <div class="act reveal"><img src="img/fotos-19.webp" alt="Cuatriciclo frente a las cabañas" loading="lazy"><div><h3>Cuatriciclos y cabalgatas</h3><p>Alquiler de cuatriciclos y caminatas por el bosque y los médanos.</p></div></div>
+      <div class="act reveal"><img src="img/actividades-3.webp" alt="Pesca en la orilla" loading="lazy"><div><h3>Pesca, golf y tenis</h3><p>Pesca desde la playa o embarcada. Golf y tenis en el Villa Gesell Golf Club.</p></div></div>
+      <div class="act reveal"><img src="img/actividades-10.webp" alt="Faro" loading="lazy"><div><h3>Paseos para toda la familia</h3><p>Mundo Marino a 110 km y el Aquarium de Mar del Plata a 90 km.</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="contacto" class="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Reservas y consultas</p>
+      <h2>Escribinos y te respondemos al toque</h2>
+      <p class="lead" style="margin-top:1rem">Contanos fechas y cuántos son, y te pasamos disponibilidad y tarifa. Atención directa de los dueños, todos los días.</p>
+      <ul class="ways">
+        <li><a class=" wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12Z"/></svg><span>WhatsApp<small>+54 9 2477 56-5869</small></span></a></li>
+        <li><a href="tel:+5492477565869"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Teléfono, las 24 h<small>02477 15-565869</small></span></a></li>
+        <li><a href="mailto:entremares@gesell.com.ar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>entremares@gesell.com.ar</small></span></a></li>
+      </ul>
+      <p class="trust"><b>Reservá solo por nuestros canales oficiales.</b> Te atienden directamente María Cobarrubia o Gustavo Castells. No trabajamos con intermediarios.</p>
+    </div>
+    <form class="form reveal" id="consulta" novalidate>
+      <h3>Consultá disponibilidad</h3>
+      <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+      <div class="row">
+        <label>Llegada<input type="date" name="llegada"></label>
+        <label>Salida<input type="date" name="salida"></label>
+      </div>
+      <div class="row">
+        <label>Personas<select name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <label>Alojamiento<select name="unidad"><option>Me da igual</option><option>Loft Premium</option><option>Loft Standard</option><option>Cabaña Mediana</option><option>Cabaña Grande</option></select></label>
+      </div>
+      <label>Comentarios<textarea name="comentarios" rows="3" placeholder="¿Viajás con chicos o mascotas? ¿Algo que debamos saber?"></textarea></label>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Enviar consulta por WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© Entremares Cabañas &amp; Lofts · Mar del Plata y Calle 30, Las Gaviotas, Villa Gesell</span>
+    <span>Tel. 02477 15-565869 · entremares@gesell.com.ar</span>
+  </div>
+</footer>
+<a class="fab wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg></a>
+<div class="mbar">
+  <a class="btn btn-ghost" href="tel:+5492477565869">Llamar</a>
+  <a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<dialog id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p></dialog>
+<script>
+const WA = "5492477565869";
+const NOMBRE = "Entremares";
+const waUrl = msg => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+if (WA) document.querySelectorAll(".wa-link").forEach(a => { a.href = waUrl(a.dataset.msg || "Hola!"); a.target = "_blank"; a.rel = "noopener"; });
+const form = document.getElementById("consulta");
+if (form) form.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const fmt = d => d ? d.split("-").reverse().join("/") : "a definir";
+  const msg = "Hola! Soy " + (f.get("nombre") || "—") + ". Quería consultar disponibilidad en " + NOMBRE + ":\n" +
+    "• Llegada: " + fmt(f.get("llegada")) + "\n• Salida: " + fmt(f.get("salida")) + "\n" +
+    "• Personas: " + f.get("personas") + "\n• Alojamiento: " + f.get("unidad") +
+    (f.get("comentarios") ? "\n• Comentarios: " + f.get("comentarios") : "");
+  window.open(waUrl(msg), "_blank", "noopener");
+});
+document.querySelectorAll(".unit").forEach(u => {
+  const s = u.querySelector(".slides"), dots = [...u.querySelectorAll(".dots i")];
+  s.addEventListener("scroll", () => { const i = Math.round(s.scrollLeft / s.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, { passive: true });
+});
+const lb = document.getElementById("lb");
+const openLb = (src, cap) => { lb.querySelector("img").src = src; lb.querySelector("img").alt = cap; lb.querySelector("p").textContent = cap; lb.showModal(); };
+document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(b.querySelector("img").src, b.dataset.cap || b.querySelector("img").alt)));
+document.querySelectorAll(".slides img").forEach(i => i.addEventListener("click", () => openLb(i.src, i.alt)));
+lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("x")) lb.close(); });
+const hd = document.querySelector("header");
+addEventListener("scroll", () => hd.classList.toggle("scrolled", scrollY > 8), { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

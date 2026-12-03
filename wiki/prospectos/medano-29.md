@@ -1,0 +1,25 @@
+---
+titulo: Médano 29
+tipo: prospecto
+fuentes: [raw/diagnosticos/2026-12-03-tanda-1.md, raw/relevamiento/2026-12-03-las-gaviotas.md]
+actualizado: 2026-12-03
+---
+# Médano 29 (Las Gaviotas)
+
+- Web: http://www.medano29.com.ar/
+- Puntaje de antigüedad (revisado en pantalla): 6/10
+- Problemas detectados: Maquetado con tablas; no se adapta al celular; 3 fotos de stock
+- Contacto en la web: WhatsApp, email · Reserva online: No
+- Email: info@medano29.com.ar · Teléfono: no visto
+- Estado: diagnosticado (etapa 2 de [[pipeline]])
+
+Criterios: [[landing-vieja]]. Zona: [[costa-atlantica]].
+
+## Diagnóstico (2026-12-03, revisado en celular y computadora)
+- En computadora: maquetado con tablas, menú entre corchetes [Inicio] [Galería...], sin HTTPS.
+- En celular redirige a una versión aparte (index-mov.html), técnica vieja pero funciona.
+- Tiene botones de WhatsApp y mail; sin precios ni reserva.
+
+**Nota:** Menos grave de lo que parecía: baja de prioridad.
+
+Capturas: `raw/assets/capturas/medano-29-compu.jpg` y `raw/assets/capturas/medano-29-celular.jpg`.

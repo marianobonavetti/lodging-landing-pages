@@ -1,0 +1,50 @@
+﻿Prioridad,Localidad,Alojamiento,Web,Puntaje antigüedad (10 = más vieja),Problemas principales,Contacto en la web,Reserva online,Email,Teléfono,Estado
+A - encarar primero,Las Gaviotas,Entremares,http://www.entremares.com.ar,10,© 2011; maquetado con tablas; no se adapta al celular; sin HTTPS,"Email, teléfono",No,entremares@gesell.com.ar,02477 15565869,Diagnosticado
+A - encarar primero,Mar de las Pampas,Abuelo Berto,https://www.abueloberto.com.ar/,9,© 2019; WordPress 5.2 desactualizado; home con noindex (no aparece en Google),"Formulario, email, teléfono",No,reservasabueloberto@gmail.com,(2255) 475970,Diagnosticado
+A - encarar primero,Las Gaviotas,Ayres de Mar,https://ayresdemar.com/,9,© 2023; formulario de contacto roto; restos de demo,"Email, Facebook, Instagram",No,ventas@ayresdemar.co,,Diagnosticado
+A - encarar primero,Mar de las Pampas,Escondida en el Bosque,https://www.escondidaenelbosque.com.ar/,8,HTML estático; imágenes de 2015; promo genérica sin fecha,Formulario,No,info@escondidaenelbosque.com.ar,(011) 15-5738-5960,Diagnosticado
+A - encarar primero,Mar de las Pampas,Viva Zapata,https://www.complejovivazapata.com.ar/,8,Builder de escritorio (WebSite X5); depende de JavaScript,"Formulario, WhatsApp, email",No,info@complejovivazapata.com.ar,+54 9 2255 625975,Diagnosticado
+A - encarar primero,Mar Azul,Nuevo Día Cabañas,https://www.nuevo-dia.com.ar/,7,© 2016; HTML estático; todo en mayúsculas; poco contenido,"Formulario, teléfono",No,,11.6579.7741 / (02255) 476.951,Diagnosticado
+A - encarar primero,Mar de las Pampas,Complejo Punta Pampa,http://complejopuntapampa.com.ar/,7,Builder Mobirise; 'reserva online' es un formulario; teléfono mal escrito,"WhatsApp, email, teléfono",Formulario,puntapampa@gmail.com,+54 9 11 373-35731,Diagnosticado
+B - después,Las Gaviotas,Médano 29,http://www.medano29.com.ar/,6,Maquetado con tablas; no se adapta al celular; 3 fotos de stock,"WhatsApp, email",No,info@medano29.com.ar,,Diagnosticado
+B - después,Las Gaviotas,Mi Lugar,https://cabaniasmilugar.com.ar,6,Fotos de 2022; errores de tipeo,"WhatsApp, email, redes",No,milugar.lasgaviotas@gmail.com,+54 9 11 3156-4350,Relevado
+B - después,Mar Azul,Poetas del Bosque,https://poetasdelbosque.com.ar/,6,Footer 2023; sin precios,"WhatsApp, redes",No,poetasdelbosque@gmail.com,11 6410 0812,Relevado
+C - evaluar,Mar de las Pampas,Leyendas,https://www.leyendas.com.ar/,6,HTML estático; badge TripAdvisor 2018,"WhatsApp, email, teléfono",Tercero (todoalojamiento),info@leyendas.com.ar,(02255) 47 9605,Relevado
+B - después,Mar de las Pampas,La Empedrada,https://laempedrada.com.ar/,6,Textos de plantilla en inglés sin editar,Solo WhatsApp y redes,No,,(02255) 45-9570,Relevado
+C - evaluar,Mar de las Pampas,Colina Blanca,https://www.colinablanca.com.ar/,6,Sitio PHP muy básico; sin versión celular visible,"WhatsApp, teléfono, email",Octorate,info@colinablanca.com.ar,(011) 5263-3986,Relevado
+B - después,Las Gaviotas,Casabosque,http://casabosque.com.ar/,5,Plantilla sin adaptar; texto copiado ajeno,"Formulario, email, teléfono",No,info@casabosque.com.ar,54911 5888 6285,Diagnosticado
+B - después,Mar Azul,Montyamar,https://www.montyamar.com.ar/,5,Joomla viejo; título 'INICIO'; errores de tipeo; mucho texto,"Formulario, teléfono, Instagram",No,info@montyamar.com.ar,+54 11 3980 5855,Diagnosticado
+B - después,Las Gaviotas,Altos las Gaviotas,https://www.altoslasgaviotas.com.ar/,5,Cartel vencido 'Cerrado hasta Septiembre/Octubre 2023',"WhatsApp, email",No,info@altoslasgaviotas.com.ar,+54 9 11 6579-3000,Diagnosticado
+B - después,Las Gaviotas,Arrullos del Mar,https://www.arrullosdelmar.com.ar/,5,Sin teléfono; promos solo en Instagram,"Email, redes",No,info@arrullosdelmar.com.ar,,Relevado
+B - después,Las Gaviotas,Casa Playa,http://www.casaplaya.com.ar/,5,Página única muy larga,"WhatsApp, email, formulario",No,info@casaplaya.com.ar,+54 9 2255 62-7744,Relevado
+C - evaluar,Las Gaviotas,Punta 28,http://www.punta28.com.ar/,5,Joomla; título 'INICIO',Solo WhatsApp,Octorate,,+54 911 3876 0753,Relevado
+B - después,Mar Azul,Entre Pinos,https://www.entrepinos.com.ar/,5,"Mucho slider, casi sin texto","Teléfonos, email, redes",No,reservasentrepinos@gmail.com,011 155-002-2086,Relevado
+B - después,Mar de las Pampas,Murmullo de Agua,https://www.murmullodeagua.com.ar/,5,Wix con nombre 'My Site 1',"WhatsApp, email",No,administracion@murmullodeagua.com.ar,+54 11 5570 1153,Relevado
+B - después,Mar de las Pampas,Cabañas Brugge,https://www.cabanasbrugge.com/,5,Wix genérico; datos contradictorios,"WhatsApp, teléfono, email",No,info@cabanasbrugge.com,(02255) 45-5685,Relevado
+C - evaluar,Mar de las Pampas,Abril,https://abrilmardelaspampas.com.ar/,5,Plantilla genérica,"WhatsApp, formulario",Octorate,info@abrilmardelaspampas.com.ar,+54 9 11 3954 2731,Relevado
+B - después,Mar de las Pampas,Terrazas del Bosque,https://www.terrazasdelbosque.com/,5,Slider con imágenes 'dummy' de plantilla,"WhatsApp, formulario, email",No,consultas@terrazasdelbosque.com.ar,02255 47-2947,Relevado
+C - evaluar,Mar de las Pampas,San Dionisio,https://www.sandionisioweb.com.ar/,5,Imágenes apuntan a servidor de prueba,"Teléfono, redes",Booking,,(02255) 458952,Relevado
+B - después,Las Gaviotas,Cucalambe,http://cucalambe.com.ar/,4,Archivos de prueba publicados; sin ubicación; muy escueta,"WhatsApp, teléfono, email, Instagram",No,cucalambelasgaviotas@gmail.com,2255 45-7245,Diagnosticado
+C - evaluar,Las Gaviotas,Cafila,http://www.cafila.com.ar/,4,"Joomla, se ve actual","WhatsApp, teléfono, email",Octorate,info@cafila.com.ar,(+54) 11 5404-4666,Relevado
+C - evaluar,Las Gaviotas,Galería 32,http://www.galeria32.com.ar/,4,Moderna,"WhatsApp, teléfono, formulario",No,,(11) 6397 6167,Relevado
+C - evaluar,Mar Azul,Puerto de Palos,https://puertodepalosmarazul.info/,4,Wix; email Hotmail; precios no visibles,"Email, teléfono, WhatsApp",No,puertodepalosmarazul@hotmail.com,+54 341 215-3491,Relevado
+C - evaluar,Mar Azul,Cabañas Caleuche,https://cabañascaleuche.com.ar/,4,Sin reserva ni precios,"Teléfono, WhatsApp, redes",No,,+54 9 11 5247 7935,Relevado
+C - evaluar,Mar Azul,Apart Vitraux,https://apartvitraux.com.ar/,4,'Reservar' lleva a un formulario,"Contacto, teléfonos",No,,+54 9 11 5962-5525,Relevado
+C - evaluar,Mar de las Pampas,Tunquelen,https://www.complejotunquelen.com.ar/,4,Footer © 2020,"WhatsApp, formulario, teléfono",Sí,,+54 2255 50-5194,Relevado
+C - evaluar,Mar de las Pampas,Los Andes Cabañas,https://www.losandescabanas.com.ar/,4,"Moderna, sin precios ni reserva","WhatsApp, email",No,informes@losandescabanas.com.ar,11 6877-4995,Relevado
+D - moderna (no prioritaria),Las Gaviotas,Alborada,https://apartalborada.com.ar/,3,Actualizada,"WhatsApp, email, redes",No,reservas.apartalborada@gmail.com,(011) 4005 5188,Relevado
+D - moderna (no prioritaria),Mar Azul,Álamos Hostería,https://www.alamoshosteria.com.ar/,3,Tiene motor; email Yahoo,"Teléfono, WhatsApp, email",Sí (motordereservas),alamoshosteria@yahoo.com.ar,02255-479630,Relevado
+D - moderna (no prioritaria),Mar Azul,Los 22 Apart,https://los22marazul.com/,3,"Moderna, poco contenido","Teléfono, email, WhatsApp",No,apartlos22@gmail.com,+54 11 5494 3234,Relevado
+D - moderna (no prioritaria),Mar Azul,Mar Azul Suites,https://marazulsuites.com/,3,Tiene motor; reseñas viejas,"Teléfono, email, WhatsApp",Sí (reservadirecto),info@marazulsuites.com,+54 9 2255 403056,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,Marina de las Pampas,https://marinadelaspampas.com.ar/,3,Actualizada,"WhatsApp, formulario, email",No,marinadelaspampasplaya@gmail.com,02255 47 8452,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,Pillmayken,https://www.pillmayken.com.ar/,3,Actualizada con reserva,"WhatsApp, formulario",Octorate,info@pillmayken.com.ar,+54 9 2255 60 3730,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,La Foret,https://laforetmardelaspampas.com/,3,Actualizada,"WhatsApp, email",No,info@laforetmardelaspampas.com,(02255) 472388,Relevado
+D - moderna (no prioritaria),Las Gaviotas,365 Playa,https://www.365playa.com.ar/,2,Moderna,"WhatsApp, email",Sí (todoalojamiento),info@365playa.com.ar,+54 911 5923-1008,Relevado
+D - moderna (no prioritaria),Las Gaviotas,Viñas del Mar,https://www.vinasdelmar.com.ar/,2,Moderna,"Email, teléfono, WhatsApp",Consulta,info@vinasdelmar.com.ar,011 15-4490-0757,Relevado
+D - moderna (no prioritaria),Las Gaviotas,Oasis Apart Spa,https://www.apartoasis.com.ar/site/,2,Moderna,"Teléfono, WhatsApp, email",Octorate,info@apartoasis.com.ar,011 5263-0346,Relevado
+D - moderna (no prioritaria),Mar Azul,Moorea Apart,https://apartmoorea.com.ar/,2,Moderna,"Formulario, WhatsApp, teléfono",No,,(02255) 47 3578,Relevado
+D - moderna (no prioritaria),Mar Azul,Cabañas del Bosque,https://cabaniasdelbosque.com.ar/,2,Moderna,"WhatsApp, formulario, email",No,cabaniasdelbosque@gmail.com,2266 535488,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,Sonidos del Bosque,https://www.sonidosdelbosque.com.ar/,2,Moderna,"WhatsApp, Instagram",No,info@sonidosdelbosque.com.ar,+54 11 7138-2204,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,Altos Médanos,https://altosmedanos.com.ar/,2,Moderna con motor,"WhatsApp, teléfono, formulario",Sí (reservadirecto),,+54 9 11 7345-0866,Relevado
+D - moderna (no prioritaria),Las Gaviotas,Posta Cangrejo,https://www.postacangrejoapart.com.ar/,1,Muy moderna (referencia),"WhatsApp, email",Sí,consultas@postacangrejoapart.com.ar,+54 11 6931-3729,Relevado
+D - moderna (no prioritaria),Mar de las Pampas,Casiopea,https://casiopeamdpampas.com/,1,Muy moderna (referencia),"WhatsApp, teléfono, email",Sí,reservas@casiopeamdpampas.com,02255-478577,Relevado

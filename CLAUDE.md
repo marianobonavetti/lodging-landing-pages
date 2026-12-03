@@ -1,0 +1,51 @@
+# lodging-landing-pages
+
+Servicio de Marian: encontrar alojamientos (hoteles, cabañas, aparts) con webs viejas o que no venden, armarles una landing moderna **con sus mismos datos**, publicarla como demo gratis y ofrecérsela al dueño. Arranca en Mar de las Pampas, Mar Azul y Las Gaviotas; después toda la costa y el país.
+
+Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee este archivo primero.
+
+## Workflow (un agente por etapa)
+
+| Paso | Comando | Agente | Entra | Sale |
+|---|---|---|---|---|
+| 1. Relevar | `/relevar <zona>` | `relevador` | una zona | filas nuevas en `data/relevamiento/sitios.csv` |
+| 2. Auditar y ordenar | `/auditar` | `auditor` | `sitios.csv` | `data/candidatos.csv` ordenado por puntaje + capturas en `data/auditoria/` |
+| 3. Elegir | `/candidatos` | (vos + Marian) | `candidatos.csv` | `seleccionado = sí` en los que se construyen |
+| 4. Construir | `/construir <slug>` | `constructor` | web vieja | `data/prospectos/<slug>/{source.json, content.json}`, `sites/<slug>/` |
+| 5. Verificar | `/verificar <slug>` | `verificador` | `source.json` vs landing | `data/prospectos/<slug>/verificacion.md` |
+| 6. Publicar | `/publicar <slug>` | `publicador` | landing verificada | `https://<slug>-demo.pages.dev` (Cloudflare Pages, gratis, noindex) |
+| 7. Contactar | `/mail <slug>` | `redactor` | diagnóstico + demo | borrador en `data/prospectos/<slug>/mail.md` |
+
+La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Mail enviado → Respondió / Vendido / Descartado`.
+
+## Reglas que no se rompen
+- **Nunca se inventan datos.** Contactos, precios, m², capacidades, distancias y servicios salen de la web original (`source.json`). Lo que falta va a `pendientes_con_cliente`. `scripts/verify.mjs` lo controla y `deploy.mjs` no publica si hay errores.
+- **Marian elige** qué candidatos se construyen (`seleccionado`), aprueba cada publicación y **cada mail**. Ningún agente contacta a nadie.
+- Las demos usan el nombre y las fotos reales del alojamiento: se publican solo en Cloudflare Pages con `noindex` y la cinta de "Demo", nunca como artefacto público ni en otro lado.
+- El verificador es otro agente que el constructor, para que la revisión sea independiente.
+
+## Scripts (Node 20+, `npm install` una vez; `fotos.py` usa Pillow)
+- `node scripts/audit.mjs [--rehacer|--solo <slug>]` — mide cada web con Playwright y puntúa (reglas en `scripts/lib/score.mjs`, explicadas en `wiki/criterios/puntaje.md`).
+- `node scripts/extract.mjs <slug> [url]` — recorre la web vieja: textos, contactos, precios, fotos.
+- `python3 scripts/fotos.py <slug> [--recorte-arriba N --recorte-abajo M]` — limpia y pasa fotos a WebP.
+- `node scripts/build.mjs <slug> [--final]` — `content.json` + `templates/lodging/` → `sites/<slug>/index.html`.
+- `node scripts/verify.mjs <slug>` — web vieja vs landing nueva.
+- `node scripts/deploy.mjs <slug> [--final]` — build + verify + Cloudflare Pages.
+- `npm run preview` — sirve `sites/` en http://localhost:4173.
+
+Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de Claude en la nube no llega a ellas (proxy 403).
+
+## Carpetas
+- `data/relevamiento/sitios.csv` — lista de alojamientos (relevador). `costa-2026-12-lectura-inicial.csv` es la primera lectura manual (49 webs, puntaje 1-10).
+- `data/candidatos.csv` — ranking. Columnas a mano: `seleccionado`, `estado`, `notas`.
+- `data/auditoria/<slug>.json` y `capturas/` — métricas y capturas de cada web.
+- `data/prospectos/<slug>/` — `source.json`, `fotos-originales/`, `content.json`, `verificacion.md`, `mail.md`.
+- `sites/<slug>/` — la landing lista para subir (`index.html`, `img/`, `_headers`).
+- `templates/lodging/` — plantilla (`render.mjs`, `styles.css`, `icons.mjs`, esquema en `README.md`).
+
+## Conocimiento: LLM Wiki (patrón de Karpathy)
+https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+- `raw/` — fuentes originales, **inmutables** (notas de Marian, textos copiados, capturas).
+- `wiki/` — páginas que escribe el LLM: `servicio/`, `criterios/`, `zonas/`, `prospectos/`, `plantilla/`, `outreach/`, `herramientas/`. Frontmatter `titulo, tipo, fuentes, actualizado`; links `[[pagina]]`. Extender, no duplicar.
+- `index.md` — catálogo del wiki. `log.md` — bitácora, solo se agrega al final: `## [AAAA-MM-DD] operación | título`.
+- Operaciones: **ingest** (fuente nueva → páginas + index + log), **query**, **lint** (contradicciones, datos viejos, huérfanas), y cada paso del workflow deja su entrada en `log.md`.
