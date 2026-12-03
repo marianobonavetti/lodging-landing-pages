@@ -23,6 +23,14 @@ Variables: `VISOR_PARALELO` (pasos a la vez, 3 por defecto), `VISOR_PUERTO`, `VI
 - **Auditar y Relevar corren solas** (esperan a que no haya nada corriendo), porque reescriben las listas.
 - Las ejecuciones se guardan en `data/ejecuciones/` (fuera de git). Si el visor se cierra a mitad de un paso, ese paso queda en error con "Reintentar".
 
+## Sincronización con GitHub
+Cada paso que termina bien se commitea y se sube solo (`visor/git.mjs`), con un mensaje como `Construir: entremares (visor)`. Sube solo los archivos de ese paso (`data/prospectos/<slug>`, `sites/<slug>`, `wiki/prospectos/<slug>.md`, o `data/auditoria` y `data/relevamiento` en las tareas generales), más `data/candidatos.csv`, `log.md` e `index.md`. Nunca toca código.
+- Los git van en fila. Si GitHub tiene commits nuevos, hace `pull --rebase` y vuelve a subir (nunca force).
+- Si no hay internet o hay un conflicto, el paso igual queda bien, el commit queda en la Mac y el registro del paso dice qué hacer.
+- Los pasos con error no se suben: se suben cuando se reintentan y salen bien.
+- Se apaga con `VISOR_GIT=0 npm run visor`. En `--simular` nunca sube nada.
+- Conviene tener la Mac en `main`, que es la rama a la que sube.
+
 ## Pasos de un prospecto
 Construir → Verificar → Tu aprobación → Publicar → Mail. Se puede arrancar desde cualquiera ("Según su estado" elige solo: Demo armada → Verificar, Verificada → aprobación, Publicada → Mail).
 Cada paso se da por bueno con un chequeo propio (`chequear` en `visor/workflow.mjs`): por ejemplo, Verificar falla si `verificacion.md` dice "NO LISTA" o el verificador pide volver al constructor.

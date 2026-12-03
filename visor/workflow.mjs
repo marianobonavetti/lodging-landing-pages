@@ -26,6 +26,7 @@ export const PASOS_PROSPECTO = [
         return { titulo: 'El constructor terminó pero no generó la landing', detalle: `No hay un sites/${slug}/index.html nuevo.`, solucion: 'Mirá el resumen del agente: suele explicar qué le faltó (por ejemplo, que la web no se pudo leer).' };
     },
     archivos: slug => [`data/prospectos/${slug}/content.json`, `data/prospectos/${slug}/source.json`],
+    sincronizar: slug => [`data/prospectos/${slug}`, `sites/${slug}`, `wiki/prospectos/${slug}.md`],
   },
   {
     id: 'verificar', nombre: 'Verificar', icono: '🔎', tipo: 'agente', agente: 'verificador',
@@ -46,6 +47,7 @@ export const PASOS_PROSPECTO = [
       }
     },
     archivos: slug => [`data/prospectos/${slug}/verificacion.md`],
+    sincronizar: slug => [`data/prospectos/${slug}`, `sites/${slug}`, `wiki/prospectos/${slug}.md`],
     demo: true,
   },
   {
@@ -58,6 +60,7 @@ export const PASOS_PROSPECTO = [
     descripcion: 'Vuelve a construir y verificar, y sube la demo a Cloudflare Pages (gratis, noindex).',
     comando: slug => [process.execPath, join(ROOT, 'scripts/deploy.mjs'), slug],
     estadoAlTerminar: 'Publicada',
+    sincronizar: slug => [`sites/${slug}`, `data/prospectos/${slug}`, `wiki/prospectos/${slug}.md`],
     resultado(salida) { const m = salida.match(/Publicado: (https:\/\/\S+)/); return m ? { url: m[1] } : null; },
   },
   {
@@ -68,6 +71,7 @@ export const PASOS_PROSPECTO = [
       if (!nuevo(prosp(slug, 'mail.md'), inicio)) return { titulo: 'El redactor no dejó el borrador', detalle: `Falta data/prospectos/${slug}/mail.md`, solucion: 'Reintentá el paso. Si la demo no está publicada, el mail no tiene link: publicala primero.' };
     },
     archivos: slug => [`data/prospectos/${slug}/mail.md`],
+    sincronizar: slug => [`data/prospectos/${slug}`, `wiki/prospectos/${slug}.md`],
   },
 ];
 
@@ -77,7 +81,8 @@ export const TAREAS = {
     nombre: 'Relevar zona', icono: '🧭',
     pasos: zona => [{ id: 'relevar', nombre: `Relevar ${zona}`, icono: '🧭', tipo: 'agente', agente: 'relevador',
       descripcion: 'Busca alojamientos con web propia y los agrega a sitios.csv.',
-      prompt: () => `Relevá alojamientos con web propia en la zona: ${zona}.`, archivos: () => ['data/relevamiento/sitios.csv'] }],
+      prompt: () => `Relevá alojamientos con web propia en la zona: ${zona}.`, archivos: () => ['data/relevamiento/sitios.csv'],
+      sincronizar: () => ['data/relevamiento', 'wiki/zonas'] }],
   },
   auditar: {
     nombre: 'Auditar', icono: '📊',
@@ -85,6 +90,7 @@ export const TAREAS = {
       descripcion: 'Mide cada web con Playwright, revisa capturas y ordena candidatos.csv.',
       prompt: () => `Auditá las webs relevadas y ordená data/candidatos.csv. Argumentos: ${arg || '(ninguno)'}. En este caso sí podés escribir data/candidatos.csv (lo genera audit.mjs), respetando seleccionado, estado y notas.`,
       archivos: () => ['data/candidatos.csv'],
+      sincronizar: () => ['data/auditoria', 'data/candidatos.csv', 'wiki/prospectos'],
       chequear(_, inicio) { if (!nuevo(join(ROOT, 'data/candidatos.csv'), inicio)) return { titulo: 'No se actualizó data/candidatos.csv', solucion: 'Mirá el registro: si las webs no cargan, ¿hay internet? El auditor tiene que correr en la Mac.' }; } }],
   },
 };

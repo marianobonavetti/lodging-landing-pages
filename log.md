@@ -26,3 +26,6 @@ Marian pidió (2026-12-03) subir todo a un repo `lodging-landing-pages` con agen
 
 ## [2026-12-03] herramienta | Visor del workflow
 Marian pidió (2026-12-03) una web estilo n8n para ver los pasos, elegir candidatos, lanzar varias ejecuciones a la vez y ver errores descriptivos. Se armó `visor/` (`npm run visor`): corre en la Mac, cada paso de agente es `claude -p --agent <agente>` (usa el plan de Claude Code, sin costo extra), publicar pasa por un nodo de aprobación, y el visor es el único que cambia `estado` en `candidatos.csv`. Detalle en [[visor]].
+
+## [2026-12-03] herramienta | El visor sincroniza con GitHub
+Marian pidió (2026-12-03) mantener todo sincronizado. Desde ahora el visor commitea y sube a GitHub los archivos de cada paso que termina bien (ver [[visor]]).
