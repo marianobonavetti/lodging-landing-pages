@@ -1,0 +1,57 @@
+{
+  "slug": "arrullos-del-mar",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Arrullos del Mar",
+  "web": "https://www.arrullosdelmar.com.ar/",
+  "email": "info@arrullosdelmar.com.ar",
+  "telefono": "",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.arrullosdelmar.com.ar/",
+    "finalUrl": "https://arrullosdelmar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 7551866,
+    "loadMs": 9163,
+    "words": 84,
+    "images": 8,
+    "tablesLayout": 0,
+    "emails": [
+      "info@arrullosdelmar.com.ar"
+    ],
+    "phones": [],
+    "title": "Arrullos del Mar - Apart & Spa",
+    "error": null
+  },
+  "puntaje": 35,
+  "prioridad": "B",
+  "problemas": [
+    "No tiene botón de WhatsApp",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (7.6 MB, 9.2 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

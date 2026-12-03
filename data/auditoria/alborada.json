@@ -1,0 +1,55 @@
+{
+  "slug": "alborada",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Alborada",
+  "web": "https://apartalborada.com.ar/",
+  "email": "reservas.apartalborada@gmail.com",
+  "telefono": "(011) 4005 5188",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://apartalborada.com.ar/",
+    "finalUrl": "https://apartalborada.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 9392173,
+    "loadMs": 5608,
+    "words": 731,
+    "images": 15,
+    "tablesLayout": 0,
+    "emails": [
+      "Reservas.apartalborada@gmail.com",
+      "reservas.apartalborada@gmail.com"
+    ],
+    "phones": [
+      "+54 9 11 5813-6153",
+      "(011) 4005 5188"
+    ],
+    "title": "Home - Apart Alborada",
+    "error": null
+  },
+  "puntaje": 20,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (9.4 MB, 5.6 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "cabanas-brugge",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Cabañas Brugge",
+  "web": "https://www.cabanasbrugge.com/",
+  "email": "info@cabanasbrugge.com",
+  "telefono": "(02255) 45-5685",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.cabanasbrugge.com/",
+    "finalUrl": "https://www.cabanasbrugge.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 5043156,
+    "loadMs": 2036,
+    "words": 194,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "cabanasbrugge@gmail.com",
+      "info@cabanasbrugge.com"
+    ],
+    "phones": [
+      "(02255) 45-5685"
+    ],
+    "title": "Cabañas Brugge | Mar de las Pampas",
+    "error": null
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (5.0 MB, 2.0 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

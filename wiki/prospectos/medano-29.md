@@ -23,3 +23,20 @@ Criterios: [[landing-vieja]]. Zona: [[costa-atlantica]].
 **Nota:** Menos grave de lo que parecía: baja de prioridad.
 
 Capturas: `raw/assets/capturas/medano-29-compu.jpg` y `raw/assets/capturas/medano-29-celular.jpg`.
+
+## Auditoría automática (2026-12-03)
+**55/100 · Prioridad A · puesto 3 de 49** (vuelve a A con el puntaje parejo; en la revisión manual había bajado a B). Ver [[puntaje]].
+
+Lo que vería el dueño:
+- "En el celular se ve chiquito": la versión aparte (index-mov.html) no está preparada para teléfono.
+- "Chrome dice 'No seguro'."
+- "Casi no hay texto": 55 palabras en la portada, no se entiende qué unidades hay ni para cuántos.
+- "No figuran precios ni se puede consultar por fechas."
+- Menú entre corchetes y fondo negro: se ve de principios de los 2000.
+
+A favor: ya tiene WhatsApp y mail bien visibles, y un video del frente.
+
+Mejoras: diseño para el teléfono, HTTPS, unidades y servicios explicados, tarifas o "desde $", formulario con fechas y personas.
+
+Contacto: info@medano29.com.ar · WhatsApp en la web · Calle 29 nº 560 entre Punta del Indio y Viña del Mar.
+Capturas nuevas: `data/auditoria/capturas/medano-29-compu.jpg` y `medano-29-celular.jpg`.

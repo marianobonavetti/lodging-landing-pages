@@ -1,0 +1,51 @@
+{
+  "slug": "alamos-hosteria",
+  "localidad": "Mar Azul",
+  "alojamiento": "Álamos Hostería",
+  "web": "https://www.alamoshosteria.com.ar/",
+  "email": "alamoshosteria@yahoo.com.ar",
+  "telefono": "02255-479630",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.alamoshosteria.com.ar/",
+    "finalUrl": "https://alamoshosteria.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": true,
+    "bytes": 8638683,
+    "loadMs": 6660,
+    "words": 497,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "alamoshosteria@yahoo.com.ar"
+    ],
+    "phones": [
+      "02255-479630",
+      "+54 2255531164"
+    ],
+    "title": "Bienvenidos a Alamos Hostería – Bienvenidos a Alamos Hostería",
+    "error": null
+  },
+  "puntaje": 15,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "Pesada o lenta (8.6 MB, 6.7 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "pesada_lenta"
+  ]
+}

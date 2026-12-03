@@ -25,3 +25,18 @@ Criterios: [[landing-vieja]]. Zona: [[costa-atlantica]].
 **Nota:** El argumento "tu web no aparece en Google" es muy fuerte para el mail.
 
 Capturas: `raw/assets/capturas/abuelo-berto-compu.jpg` y `raw/assets/capturas/abuelo-berto-celular.jpg`.
+
+## Auditoría automática (2026-12-03)
+**55/100 · Prioridad A · puesto 2 de 49.** Ver [[puntaje]].
+
+Lo que vería el dueño:
+- "Si me busco en Google no aparezco": la home tiene noindex.
+- "Tarda mucho en abrir": pesa 28 MB y tardó 6,9 s.
+- "En el celular el título se corta por el costado."
+- "No hay WhatsApp ni precios; el único botón es 'CONTACTANOS...'."
+- WordPress desactualizado (riesgo de que la hackeen).
+
+Mejoras: aparecer en Google, página liviana (menos de 2 s), WhatsApp fijo con mensaje armado, tarifas o "desde $", formulario de consulta con fechas y personas.
+
+Contacto: reservasabueloberto@gmail.com · (2255) 475970.
+Capturas nuevas: `data/auditoria/capturas/abuelo-berto-compu.jpg` y `abuelo-berto-celular.jpg`.

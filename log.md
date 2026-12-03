@@ -29,3 +29,6 @@ Marian pidió (2026-12-03) una web estilo n8n para ver los pasos, elegir candida
 
 ## [2026-12-03] herramienta | El visor sincroniza con GitHub
 Marian pidió (2026-12-03) mantener todo sincronizado. Desde ahora el visor commitea y sube a GitHub los archivos de cada paso que termina bien (ver [[visor]]).
+
+## [2026-12-03] auditar | 49 sitios, A: 3, B: 13, C: 33
+Primera auditoría automática con `scripts/audit.mjs` (hubo que instalar Chromium de Playwright). Ninguna web dio error de carga. A: Entremares 75, Abuelo Berto 55, Médano 29 55 (fichas actualizadas). Revisadas las capturas de los 16 A y B: notas del auditor en `candidatos.csv`. Falsos resultados del script: Puerto de Palos no se adapta al celular y pasó como adaptada (daría 55, A); Cafila y Punta 28 sí se adaptan (darían 25, C); Mi Lugar y Arrullos del Mar tienen WhatsApp flotante no detectado; Punta Pampa tiene "Reserva Online" y un pop-up de promo vencida. Propuestas de ajuste (sin aplicar) en [[puntaje]].

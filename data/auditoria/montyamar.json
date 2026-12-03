@@ -1,0 +1,63 @@
+{
+  "slug": "montyamar",
+  "localidad": "Mar Azul",
+  "alojamiento": "Montyamar",
+  "web": "https://www.montyamar.com.ar/",
+  "email": "info@montyamar.com.ar",
+  "telefono": "+54 11 3980 5855",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.montyamar.com.ar/",
+    "finalUrl": "https://www.montyamar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "Joomla viejo"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 10160398,
+    "loadMs": 4552,
+    "words": 448,
+    "images": 11,
+    "tablesLayout": 0,
+    "emails": [
+      "info@montyamar.com.ar"
+    ],
+    "phones": [
+      "+54113980 5855",
+      "1541706814",
+      "+542255479654",
+      "1996\n1997\n1998",
+      "1999\n2000\n2001",
+      "2002\n2003\n2004"
+    ],
+    "title": "INICIO",
+    "error": null
+  },
+  "puntaje": 30,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: Joomla viejo",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (10.2 MB, 4.6 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

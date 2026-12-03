@@ -1,0 +1,53 @@
+{
+  "slug": "los-22-apart",
+  "localidad": "Mar Azul",
+  "alojamiento": "Los 22 Apart",
+  "web": "https://los22marazul.com/",
+  "email": "apartlos22@gmail.com",
+  "telefono": "+54 11 5494 3234",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://los22marazul.com/",
+    "finalUrl": "https://los22marazul.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 656682,
+    "loadMs": 1709,
+    "words": 105,
+    "images": 5,
+    "tablesLayout": 0,
+    "emails": [
+      "apartlos22@gmail.com"
+    ],
+    "phones": [
+      "+54 11 5494 3234"
+    ],
+    "title": "Dúplex y departamentos a 40 m de la playa | Apart Los 22, Mar Azul",
+    "error": null
+  },
+  "puntaje": 15,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "poco_contenido"
+  ]
+}

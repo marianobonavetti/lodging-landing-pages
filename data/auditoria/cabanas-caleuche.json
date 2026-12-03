@@ -1,0 +1,49 @@
+{
+  "slug": "cabanas-caleuche",
+  "localidad": "Mar Azul",
+  "alojamiento": "Cabañas Caleuche",
+  "web": "https://cabañascaleuche.com.ar/",
+  "email": "",
+  "telefono": "+54 9 11 5247 7935",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://cabañascaleuche.com.ar/",
+    "finalUrl": "https://xn--cabaascaleuche-tnb.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 4081800,
+    "loadMs": 2440,
+    "words": 1036,
+    "images": 4,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "2255 456400",
+      "+54 9 1152477935"
+    ],
+    "title": "Cabañas Caleuche | Cabañas en Mar Azul",
+    "error": null
+  },
+  "puntaje": 10,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva"
+  ]
+}

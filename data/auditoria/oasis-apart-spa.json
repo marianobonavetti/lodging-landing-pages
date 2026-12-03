@@ -1,0 +1,45 @@
+{
+  "slug": "oasis-apart-spa",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Oasis Apart Spa",
+  "web": "https://www.apartoasis.com.ar/site/",
+  "email": "info@apartoasis.com.ar",
+  "telefono": "011 5263-0346",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.apartoasis.com.ar/site/",
+    "finalUrl": "https://www.apartoasis.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": true,
+    "bytes": 1038050,
+    "loadMs": 732,
+    "words": 638,
+    "images": 27,
+    "tablesLayout": 0,
+    "emails": [
+      "info@apartoasis.com.ar"
+    ],
+    "phones": [],
+    "title": "Oasis Apart Spa | Pileta climatizada y spa a 100 m del mar en Las Gaviotas",
+    "error": null
+  },
+  "puntaje": 5,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista"
+  ],
+  "reglas": [
+    "sin_precios"
+  ]
+}

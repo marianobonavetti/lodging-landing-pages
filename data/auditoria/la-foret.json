@@ -1,0 +1,57 @@
+{
+  "slug": "la-foret",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "La Foret",
+  "web": "https://laforetmardelaspampas.com/",
+  "email": "info@laforetmardelaspampas.com",
+  "telefono": "(02255) 472388",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://laforetmardelaspampas.com/",
+    "finalUrl": "https://laforetmardelaspampas.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 2364962,
+    "loadMs": 4556,
+    "words": 247,
+    "images": 17,
+    "tablesLayout": 0,
+    "emails": [
+      "info@laforetmardelaspampas.com"
+    ],
+    "phones": [
+      "(02255) 472388",
+      "+542255570015"
+    ],
+    "title": "La Foret Mar de las Pampas · Hostería en el bosque",
+    "error": null
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (2.4 MB, 4.6 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

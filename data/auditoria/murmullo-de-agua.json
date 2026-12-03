@@ -1,0 +1,58 @@
+{
+  "slug": "murmullo-de-agua",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Murmullo de Agua",
+  "web": "https://www.murmullodeagua.com.ar/",
+  "email": "administracion@murmullodeagua.com.ar",
+  "telefono": "+54 11 5570 1153",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-03",
+  "metricas": {
+    "url": "https://www.murmullodeagua.com.ar/",
+    "finalUrl": "https://www.murmullodeagua.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "prices": false,
+    "bookingEngine": false,
+    "bytes": 8011054,
+    "loadMs": 947,
+    "words": 679,
+    "images": 20,
+    "tablesLayout": 0,
+    "emails": [
+      "administracion@murmullodeagua.com.ar"
+    ],
+    "phones": [
+      "+54  11 5570 1153"
+    ],
+    "title": "Cabañas murmullo de agua | cabaña mar de las pampas | Los Andes 39, Mar de las Pampas, Buenos Aires Province, Argentina",
+    "error": null
+  },
+  "puntaje": 30,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: jQuery 1.x",
+    "No muestra tarifas",
+    "No se puede reservar ni consultar disponibilidad",
+    "Pesada o lenta (8.0 MB, 0.9 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}
