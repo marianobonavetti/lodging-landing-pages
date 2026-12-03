@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Visor del workflow: web local para ver candidatos, lanzar ejecuciones y seguir cada paso.
+// Uso: npm run visor            (abre http://localhost:4321)
+//      npm run visor -- --simular   (Claude de mentira: para probar sin gastar nada ni tocar archivos)
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
+import { join, normalize, extname, sep } from 'node:path';
+import { exec } from 'node:child_process';
+import { ROOT, readJSON } from '../scripts/lib/util.mjs';
+import { CONFIG } from './config.mjs';
+import { PASOS_PROSPECTO, TAREAS, pasoSugerido } from './workflow.mjs';
+import * as M from './motor.mjs';
+
+if (process.argv.includes('--simular')) M.setSimular(true);
+const PUB = join(ROOT, 'visor/public');
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
+
+const json = (res, o, code = 200) => { res.writeHead(code, { 'content-type': TIPOS['.json'], 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };
+const fallo = (res, err, code = 400) => json(res, { error: err.message || String(err) }, code);
+async function cuerpo(req) { let s = ''; for await (const c of req) s += c; return s ? JSON.parse(s) : {}; }
+function servir(res, base, rel) {
+  let p = normalize(join(base, decodeURIComponent(rel)));
+  if (!p.startsWith(base + sep) && p !== base) return fallo(res, 'Ruta no permitida', 403);
+  if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html');
+  if (!existsSync(p)) return fallo(res, 'No existe', 404);
+  res.writeHead(200, { 'content-type': TIPOS[extname(p).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+  createReadStream(p).pipe(res);
+}
+const existe = r => existsSync(join(ROOT, r));
+
+function candidatos() {
+  const { fuente, filas } = M.leerCandidatos();
+  const activas = new Map(M.enCurso().filter(e => e.slug).map(e => [e.slug, e]));
+  const ultimas = new Map(); for (const e of M.listar().filter(e => e.slug).reverse()) ultimas.set(e.slug, e);
+  return { fuente, filas: filas.map(r => {
+    const slug = M.slugDe(r);
+    const aud = existe(`data/auditoria/${slug}.json`) ? readJSON(join(ROOT, `data/auditoria/${slug}.json`), null) : null;
+    const u = ultimas.get(slug);
+    return { ...r, slug, sugerido: pasoSugerido(r.estado),
+      archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
+        mail: existe(`data/prospectos/${slug}/mail.md`), captura: existe(`data/auditoria/capturas/${slug}-compu.jpg`),
+        capturaCel: existe(`data/auditoria/capturas/${slug}-celular.jpg`), wiki: existe(`wiki/prospectos/${slug}.md`) },
+      auditoria: aud ? { error: aud.error || aud.metricas?.error || null } : null,
+      ejecucion: activas.get(slug)?.id || null,
+      ultima: u ? { id: u.id, estado: u.estado } : null };
+  }) };
+}
+
+const clientes = new Set();
+const enviar = (tipo, data) => { const s = `event: ${tipo}\ndata: ${JSON.stringify(data)}\n\n`; for (const c of clientes) c.write(s); };
+M.eventos.on('ejecucion', e => enviar('ejecucion', e));
+M.eventos.on('log', l => enviar('log', l));
+M.eventos.on('borrada', id => enviar('borrada', id));
+M.eventos.on('candidatos', () => enviar('candidatos', {}));
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x');
+  const ruta = url.pathname;
+  try {
+    if (req.method === 'GET' && ruta === '/api/estado') return json(res, {
+      simulado: M.esSimulado(), paralelo: CONFIG.paralelo, raiz: ROOT,
+      pasos: PASOS_PROSPECTO.map(({ id, nombre, icono, tipo, descripcion }) => ({ id, nombre, icono, tipo, descripcion })),
+      tareas: Object.fromEntries(Object.entries(TAREAS).map(([k, t]) => [k, { nombre: t.nombre, icono: t.icono }])) });
+    if (req.method === 'GET' && ruta === '/api/candidatos') return json(res, candidatos());
+    let m;
+    if (req.method === 'POST' && (m = ruta.match(/^\/api\/candidatos\/([\w-]+)$/))) {
+      const b = await cuerpo(req);
+      await M.actualizarCandidato(m[1], { seleccionado: b.seleccionado ? 'sí' : '' });
+      return json(res, { ok: true });
+    }
+    if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());
+    if (req.method === 'GET' && (m = ruta.match(/^\/api\/ejecuciones\/([\w-]+)$/))) return json(res, M.detalle(m[1]));
+    if (req.method === 'POST' && ruta === '/api/ejecuciones') {
+      const b = await cuerpo(req);
+      if (b.tarea) return json(res, [M.resumen(M.crearTarea(b.tarea, (b.arg || '').trim()))]);
+      const creadas = [], errores = [];
+      for (const s of b.slugs || []) {
+        try {
+          const desde = b.desde === 'auto' || !b.desde ? (b.sugeridos?.[s] || 'construir') : b.desde;
+          if (!M.esSimulado() && desde === 'construir') await M.actualizarCandidato(s, { seleccionado: 'sí' });
+          const nombre = M.leerCandidatos().filas.find(r => M.slugDe(r) === s)?.alojamiento;
+          creadas.push(M.resumen(M.crearProspecto(s, desde, nombre)));
+        } catch (err) { errores.push(`${s}: ${err.message}`); }
+      }
+      if (!creadas.length && errores.length) return fallo(res, errores.join('\n'));
+      return json(res, { creadas, errores });
+    }
+    if (req.method === 'POST' && (m = ruta.match(/^\/api\/ejecuciones\/([\w-]+)\/(aprobar|cancelar|reintentar|borrar)$/))) {
+      const b = await cuerpo(req);
+      const r = m[2] === 'aprobar' ? M.aprobar(m[1]) : m[2] === 'cancelar' ? M.cancelar(m[1]) : m[2] === 'reintentar' ? M.reintentar(m[1], b.desde) : M.borrar(m[1]);
+      return json(res, r ? M.resumen(r) : { ok: true });
+    }
+    if (req.method === 'GET' && ruta === '/api/eventos') {
+      res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' });
+      res.write('retry: 2000\n\n'); clientes.add(res);
+      const ping = setInterval(() => res.write(': ping\n\n'), 20000);
+      req.on('close', () => { clientes.delete(res); clearInterval(ping); });
+      return;
+    }
+    if (req.method === 'GET' && ruta.startsWith('/demo/')) return servir(res, join(ROOT, 'sites'), ruta.slice(6));
+    if (req.method === 'GET' && ruta.startsWith('/captura/')) return servir(res, join(ROOT, 'data/auditoria/capturas'), ruta.slice(9));
+    if (req.method === 'GET' && ruta === '/archivo') {
+      const r = url.searchParams.get('ruta') || '';
+      if (!/^(data|wiki)\//.test(r) || !/\.(md|json|csv|txt)$/.test(r)) return fallo(res, 'Solo archivos de data/ o wiki/', 403);
+      return servir(res, ROOT, r);
+    }
+    if (req.method === 'GET') return servir(res, PUB, ruta === '/' ? 'index.html' : ruta.slice(1));
+    fallo(res, 'No encontrado', 404);
+  } catch (err) { fallo(res, err, err.message?.startsWith('No existe') ? 404 : 400); }
+});
+
+server.on('error', err => {
+  if (err.code === 'EADDRINUSE') console.error(`✗ El puerto ${CONFIG.puerto} está ocupado: ¿ya está abierto el visor? Si no, usá VISOR_PUERTO=4322 npm run visor`);
+  else console.error(err);
+  process.exit(1);
+});
+// Solo escucha en esta Mac (127.0.0.1): el visor corre comandos, no tiene que verse desde la red.
+server.listen(CONFIG.puerto, '127.0.0.1', () => {
+  const u = `http://localhost:${CONFIG.puerto}`;
+  console.log(`\nVisor del workflow → ${u}${M.esSimulado() ? '  (SIMULACIÓN: no se toca nada)' : ''}\nHasta ${CONFIG.paralelo} pasos en paralelo. Ctrl+C para cerrar.\n`);
+  if (!process.argv.includes('--sin-abrir') && process.platform === 'darwin') exec(`open ${u}`);
+});
+const salir = () => { M.cerrarTodo(); process.exit(0); };
+process.on('SIGINT', salir); process.on('SIGTERM', salir);

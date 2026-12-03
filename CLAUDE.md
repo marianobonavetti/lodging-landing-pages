@@ -16,6 +16,8 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 | 6. Publicar | `/publicar <slug>` | `publicador` | landing verificada | `https://<slug>-demo.pages.dev` (Cloudflare Pages, gratis, noindex) |
 | 7. Contactar | `/mail <slug>` | `redactor` | diagnóstico + demo | borrador en `data/prospectos/<slug>/mail.md` |
 
+**Visor:** `npm run visor` abre una web local (http://localhost:4321) para elegir candidatos, lanzar estos pasos en paralelo, aprobar publicaciones y ver errores por paso. Ver [[visor]] (`wiki/herramientas/visor.md`).
+
 La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Mail enviado → Respondió / Vendido / Descartado`.
 
 ## Reglas que no se rompen
@@ -32,6 +34,7 @@ La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo a
 - `node scripts/verify.mjs <slug>` — web vieja vs landing nueva.
 - `node scripts/deploy.mjs <slug> [--final]` — build + verify + Cloudflare Pages.
 - `npm run preview` — sirve `sites/` en http://localhost:4173.
+- `npm run visor [-- --simular]` — visor del workflow en http://localhost:4321 (código en `visor/`).
 
 Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de Claude en la nube no llega a ellas (proxy 403).
 
@@ -41,6 +44,8 @@ Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de
 - `data/auditoria/<slug>.json` y `capturas/` — métricas y capturas de cada web.
 - `data/prospectos/<slug>/` — `source.json`, `fotos-originales/`, `content.json`, `verificacion.md`, `mail.md`.
 - `sites/<slug>/` — la landing lista para subir (`index.html`, `img/`, `_headers`).
+- `data/ejecuciones/` — historial del visor (fuera de git).
+- `visor/` — visor local: `server.mjs`, `motor.mjs` (cola y paralelo), `workflow.mjs` (pasos), `errores.mjs`, `public/`.
 - `templates/lodging/` — plantilla (`render.mjs`, `styles.css`, `icons.mjs`, esquema en `README.md`).
 
 ## Conocimiento: LLM Wiki (patrón de Karpathy)

@@ -14,6 +14,7 @@
 
 ## Herramientas
 - [Skills existentes](wiki/herramientas/skills-existentes.md): qué skills públicas sirven por etapa.
+- [Visor del workflow](wiki/herramientas/visor.md): web local estilo n8n para lanzar y seguir el workflow en paralelo.
 
 ## Outreach
 - [Mail de diagnóstico + demo](wiki/outreach/mail-diagnostico.md): estructura del mail de venta.

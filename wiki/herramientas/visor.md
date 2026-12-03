@@ -1,0 +1,35 @@
+---
+titulo: Visor del workflow
+tipo: herramienta
+fuentes: [pedido de Marian 2026-12-03 en el chat del proyecto]
+actualizado: 2026-12-03
+---
+# Visor del workflow
+
+Web local estilo n8n para manejar el workflow sin escribir comandos: ver candidatos, elegirlos, lanzar ejecuciones en paralelo y seguir cada paso con su registro en vivo.
+
+## Cómo se abre
+```bash
+npm run visor                 # http://localhost:4321 (en la Mac se abre solo)
+npm run visor -- --simular    # agentes de mentira: para probar sin gastar ni tocar archivos
+```
+Variables: `VISOR_PARALELO` (pasos a la vez, 3 por defecto), `VISOR_PUERTO`, `VISOR_MAX_TURNOS` (80).
+
+## Arquitectura (por qué así)
+- **Corre en la Mac de Marian** (`visor/server.mjs`, Node sin dependencias nuevas, escucha solo en 127.0.0.1). Las webs de los alojamientos no se ven desde la nube, y ahí ya están Claude Code, Wrangler y Playwright con sus sesiones.
+- **Cada paso de agente es `claude -p --agent <agente>`** con los mismos agentes de `.claude/agents/`. Usa el plan de Claude Code que ya tiene Marian: no hay costo extra. El Agent SDK pide una API key con cobro por uso, por eso no se usó.
+- **Publicar es `scripts/deploy.mjs`** directo (no hace falta un agente), y solo después del nodo **"Tu aprobación"**: nada se publica sin el clic de Marian.
+- **El visor es el único que cambia `estado` en `data/candidatos.csv`**, con escrituras en fila, así varios agentes en paralelo no se pisan. A los agentes se les agrega una regla (`REGLAS_VISOR` en `visor/workflow.mjs`): no preguntar, no tocar `estado`/`seleccionado`, y terminar con `ERROR: ...` si se traban.
+- **Auditar y Relevar corren solas** (esperan a que no haya nada corriendo), porque reescriben las listas.
+- Las ejecuciones se guardan en `data/ejecuciones/` (fuera de git). Si el visor se cierra a mitad de un paso, ese paso queda en error con "Reintentar".
+
+## Pasos de un prospecto
+Construir → Verificar → Tu aprobación → Publicar → Mail. Se puede arrancar desde cualquiera ("Según su estado" elige solo: Demo armada → Verificar, Verificada → aprobación, Publicada → Mail).
+Cada paso se da por bueno con un chequeo propio (`chequear` en `visor/workflow.mjs`): por ejemplo, Verificar falla si `verificacion.md` dice "NO LISTA" o el verificador pide volver al constructor.
+
+## Errores descriptivos
+`visor/errores.mjs` traduce fallas conocidas a "qué pasó" y "qué hacer": Claude sin sesión, límite de uso del plan, Wrangler sin login, web caída, faltan dependencias o Pillow, permiso de herramienta negado, tope de vueltas. Si el agente termina con `ERROR: ...`, eso se muestra tal cual. Para sumar un caso nuevo, agregar una regla ahí.
+
+## Pendiente / ideas
+- Ver el contenido de `mail.md` y `verificacion.md` dentro del visor con formato (hoy se abren como texto).
+- Botón "Mail enviado" que cambie el estado en `candidatos.csv`.
