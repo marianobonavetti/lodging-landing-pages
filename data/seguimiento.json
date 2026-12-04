@@ -1,6 +1,6 @@
 {
   "entremares": {
-    "estado": "Borrador creado",
+    "estado": "Publicada",
     "historial": [
       {
         "fecha": "2026-12-04T14:05:03.636Z",
@@ -13,6 +13,10 @@
       {
         "fecha": "2026-12-04T16:40:27.109Z",
         "estado": "Borrador creado"
+      },
+      {
+        "fecha": "2026-12-04T16:49:41.483Z",
+        "estado": "Publicada"
       }
     ],
     "borrador": {
@@ -20,7 +24,6 @@
       "mensaje": "1a241edb375515f7",
       "para": "entremares@gesell.com.ar",
       "fecha": "2026-12-04T16:40:27.109Z"
-    },
-    "borrador_creado": "2026-12-04T16:40:27.109Z"
+    }
   }
 }
