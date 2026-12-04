@@ -59,3 +59,6 @@ Marian pidió (2026-12-04) que la demo hable como la web original: Entremares di
 
 ## [2026-12-04] herramienta | Visor: "demo" abre la publicada
 Marian pidió (2026-12-04) que el link de demo del [[visor]] lleve a la demo de Cloudflare y no a la local. Ahora "demo" y "Ver demo" abren `https://<slug>-demo.pages.dev` cuando está publicada; si no, aparece "vista local" (la copia de la Mac, para revisar antes de aprobar).
+
+## [2026-12-04] herramienta | Visor: sin link "captura"
+Marian pidió (2026-12-04) sacar el link "captura" de la tabla de candidatos del [[visor]]: abría la captura de compu de la web vieja que saca el auditor. Las capturas se siguen generando en `data/auditoria/capturas/` para el auditor y el diagnóstico; solo se quitó el link y su ruta en el visor.

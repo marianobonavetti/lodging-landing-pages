@@ -61,7 +61,6 @@ function pintarCandidatos() {
   $('#tabla tbody').innerHTML = fs.map(c => {
     const a = c.archivos || {}, ej = c.ejecucion, u = c.ultima;
     const links = [c.web && `<a href="${esc(c.web)}" target="_blank" rel="noopener">web vieja</a>`,
-      a.captura && `<a href="/captura/${esc(c.slug)}-compu.jpg" target="_blank">captura</a>`,
       c.demo_publicada ? `<a href="${esc(c.demo_publicada)}" target="_blank" rel="noopener" title="Demo publicada en Cloudflare">demo</a>`
         : a.demo && `<a href="/demo/${esc(c.slug)}/" target="_blank" title="Todavía no está publicada: es la copia de tu Mac">vista local</a>`,
       a.verificacion && `<a href="/archivo?ruta=data/prospectos/${esc(c.slug)}/verificacion.md" target="_blank">verificación</a>`,
