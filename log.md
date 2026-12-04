@@ -50,3 +50,6 @@ Marian pidió (2026-12-04) seguir a los prospectos después del mail en una pest
 Marian eligió (2026-12-04) que cada unidad abra una ficha modal sobre la misma página. En `templates/lodging/`: carrusel liviano sin librerías (scroll-snap + flechas + teclado + contador), ficha `<dialog>` por unidad con todas sus fotos, descripción, `detalle[]`, `incluye[]` y WhatsApp con la unidad; `#<id>` la abre y atrás la cierra. Esquema en `templates/lodging/README.md`, constructor actualizado. [[entremares]] rehecho: fotos agrupadas por los epígrafes de su web (Mediana 4, Grande 5), verify sin errores. La demo principal no se toca hasta que Marian apruebe el preview.
 
 ## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
+
+## [2026-12-04] mail | entremares: borrador revisado después de la nueva publicación
+Se revisó `data/prospectos/entremares/mail.md` contra la demo publicada (con fichas por unidad): sigue vigente, mismos tres problemas (celular, "No segura", sin WhatsApp ni precios), link a https://entremares-demo.pages.dev, unas 160 palabras, sin precio del servicio y con pie para darse de baja. Ojo: la demo muestra las tarifas de escapadas de octubre 2026; las de temporada 2027 siguen pendientes con el cliente. No se envió: lo tiene que aprobar Marian.

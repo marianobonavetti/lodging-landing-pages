@@ -19,7 +19,7 @@ Miré la página que tienen hoy como la mira alguien que busca dónde quedarse e
 - Chrome la marca como "No segura" al lado de la dirección.
 - No hay botón de WhatsApp ni precios, así que el que quiere saber cuánto sale tiene que mandar un mail y esperar.
 
-En la nueva se lee bien en el teléfono, es segura, el WhatsApp queda siempre a mano con el mensaje ya armado y los lofts, las cabañas, la pileta y las tarifas se ven de un vistazo. Está hecha con sus propios textos y fotos, no inventé nada. Es solo una demo y Google no la muestra.
+En la nueva se lee bien en el teléfono, es segura, el WhatsApp queda siempre a mano con el mensaje ya armado, y los lofts, las cabañas, la pileta y las tarifas se ven de un vistazo. Está hecha con sus propios textos y fotos, no inventé nada. Es solo una demo y Google no la muestra.
 
 ¿Les gustaría verla juntos 10 minutos esta semana?
 
