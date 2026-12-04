@@ -129,6 +129,7 @@ const server = createServer(async (req, res) => {
       if (M.esSimulado()) borrador = { id: 'simulado', message: { id: '' } };
       else {
         const de = await G.remitente();
+        if (CONFIG.mail.nombre) de.nombre = CONFIG.mail.nombre;
         const imagen = existe(Mail.rutaCaptura(slug)) ? readFileSync(join(ROOT, Mail.rutaCaptura(slug))) : null;
         const raw = Mail.armarMIME({ de, para: datos.para, replyTo: CONFIG.mail.replyTo, asunto: datos.asunto, cuerpo: datos.cuerpo, demo, imagen, firma: CONFIG.mail.firma ? de.firma : '' });
         borrador = await G.guardarBorrador(raw, f?.borrador?.id);

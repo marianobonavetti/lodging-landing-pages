@@ -9,7 +9,7 @@ actualizado: 2026-12-04
 En la pestaña **Seguimiento** del [[visor]], "✉️ Ver mail y crear borrador" abre el mail que escribió el redactor (`data/prospectos/<slug>/mail.md`), editable, con la captura de la demo en celular. **"Crear borrador en Gmail"** lo deja en Borradores de **aurabit.ia@gmail.com**. **No se envía nada**: Marian lo abre en Gmail, lo revisa, toca Enviar y después marca "Mail enviado" en el visor.
 
 ## Cómo le llega al dueño
-- **De:** aurabit.ia@gmail.com, con el nombre que tenga la cuenta en Gmail. La API manda siempre desde la cuenta autorizada; para que salga como hola@aurabit.com.ar haría falta un servidor de correo de ese dominio (Google Workspace o similar, pago).
+- **De:** "Aurabits" <aurabit.ia@gmail.com>: el visor pone ese nombre en vez del de la cuenta (`VISOR_MAIL_NOMBRE`; vacío = el de la cuenta). Para que los mails escritos a mano en Gmail también salgan como Aurabits: Gmail → ⚙️ → Ver todos los ajustes → Cuentas → "Enviar como" → editar información → nombre "Aurabits". La API manda siempre desde la cuenta autorizada; para que salga como hola@aurabit.com.ar haría falta un servidor de correo de ese dominio (Google Workspace o similar, pago).
 - **Responder a:** hola@aurabit.com.ar (encabezado `Reply-To`). Cuando el dueño toca "Responder", le escribe a hola@ y llega a Marian por el reenvío del dominio. Se cambia con `VISOR_MAIL_REPLY_TO` (vacío = no se pone).
 - **Formato:** texto casi plano (párrafos y un link), y debajo del link la **captura de la demo en celular** (embebida, no adjunto) que al tocarla abre la demo. Lleva también la firma de Gmail de la cuenta (con `VISOR_MAIL_FIRMA=0` no).
 - **Para:** el email de `mail.md`; si falta, el de la web (`source.json`) o el de `candidatos.csv`. Si no hay ninguno, el visor no deja crear el borrador y lo dice.
@@ -18,7 +18,7 @@ En la pestaña **Seguimiento** del [[visor]], "✉️ Ver mail y crear borrador"
 Al crear el borrador: `Publicada → Borrador creado` (en `data/seguimiento.json` y `candidatos.csv`). "Mail enviado" lo marca Marian. Si ya hay un borrador, el diálogo lo muestra (fecha, destinatario, "Abrir en Gmail") y el botón pasa a **"Crear de nuevo en Gmail"**: saca el anterior de Borradores y crea uno nuevo con lo que está en pantalla (si ya lo mandaste o lo borraste, solo crea el nuevo). Pedido de Marian 2026-12-04.
 
 ## Reglas anti-spam (el visor avisa si no se cumplen)
-Texto plano, **un solo link** (la demo), **una imagen**, nada de "gratis", "oferta", "promo", "descuento", MAYÚSCULAS o "!!"; línea de baja ("Si no te interesa, avisame y no te escribo más"); cierre con una pregunta simple; menos de 180 palabras. Faltan email, asunto o link → no deja crear el borrador. Detalle en [[mail-diagnostico]].
+Texto plano, **un solo link** (la demo), **una imagen**, nada de "gratis", "oferta", "promo", "descuento", MAYÚSCULAS o "!!"; línea de baja ("Si no les interesa, avísennos y no les escribimos más"); cierre con una pregunta simple; menos de 180 palabras. Faltan email, asunto o link → no deja crear el borrador. Detalle en [[mail-diagnostico]].
 
 ## Configurar Gmail (una sola vez, gratis, ~5 minutos)
 1. Entrá a https://console.cloud.google.com con **aurabit.ia@gmail.com**. Arriba, selector de proyecto → **Proyecto nuevo** → nombre `Aurabit visor` → Crear.

@@ -65,3 +65,6 @@ Marian pidió (2026-12-04) sacar el link "captura" de la tabla de candidatos del
 
 ## [2026-12-04] herramienta | Visor: mail editable y borrador en Gmail
 Marian pidió (2026-12-04) tener el mail integrado al visor. En Seguimiento, "Ver mail y crear borrador" muestra `mail.md` editable, avisos anti-spam y la captura de la demo en celular; "Crear borrador en Gmail" lo deja en Borradores de aurabit.ia@gmail.com (API de Gmail, OAuth de escritorio, token en `.secretos/`), con Reply-To hola@aurabit.com.ar. Estado nuevo **Borrador creado**; "Mail enviado" lo sigue marcando Marian. Envío directo y escalonado preparados pero apagados. El redactor suma reglas anti-spam (texto plano, un link, una imagen, sin palabras de promo, línea de baja, pregunta al final). Ver [[gmail]].
+
+## [2026-12-04] outreach | Mail firmado por Marian y Bruno, remitente Aurabits
+Marian decidió (2026-12-04) que el mail lo escriban y firmen "Marian y Bruno, de Aurabits", en plural, porque con nombres queda más natural; lo que no quería era que el remitente dijera el nombre de la cuenta de Gmail. El visor ahora pone "Aurabits" como nombre del remitente (`CONFIG.mail.nombre`). Redactor y mail de Entremares actualizados. El WhatsApp sigue saliendo del teléfono de Marian con "Soy Marian". Ver [[mail-diagnostico]].
