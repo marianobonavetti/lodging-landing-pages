@@ -132,3 +132,34 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tenue); padd
   .top { padding: 10px 16px; } main { padding: 12px 16px 110px; }
   .acciones-top { margin-left: 0; width: 100%; }
 }
+
+/* WhatsApp en candidatos */
+.c-wa { width: 40px; text-align: center; }
+.wa-ico { color: #1fa855; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; }
+.wa-ico:hover { background: #e3f7ea; }
+.wa-ico.probable { opacity: .55; }
+.contador.wa { background: #1fa855; }
+
+/* Seguimiento */
+.seg-lista { display: grid; gap: 12px; max-width: 900px; }
+.seg { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; box-shadow: var(--sombra); }
+.seg.toca { border-color: #1fa855; box-shadow: 0 0 0 2px rgba(31,168,85,.15), var(--sombra); }
+.seg.cerrado { opacity: .7; }
+.seg-cab { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg-cab b { font-size: 16px; }
+.seg-cab select { margin-left: auto; font-size: 13px; padding: 4px 8px; }
+.seg-datos { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 8px 0 4px; font-size: 13px; }
+.seg-datos input[type=date] { padding: 2px 6px; font-size: 12px; }
+.seg-linea { color: var(--suave); font-size: 13px; margin: 4px 0; }
+.seg .botones { margin: 10px 0 0; align-items: center; }
+.pill.est-toca { background: #e3f7ea; color: #15803d; font-weight: 600; }
+.pill.est-ok { background: var(--ok-bg); color: var(--ok); }
+.aviso-wa { background: #e3f7ea; color: #14532d; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 13px; }
+.wa-msg { margin-top: 10px; }
+.wa-msg summary { cursor: pointer; font-weight: 600; }
+.wa-msg textarea { width: 100%; margin-top: 8px; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; font: inherit; background: var(--panel); color: inherit; resize: vertical; }
+button.wa-btn { background: #1fa855; border-color: #1fa855; color: #fff; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pill.est-toca, :root:not([data-theme="light"]) .aviso-wa { background: #12301f; color: #4ade80; }
+  :root:not([data-theme="light"]) .wa-ico:hover { background: #12301f; }
+}

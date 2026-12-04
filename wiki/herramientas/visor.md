@@ -2,7 +2,7 @@
 titulo: Visor del workflow
 tipo: herramienta
 fuentes: [pedido de Marian 2026-12-03 en el chat del proyecto]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 # Visor del workflow
 
@@ -38,6 +38,15 @@ Cada paso se da por bueno con un chequeo propio (`chequear` en `visor/workflow.m
 ## Errores descriptivos
 `visor/errores.mjs` traduce fallas conocidas a "qué pasó" y "qué hacer": Claude sin sesión, límite de uso del plan, Wrangler sin login, web caída, faltan dependencias o Pillow, permiso de herramienta negado, tope de vueltas. Si el agente termina con `ERROR: ...`, eso se muestra tal cual. Para sumar un caso nuevo, agregar una regla ahí.
 
+## Seguimiento (pestaña aparte, desde 2026-12-04)
+Una tarjeta por prospecto con demo publicada: `Publicada → Mail enviado → Toca WhatsApp → WhatsApp enviado → Respondió → Cerrado (Vendido / Descartado)`.
+- "Marqué mail enviado" guarda la fecha (se puede corregir con el selector de fecha). A los 3 días sin respuesta (`VISOR_DIAS_WHATSAPP`) pasa a **Toca WhatsApp**: la tarjeta se pone verde, la pestaña muestra cuántos hay y aparece el mensaje armado.
+- "Abrir WhatsApp" abre `wa.me` con el mensaje: **Marian toca Enviar**, el visor no manda nada. El texto se puede editar ahí mismo y queda guardado.
+- El selector de la derecha cambia el estado a mano (volver atrás borra las fechas posteriores).
+- Se guarda en `data/seguimiento.json` y se sube a GitHub como el resto; `estado` de `candidatos.csv` se actualiza (Mail enviado, Respondió, Vendido, Descartado). En `--simular` queda solo en memoria.
+- Reglas del mensaje y del teléfono en [[whatsapp-seguimiento]]. Código: `visor/seguimiento.mjs`.
+
+En **Candidatos** hay una columna chica **WA** con el ícono de WhatsApp (link `wa.me` al alojamiento) si el teléfono es celular; más claro si es "probable"; "fijo" si no tiene WhatsApp.
+
 ## Pendiente / ideas
 - Ver el contenido de `mail.md` y `verificacion.md` dentro del visor con formato (hoy se abren como texto).
-- Botón "Mail enviado" que cambie el estado en `candidatos.csv`.
