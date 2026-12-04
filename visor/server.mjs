@@ -12,6 +12,8 @@ import { PASOS_PROSPECTO, TAREAS, pasoSugerido } from './workflow.mjs';
 import * as M from './motor.mjs';
 import * as S from './seguimiento.mjs';
 import { sincronizar } from './git.mjs';
+import * as G from './gmail.mjs';
+import * as Mail from './mail.mjs';
 
 if (process.argv.includes('--simular')) { M.setSimular(true); S.setSimulado(true); }
 const PUB = join(ROOT, 'visor/public');
@@ -86,6 +88,58 @@ const server = createServer(async (req, res) => {
       enviar('seguimiento', { slug });
       return json(res, { ok: true });
     }
+    // ---------- Mail y Gmail ----------
+    if (req.method === 'GET' && ruta === '/api/gmail') return json(res, G.estado());
+    if (req.method === 'GET' && ruta === '/api/gmail/conectar') { res.writeHead(302, { location: G.urlAutorizar() }); return res.end(); }
+    if (req.method === 'POST' && ruta === '/api/gmail/desconectar') { G.desconectar(); return json(res, { ok: true }); }
+    if (req.method === 'GET' && ruta === '/api/gmail/oauth') {
+      const volver = msg => { res.writeHead(302, { location: `http://localhost:${CONFIG.puerto}/?gmail=${encodeURIComponent(msg)}#seguimiento` }); res.end(); };
+      if (url.searchParams.get('error')) return volver('No se autorizó Gmail (' + url.searchParams.get('error') + ').');
+      try { return volver('ok:' + await G.recibirCodigo(url.searchParams.get('code'), url.searchParams.get('state'))); }
+      catch (err) { return volver(err.message); }
+    }
+    if ((m = ruta.match(/^\/api\/mail\/([\w-]+)(?:\/(captura|borrador))?$/))) {
+      const slug = m[1], { filas } = M.leerCandidatos();
+      const r = filas.find(x => M.slugDe(x) === slug);
+      if (!r) throw new Error(`"${slug}" no está en data/candidatos.csv`);
+      const f = S.listar(filas, M.slugDe).find(x => x.slug === slug);
+      const demo = f?.demo || S.demoPublicada(r, slug);
+      const subir = msg => CONFIG.git && !M.esSimulado() && sincronizar([Mail.rutaMail(slug), Mail.rutaCaptura(slug), S.ARCHIVO, 'data/candidatos.csv'], msg, (t, x) => console.log(x));
+      if (req.method === 'GET' && !m[2]) {
+        const md = Mail.leer(slug), opciones = Mail.emails(slug, r);
+        const datos = md ? { para: md.meta.para || opciones[0] || '', asunto: md.asunto, cuerpo: md.cuerpo } : null;
+        return json(res, { slug, alojamiento: r.alojamiento, demo, existe: !!md, ...datos, opciones,
+          avisos: datos ? Mail.revisar(datos, demo) : [], captura: existe(Mail.rutaCaptura(slug)),
+          borrador: f?.borrador ? { ...f.borrador, link: G.linkBorrador(f.borrador.mensaje) } : null, gmail: G.estado() });
+      }
+      if (req.method !== 'POST') return fallo(res, 'No encontrado', 404);
+      const b = await cuerpo(req);
+      if (m[2] === 'captura') {
+        if (!demo) throw new Error('Todavía no hay demo publicada para sacarle la captura.');
+        await Mail.capturar(slug, demo); return json(res, { ok: true });
+      }
+      const datos = { para: String(b.para || '').trim(), asunto: String(b.asunto || '').trim(), cuerpo: Mail.aTextoPlano(String(b.cuerpo || '')) };
+      if (!M.esSimulado()) Mail.guardar(slug, datos);
+      if (!m[2]) { subir(`Mail: ${slug} editado (visor)`); return json(res, { ok: true, avisos: Mail.revisar(datos, demo) }); }
+      // Crear (o actualizar) el borrador en Gmail. No se envía nada.
+      const graves = Mail.revisar(datos, demo).filter(a => a.grave);
+      if (graves.length) throw new Error(graves.map(a => a.t).join('\n'));
+      if (!existe(Mail.rutaCaptura(slug)) && demo && !M.esSimulado()) await Mail.capturar(slug, demo);
+      let borrador;
+      if (M.esSimulado()) borrador = { id: 'simulado', message: { id: '' } };
+      else {
+        const de = await G.remitente();
+        const imagen = existe(Mail.rutaCaptura(slug)) ? readFileSync(join(ROOT, Mail.rutaCaptura(slug))) : null;
+        const raw = Mail.armarMIME({ de, para: datos.para, replyTo: CONFIG.mail.replyTo, asunto: datos.asunto, cuerpo: datos.cuerpo, demo, imagen, firma: CONFIG.mail.firma ? de.firma : '' });
+        borrador = await G.guardarBorrador(raw, f?.borrador?.id);
+      }
+      const est = S.actualizar(slug, { accion: 'borrador', id: borrador.id, mensaje: borrador.message?.id, para: datos.para });
+      if (est.csv && !M.esSimulado()) await M.actualizarCandidato(slug, { estado: est.csv });
+      subir(`Mail: borrador en Gmail para ${slug} (visor)`);
+      enviar('seguimiento', { slug });
+      return json(res, { ok: true, actualizado: !!f?.borrador?.id, link: G.linkBorrador(borrador.message?.id) });
+    }
+    if (req.method === 'GET' && (m = ruta.match(/^\/captura\/([\w-]+)$/))) return servir(res, ROOT, Mail.rutaCaptura(m[1]));
     if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());
     if (req.method === 'GET' && (m = ruta.match(/^\/api\/ejecuciones\/([\w-]+)$/))) return json(res, M.detalle(m[1]));
     if (req.method === 'POST' && ruta === '/api/ejecuciones') {

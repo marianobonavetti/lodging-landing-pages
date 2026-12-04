@@ -9,9 +9,9 @@ export const ARCHIVO = 'data/seguimiento.json';
 const RUTA = join(ROOT, ARCHIVO);
 export const DIAS_WHATSAPP = +(process.env.VISOR_DIAS_WHATSAPP || 3);
 // Estados que se guardan. "Toca WhatsApp" no se guarda: se calcula (Mail enviado + DIAS_WHATSAPP días sin respuesta).
-export const ESTADOS = ['Publicada', 'Mail enviado', 'WhatsApp enviado', 'Respondió', 'Cerrado'];
+export const ESTADOS = ['Publicada', 'Borrador creado', 'Mail enviado', 'WhatsApp enviado', 'Respondió', 'Cerrado'];
 // Estados de candidatos.csv que ya significan "tiene demo publicada".
-const POST_DEMO = ['Publicada', 'Mail enviado', 'Respondió', 'Vendido', 'Descartado'];
+const POST_DEMO = ['Publicada', 'Borrador creado', 'Mail enviado', 'Respondió', 'Vendido', 'Descartado'];
 
 // ---------- Teléfonos argentinos → número de WhatsApp (549 + área + número, sin 0 ni 15) ----------
 const AREAS_3 = new Set('220 221 223 230 236 237 249 260 261 263 264 266 280 291 294 297 299 341 342 343 345 348 351 353 358 362 364 370 376 379 380 381 383 385 387 388'.split(' '));
@@ -81,7 +81,7 @@ function demoDe(r, slug) {
 }
 function fila(r, slug) {
   const s = cargar()[slug] || {};
-  const guardado = s.estado || (POST_DEMO.includes(r.estado) && r.estado !== 'Publicada' ? (r.estado === 'Mail enviado' ? 'Mail enviado' : r.estado === 'Respondió' ? 'Respondió' : 'Cerrado') : 'Publicada');
+  const guardado = s.estado || (POST_DEMO.includes(r.estado) && r.estado !== 'Publicada' ? (['Borrador creado', 'Mail enviado', 'Respondió'].includes(r.estado) ? r.estado : 'Cerrado') : 'Publicada');
   const dMail = diasDesde(s.mail_enviado);
   const toca = guardado === 'Mail enviado' && dMail != null && dMail >= DIAS_WHATSAPP;
   const demo = demoDe(r, slug);
@@ -90,11 +90,11 @@ function fila(r, slug) {
     slug, alojamiento: r.alojamiento, localidad: r.localidad, email: r.email, telefono: r.telefono, web: r.web, demo,
     estado: toca ? 'Toca WhatsApp' : guardado, estadoGuardado: guardado,
     resultado: s.resultado || (['Vendido', 'Descartado'].includes(r.estado) ? r.estado : null),
-    fechas: { mail_enviado: s.mail_enviado || null, whatsapp_enviado: s.whatsapp_enviado || null, respondio: s.respondio || null, cerrado: s.cerrado || null },
+    fechas: { borrador_creado: s.borrador_creado || null, mail_enviado: s.mail_enviado || null, whatsapp_enviado: s.whatsapp_enviado || null, respondio: s.respondio || null, cerrado: s.cerrado || null },
     diasDesdeMail: dMail, faltanParaWhatsApp: guardado === 'Mail enviado' && dMail != null ? Math.max(0, DIAS_WHATSAPP - dMail) : null,
     wa: whatsappProspecto(slug, r.telefono),
     mensaje: s.mensaje || sug.texto, mensajeFuente: s.mensaje ? 'editado' : sug.fuente, mensajeSugerido: sug.texto,
-    notas: s.notas || '', historial: s.historial || [],
+    notas: s.notas || '', historial: s.historial || [], borrador: s.borrador || null,
     archivos: { mail: !!leerMd(slug, 'mail.md'), whatsapp: !!leerMd(slug, 'whatsapp.md') },
   };
 }
@@ -109,6 +109,10 @@ export function actualizar(slug, b) {
   };
   let csv = null;
   switch (b.accion) {
+    case 'borrador': // lo llama el visor al crear el borrador en Gmail (no lo manda: eso lo marca Marian)
+      s.borrador = { id: b.id, mensaje: b.mensaje, para: b.para, fecha: hoy() };
+      if (['Publicada', 'Borrador creado'].includes(s.estado)) { pasar('Borrador creado', 'borrador_creado'); csv = 'Borrador creado'; }
+      break;
     case 'mail': pasar('Mail enviado', 'mail_enviado'); csv = 'Mail enviado'; break;
     case 'whatsapp': pasar('WhatsApp enviado', 'whatsapp_enviado'); break;
     case 'respondio': pasar('Respondió', 'respondio'); csv = 'Respondió'; break;
@@ -119,9 +123,10 @@ export function actualizar(slug, b) {
       if (!ESTADOS.includes(b.estado)) throw new Error('Estado desconocido: ' + b.estado);
       if (b.estado !== 'Cerrado') delete s.resultado;
       // Volver atrás borra las fechas de los pasos posteriores; avanzar a mano pone la fecha solo si no estaba.
-      for (const [campo, i] of [['mail_enviado', 1], ['whatsapp_enviado', 2], ['respondio', 3], ['cerrado', 4]]) if (i > ESTADOS.indexOf(b.estado)) delete s[campo];
-      pasar(b.estado, { 'Mail enviado': 'mail_enviado', 'WhatsApp enviado': 'whatsapp_enviado', 'Respondió': 'respondio' }[b.estado], true);
-      csv = { Publicada: 'Publicada', 'Mail enviado': 'Mail enviado', 'WhatsApp enviado': 'Mail enviado', 'Respondió': 'Respondió', Cerrado: s.resultado || null }[b.estado];
+      for (const [campo, e] of [['borrador_creado', 'Borrador creado'], ['mail_enviado', 'Mail enviado'], ['whatsapp_enviado', 'WhatsApp enviado'], ['respondio', 'Respondió'], ['cerrado', 'Cerrado']])
+        if (ESTADOS.indexOf(e) > ESTADOS.indexOf(b.estado)) delete s[campo];
+      pasar(b.estado, { 'Borrador creado': 'borrador_creado', 'Mail enviado': 'mail_enviado', 'WhatsApp enviado': 'whatsapp_enviado', 'Respondió': 'respondio' }[b.estado], true);
+      csv = { Publicada: 'Publicada', 'Borrador creado': 'Borrador creado', 'Mail enviado': 'Mail enviado', 'WhatsApp enviado': 'Mail enviado', 'Respondió': 'Respondió', Cerrado: s.resultado || null }[b.estado];
       break;
     case 'fecha_mail': s.mail_enviado = fecha; break;
     case 'mensaje': if (b.mensaje && b.mensaje.trim()) s.mensaje = b.mensaje.trim(); else delete s.mensaje; break;

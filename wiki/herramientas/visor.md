@@ -42,7 +42,7 @@ Cada paso se da por bueno con un chequeo propio (`chequear` en `visor/workflow.m
 `visor/errores.mjs` traduce fallas conocidas a "qué pasó" y "qué hacer": Claude sin sesión, límite de uso del plan, Wrangler sin login, web caída, faltan dependencias o Pillow, permiso de herramienta negado, tope de vueltas. Si el agente termina con `ERROR: ...`, eso se muestra tal cual. Para sumar un caso nuevo, agregar una regla ahí.
 
 ## Seguimiento (pestaña aparte, desde 2026-12-04)
-Una tarjeta por prospecto con demo publicada: `Publicada → Mail enviado → Toca WhatsApp → WhatsApp enviado → Respondió → Cerrado (Vendido / Descartado)`.
+Una tarjeta por prospecto con demo publicada: `Publicada → Borrador creado → Mail enviado → Toca WhatsApp → WhatsApp enviado → Respondió → Cerrado (Vendido / Descartado)`.
 - "Marqué mail enviado" guarda la fecha (se puede corregir con el selector de fecha). A los 3 días sin respuesta (`VISOR_DIAS_WHATSAPP`) pasa a **Toca WhatsApp**: la tarjeta se pone verde, la pestaña muestra cuántos hay y aparece el mensaje armado.
 - "Abrir WhatsApp" abre `wa.me` con el mensaje: **Marian toca Enviar**, el visor no manda nada. El texto se puede editar ahí mismo y queda guardado.
 - El selector de la derecha cambia el estado a mano (volver atrás borra las fechas posteriores).
@@ -51,5 +51,9 @@ Una tarjeta por prospecto con demo publicada: `Publicada → Mail enviado → To
 
 En **Candidatos** hay una columna chica **WA** con el ícono de WhatsApp (link `wa.me` al alojamiento) si el teléfono es celular; más claro si es "probable"; "fijo" si no tiene WhatsApp.
 
+## Mail y borrador en Gmail (desde 2026-12-04)
+En cada tarjeta de Seguimiento, **"✉️ Ver mail y crear borrador"** abre el `mail.md` editable (para, asunto, texto), los avisos anti-spam y la captura de la demo en celular. **"Crear borrador en Gmail"** lo deja en Borradores de aurabit.ia@gmail.com (con Reply-To hola@aurabit.com.ar) y pasa el estado a **Borrador creado**; no se envía nada. Configuración y paso a paso de Google en [[gmail]].
+
 ## Pendiente / ideas
-- Ver el contenido de `mail.md` y `verificacion.md` dentro del visor con formato (hoy se abren como texto).
+- Ver `verificacion.md` dentro del visor con formato (hoy se abre como texto).
+- Botón "Enviar" directo y envío escalonado: preparados en `visor/gmail.mjs`, apagados.

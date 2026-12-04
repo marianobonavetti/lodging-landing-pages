@@ -18,4 +18,11 @@ export const CONFIG = {
   git: process.env.VISOR_GIT !== '0',
   // Tope de vueltas por agente, para que uno trabado no consuma el plan entero.
   maxTurnos: +(process.env.VISOR_MAX_TURNOS || 80),
+  // Borradores de mail en Gmail (pestaña Seguimiento). Ver wiki/herramientas/gmail.md.
+  mail: {
+    cuenta: process.env.VISOR_GMAIL_CUENTA || 'aurabit.ia@gmail.com',      // casilla donde quedan los borradores (y desde la que sale)
+    replyTo: process.env.VISOR_MAIL_REPLY_TO ?? 'hola@aurabit.com.ar',     // "Responder" va acá ('' para no ponerlo)
+    firma: process.env.VISOR_MAIL_FIRMA !== '0',                            // agrega la firma de Gmail al borrador
+    envioDirecto: false,                                                    // botón Enviar / envío escalonado: todavía no
+  },
 };

@@ -119,7 +119,7 @@ let seg = { filas: [], dias: 3, estados: [] };
 const fechaCorta = f => f ? new Date(f).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) : '';
 const isoDia = f => { const d = f ? new Date(f) : new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const hace = n => n == null ? '' : n === 0 ? 'hoy' : n === 1 ? 'ayer' : `hace ${n} días`;
-const ORDEN_SEG = { 'Toca WhatsApp': 0, 'Respondió': 1, 'Publicada': 2, 'Mail enviado': 3, 'WhatsApp enviado': 4, 'Cerrado': 9 };
+const ORDEN_SEG = { 'Toca WhatsApp': 0, 'Respondió': 1, 'Publicada': 2, 'Borrador creado': 2.5, 'Mail enviado': 3, 'WhatsApp enviado': 4, 'Cerrado': 9 };
 async function cargarSeguimiento() {
   seg = await api('/api/seguimiento');
   const n = seg.filas.filter(f => f.estado === 'Toca WhatsApp').length;
@@ -136,13 +136,14 @@ function pintarSeguimiento() {
 function tarjetaSeg(f) {
   const est = f.estado, F = f.fechas, w = f.wa;
   const cls = { 'Toca WhatsApp': 'toca', 'Respondió': 'ok', Cerrado: 'cerrado' }[est] || '';
-  const linea = [F.mail_enviado && `✉️ Mail ${fechaCorta(F.mail_enviado)} (${hace(f.diasDesdeMail)})`,
+  const linea = [F.borrador_creado && !F.mail_enviado && `📝 Borrador en Gmail ${fechaCorta(F.borrador_creado)}`, F.mail_enviado && `✉️ Mail ${fechaCorta(F.mail_enviado)} (${hace(f.diasDesdeMail)})`,
     F.whatsapp_enviado && `💬 WhatsApp ${fechaCorta(F.whatsapp_enviado)}`, F.respondio && `↩︎ Respondió ${fechaCorta(F.respondio)}`,
     F.cerrado && `🏁 Cerrado ${fechaCorta(F.cerrado)}${f.resultado ? ' · ' + f.resultado : ''}`].filter(Boolean).join(' · ');
   const espera = est === 'Mail enviado' && f.faltanParaWhatsApp != null ? `Si no responden, el WhatsApp toca ${f.faltanParaWhatsApp === 1 ? 'mañana' : `en ${f.faltanParaWhatsApp} días`}.` : '';
   const contacto = w ? (w.tipo === 'fijo' ? `<span class="sub">☎ ${esc(w.original)} (fijo, sin WhatsApp)</span>` : `<span class="sub" title="${esc(TIPO_WA[w.tipo])}">${w.tipo === 'probable' ? '¿celular? ' : ''}${esc(fmtWA(w.numero))}</span>`) : '<span class="sub">Sin teléfono</span>';
   const botones = {
-    'Publicada': `<button class="pri" data-seg="mail">✉️ Marqué mail enviado</button>`,
+    'Publicada': `<button class="pri" data-seg="ver-mail">✉️ Ver mail y crear borrador</button><button data-seg="mail">Marqué mail enviado</button>`,
+    'Borrador creado': `<button data-seg="ver-mail">✉️ Ver mail / borrador</button>${f.borrador ? `<a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener">Abrir Gmail</a>` : ''}<button class="pri" data-seg="mail">✓ Marqué mail enviado</button>`,
     'Mail enviado': `<button data-seg="respondio">↩︎ Respondió</button>`,
     'Toca WhatsApp': `<button data-seg="whatsapp">✓ Marqué WhatsApp enviado</button><button data-seg="respondio">↩︎ Respondió</button>`,
     'WhatsApp enviado': `<button data-seg="respondio">↩︎ Respondió</button><button data-seg="cerrar" data-res="Descartado">Sin respuesta: descartar</button>`,
@@ -173,7 +174,7 @@ function tarjetaSeg(f) {
     </div>
     <div class="seg-datos">
       <a href="${esc(f.demo)}" target="_blank" rel="noopener">demo</a>
-      ${f.archivos.mail ? `<a href="/archivo?ruta=data/prospectos/${esc(f.slug)}/mail.md" target="_blank">mail.md</a>` : ''}
+      ${f.archivos.mail ? `<a href="#" data-seg="ver-mail">mail</a>` : ''}
       ${f.email ? `<span class="sub">✉ ${esc(f.email)}</span>` : ''} ${contacto}
       ${F.mail_enviado && est !== 'Cerrado' ? `<label class="sub">Mail enviado el <input type="date" data-seg="fecha_mail" value="${isoDia(F.mail_enviado)}"></label>` : ''}
     </div>
@@ -185,8 +186,9 @@ function tarjetaSeg(f) {
 }
 async function accionSeg(slug, body) { await api('/api/seguimiento/' + slug, body); await cargarSeguimiento(); }
 $('#segLista').addEventListener('click', accion(async ev => {
-  const b = ev.target.closest('button[data-seg]'); if (!b) return;
+  const b = ev.target.closest('button[data-seg], a[data-seg]'); if (!b) return;
   const card = b.closest('.seg'), slug = card.dataset.slug, f = seg.filas.find(x => x.slug === slug), acc = b.dataset.seg;
+  if (acc === 'ver-mail') { ev.preventDefault(); await abrirMail(slug); return; }
   const texto = card.querySelector('[data-msg]')?.value.trim();
   if (acc === 'abrir-wa') {
     if (texto && texto !== f.mensaje) await api('/api/seguimiento/' + slug, { accion: 'mensaje', mensaje: texto === f.mensajeSugerido ? '' : texto });
@@ -214,6 +216,70 @@ $('#segLista').addEventListener('change', accion(async ev => {
   }
 }));
 $('#fCerrados').addEventListener('input', pintarSeguimiento);
+
+// ---------- Mail: ver/editar mail.md y crear el borrador en Gmail (no envía nada) ----------
+let mailActual = null;
+async function abrirMail(slug) {
+  mailActual = await api('/api/mail/' + slug);
+  pintarMail(); const d = $('#dlgMail'); if (!d.open) d.showModal();
+}
+function pintarMail() {
+  const m = mailActual, g = m.gmail;
+  $('#dlgMailTit').textContent = 'Mail para ' + m.alojamiento;
+  const gm = !g.cliente ? `<div class="aviso-mail">Gmail no está configurado todavía: seguí la guía <a href="/archivo?ruta=wiki/herramientas/gmail.md" target="_blank">wiki/herramientas/gmail.md</a> (5 minutos, gratis).</div>`
+    : !g.conectado ? `<div class="aviso-mail">Gmail no está conectado. <a href="/api/gmail/conectar"><button class="pri">Conectar Gmail (${esc(g.esperada)})</button></a></div>`
+    : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b>${g.replyTo ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
+  if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}<div class="vacio">Todavía no hay borrador para este prospecto. Lanzá el paso <b>✉️ Mail</b> desde Candidatos (el agente redactor lo escribe).</div>`; return; }
+  const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : ''}">${esc(a.t)}</li>`).join('');
+  $('#dlgMailCuerpo').innerHTML = `${gm}
+    <div class="mail-grid">
+      <div class="mail-form">
+        <label>Para <input data-m="para" list="mailOpciones" value="${esc(m.para)}" placeholder="email del alojamiento"></label>
+        <datalist id="mailOpciones">${m.opciones.map(o => `<option value="${esc(o)}">`).join('')}</datalist>
+        ${m.opciones.length > 1 ? `<div class="sub">En su web figuran: ${m.opciones.map(esc).join(', ')}</div>` : ''}
+        <label>Asunto <input data-m="asunto" value="${esc(m.asunto)}"></label>
+        <label>Texto <textarea data-m="cuerpo" rows="17">${esc(m.cuerpo)}</textarea></label>
+        ${avisos ? `<ul class="avisos-mail">${avisos}</ul>` : '<div class="sub ok-mail">✓ Pasa las reglas anti-spam (un link, una imagen, sin palabras de promo, línea de baja, pregunta al final).</div>'}
+      </div>
+      <div class="mail-img">
+        <div class="sub">Va debajo del link, y al tocarla abre la demo:</div>
+        ${m.captura ? `<a href="${esc(m.demo)}" target="_blank" rel="noopener"><img src="/captura/${esc(m.slug)}?t=${Date.now()}" alt="Captura de la demo en celular"></a>` : '<div class="vacio">Sin captura todavía: se saca sola al crear el borrador.</div>'}
+        <button data-m="captura">${m.captura ? '↻ Rehacer captura' : '📸 Sacar captura'}</button>
+      </div>
+    </div>
+    <div class="botones">
+      <button data-m="guardar">Guardar cambios</button>
+      <button class="pri" data-m="borrador" ${g.conectado ? '' : 'disabled title="Primero conectá Gmail"'}>${m.borrador ? '↻ Actualizar borrador en Gmail' : '📝 Crear borrador en Gmail'}</button>
+      <button disabled title="Más adelante: por ahora lo mandás vos desde Gmail">Enviar (pronto)</button>
+      ${m.borrador ? `<a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir el borrador en Gmail</a> <span class="sub">creado ${fecha(m.borrador.fecha)}</span>` : ''}
+    </div>
+    <div class="sub">Nada se envía desde acá: el borrador queda en Gmail, lo revisás y tocás Enviar vos. Después marcá "Mail enviado".</div>`;
+}
+const datosMail = () => Object.fromEntries(['para', 'asunto', 'cuerpo'].map(k => [k, $(`#dlgMailCuerpo [data-m="${k}"]`)?.value ?? '']));
+$('#dlgMailCuerpo').addEventListener('click', accion(async ev => {
+  const b = ev.target.closest('[data-m]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'TEXTAREA') return;
+  ev.preventDefault();
+  const slug = mailActual.slug, acc = b.dataset.m;
+  const recargar = async () => { const d = datosMail(); mailActual = await api('/api/mail/' + slug); if (mailActual.existe) Object.assign(mailActual, d); pintarMail(); };
+  b.disabled = true;
+  try {
+    if (acc === 'desconectar') { await api('/api/gmail/desconectar', {}); await recargar(); }
+    if (acc === 'guardar') { const r = await api('/api/mail/' + slug, datosMail()); mailActual = { ...mailActual, ...datosMail(), avisos: r.avisos }; pintarMail(); toast('Guardado en mail.md.'); }
+    if (acc === 'captura') { toast('Sacando la captura de la demo en celular…'); await api(`/api/mail/${slug}/captura`, {}); await recargar(); toast('Captura lista.'); }
+    if (acc === 'borrador') {
+      toast('Creando el borrador en Gmail…');
+      const r = await api(`/api/mail/${slug}/borrador`, datosMail());
+      mailActual = await api('/api/mail/' + slug); pintarMail(); cargarSeguimiento();
+      toast(`${r.actualizado ? 'Borrador actualizado' : 'Borrador creado'} en Gmail. Revisalo ahí y mandalo vos; después marcá "Mail enviado".`);
+    }
+  } finally { if (document.contains(b)) b.disabled = false; }
+}));
+// Al volver de autorizar en Google.
+(() => {
+  const g = new URLSearchParams(location.search).get('gmail'); if (!g) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  setTimeout(() => g.startsWith('ok:') ? toast('Gmail conectado: ' + g.slice(3)) : toast('Gmail: ' + g, true), 300);
+})();
 
 // ---------- Ejecuciones ----------
 async function cargarEjecuciones() { (await api('/api/ejecuciones')).forEach(e => ejecs.set(e.id, e)); pintarLista(); }

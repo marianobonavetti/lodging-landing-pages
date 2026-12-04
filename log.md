@@ -62,3 +62,6 @@ Marian pidió (2026-12-04) que el link de demo del [[visor]] lleve a la demo de 
 
 ## [2026-12-04] herramienta | Visor: sin link "captura"
 Marian pidió (2026-12-04) sacar el link "captura" de la tabla de candidatos del [[visor]]: abría la captura de compu de la web vieja que saca el auditor. Las capturas se siguen generando en `data/auditoria/capturas/` para el auditor y el diagnóstico; solo se quitó el link y su ruta en el visor.
+
+## [2026-12-04] herramienta | Visor: mail editable y borrador en Gmail
+Marian pidió (2026-12-04) tener el mail integrado al visor. En Seguimiento, "Ver mail y crear borrador" muestra `mail.md` editable, avisos anti-spam y la captura de la demo en celular; "Crear borrador en Gmail" lo deja en Borradores de aurabit.ia@gmail.com (API de Gmail, OAuth de escritorio, token en `.secretos/`), con Reply-To hola@aurabit.com.ar. Estado nuevo **Borrador creado**; "Mail enviado" lo sigue marcando Marian. Envío directo y escalonado preparados pero apagados. El redactor suma reglas anti-spam (texto plano, un link, una imagen, sin palabras de promo, línea de baja, pregunta al final). Ver [[gmail]].
