@@ -14,7 +14,7 @@ Si a los **3 días** del [[mail-diagnostico]] no respondieron, el prospecto pasa
 
 ## El mensaje
 3 a 5 líneas, rioplatense, cercano, mismo trato que el mail:
-1. Saludo (el mismo del mail: "Hola María y Gustavo, ¿cómo andan?") y que es Marian.
+1. Saludo (el mismo del mail: "Hola María y Gustavo, ¿cómo andan?") y que escribe Aurabits ("Les escribimos de Aurabits"), en plural.
 2. Si les llegó el mail con el diseño nuevo para la web de <alojamiento>.
 3. El link de la demo por si no la vieron.
 4. ¿Qué les pareció?

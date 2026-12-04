@@ -153,7 +153,7 @@ export function mensajeSugerido(slug, nombre, demo) {
   if (wa?.cuerpo) return { texto: wa.cuerpo.replace(/\n---[\s\S]*$/, '').trim(), fuente: 'whatsapp.md' };
   const mail = leerMd(slug, 'mail.md');
   const saludo = mail?.cuerpo.match(/^Hola\b.*$/m)?.[0].trim() || 'Hola, ¿cómo andan?';
-  const texto = `${saludo} Soy Marian.\nHace unos días les mandé un mail con un diseño nuevo para la web de ${nombre}, ¿les llegó?\n` +
-    `Les dejo la demo por si no la pudieron ver: ${demo}\n¿Qué les pareció? Cualquier cosa me escriben por acá.`;
+  const texto = `${saludo} Les escribimos de Aurabits.\nHace unos días les mandamos un mail con un diseño nuevo para la web de ${nombre}, ¿les llegó?\n` +
+    `Les dejamos la demo por si no la pudieron ver: ${demo}\n¿Qué les pareció? Cualquier cosa nos escriben por acá.`;
   return { texto, fuente: 'plantilla' };
 }

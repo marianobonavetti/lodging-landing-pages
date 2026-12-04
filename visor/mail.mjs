@@ -57,8 +57,8 @@ export function revisar({ para, asunto, cuerpo }, demo) {
   if (!links.length) avisos.push({ grave: true, t: 'No tiene el link de la demo.' });
   else if (links.length > 1) avisos.push({ t: `Tiene ${links.length} links distintos: mejor uno solo (la demo).` });
   else if (demo && links[0].replace(/\/$/, '') !== demo.replace(/\/$/, '')) avisos.push({ t: `El link (${links[0]}) no es el de la demo publicada (${demo}).` });
-  if (!/no (te|les|le) (escribo|molesto|vuelvo a escribir)|no (te|les) mando más|darse de baja|dar de baja/i.test(cuerpo))
-    avisos.push({ t: 'Falta la línea de baja, por ejemplo: "Si no te interesa, avisame y no te escribo más."' });
+  if (!/no (te|les|le) (escribo|escribimos|molesto|molestamos|vuelvo a escribir|volvemos a escribir)|no (te|les) (mando|mandamos) más|darse de baja|dar de baja/i.test(cuerpo))
+    avisos.push({ t: 'Falta la línea de baja, por ejemplo: "Si no les interesa, avísennos y no les escribimos más."' });
   if (!/\?/.test(cuerpo.split('\n').filter(l => l.trim()).slice(-6).join(' '))) avisos.push({ t: 'Conviene cerrar con una pregunta simple.' });
   if (/!{2,}|\b[A-ZÁÉÍÓÚÑ]{6,}\b/.test(`${asunto}\n${cuerpo}`)) avisos.push({ t: 'Evitá MAYÚSCULAS y signos de exclamación repetidos.' });
   const palabras = cuerpo.split(/\s+/).filter(Boolean).length;
