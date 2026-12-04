@@ -33,7 +33,7 @@
     "title": "Colina Blanca - Apart Hotel - Mar De Las Pampas",
     "error": null
   },
-  "puntaje": 20,
+  "puntaje": 5,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas",
@@ -47,6 +47,7 @@
   ],
   "reglas": [
     "sin_precios",
+    "con_reserva_online",
     "pesada_lenta",
     "poco_contenido"
   ]

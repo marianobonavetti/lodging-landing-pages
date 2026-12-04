@@ -37,7 +37,7 @@
     "title": "Casiopea Apart Hotel & Spa en Mar de las Pampas | Alojamiento en el bosque",
     "error": null
   },
-  "puntaje": 10,
+  "puntaje": 0,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas",
@@ -49,6 +49,7 @@
   ],
   "reglas": [
     "sin_precios",
+    "con_reserva_online",
     "poco_contenido"
   ]
 }

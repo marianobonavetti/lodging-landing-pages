@@ -29,20 +29,20 @@
     "title": "Nuevo Día | Cabañas en Mar Azul",
     "error": null
   },
-  "puntaje": 35,
+  "puntaje": 50,
   "prioridad": "B",
   "problemas": [
     "Copyright © 2016: se ve abandonada",
     "No tiene botón de WhatsApp",
     "No muestra tarifas",
-    "No se puede reservar ni consultar disponibilidad",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
     "Muy poco contenido o fotos"
   ],
   "mejoras": [
     "Contenido y fechas al día",
     "Botón de WhatsApp fijo con mensaje armado",
     "Tarifas o \"desde $\" a la vista",
-    "Formulario de consulta con fechas y personas",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
     "Secciones completas: unidades, servicios, ubicación, galería"
   ],
   "reglas": [

@@ -27,7 +27,7 @@ La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo a
 - El verificador es otro agente que el constructor, para que la revisión sea independiente.
 
 ## Scripts (Node 20+, `npm install` una vez; `fotos.py` usa Pillow)
-- `node scripts/audit.mjs [--rehacer|--solo <slug>]` — mide cada web con Playwright y puntúa (reglas en `scripts/lib/score.mjs`, explicadas en `wiki/criterios/puntaje.md`).
+- `node scripts/audit.mjs [--rehacer|--solo <slug>|--repuntuar]` — mide cada web con Playwright y puntúa (reglas en `scripts/lib/score.mjs`, explicadas en `wiki/criterios/puntaje.md`).
 - `node scripts/extract.mjs <slug> [url]` — recorre la web vieja: textos, contactos, precios, fotos.
 - `python3 scripts/fotos.py <slug> [--recorte-arriba N --recorte-abajo M]` — limpia y pasa fotos a WebP.
 - `node scripts/build.mjs <slug> [--final]` — `content.json` + `templates/lodging/` → `sites/<slug>/index.html`.
@@ -40,7 +40,7 @@ Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de
 
 ## Carpetas
 - `data/relevamiento/sitios.csv` — lista de alojamientos (relevador). `costa-2026-12-lectura-inicial.csv` es la primera lectura manual (49 webs, puntaje 1-10).
-- `data/candidatos.csv` — ranking. Columnas a mano: `seleccionado`, `estado`, `notas`.
+- `data/candidatos.csv` — ranking. Columnas a mano: `seleccionado`, `estado`, `notas`, `reserva_revisada` (el auditor confirma si hay reserva online). Primero van las webs **sin** reserva online: todavía no hay backend de reservas ([[segunda-iteracion-reservas]]).
 - `data/auditoria/<slug>.json` y `capturas/` — métricas y capturas de cada web.
 - `data/prospectos/<slug>/` — `source.json`, `fotos-originales/`, `content.json`, `verificacion.md`, `mail.md`.
 - `sites/<slug>/` — la landing lista para subir (`index.html`, `img/`, `_headers`).

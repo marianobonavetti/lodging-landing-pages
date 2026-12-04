@@ -63,7 +63,7 @@ function pintarCandidatos() {
       <td><input type="checkbox" ${elegidos.has(c.slug) ? 'checked' : ''} ${ej ? 'disabled title="Ya tiene una ejecución en curso"' : ''} aria-label="Elegir ${esc(c.alojamiento)}"></td>
       <td>${c.prioridad ? `<span class="prio ${esc(c.prioridad)}">${esc(c.prioridad)}</span>` : ''}</td>
       <td class="puntaje">${esc(c.puntaje ?? '')}</td>
-      <td><b>${esc(c.alojamiento)}</b>${c.seleccionado === 'sí' ? ' <span class="pill ok" title="seleccionado = sí">elegido</span>' : ''}<div class="sub">${esc(c.localidad)}</div></td>
+      <td><b>${esc(c.alojamiento)}</b>${c.seleccionado === 'sí' ? ' <span class="pill ok" title="seleccionado = sí">elegido</span>' : ''}${c.reserva_online === 'Sí' ? ' <span class="pill" title="Ya tiene motor de reservas o calendario de disponibilidad: va al fondo hasta tener backend de reservas">reserva online</span>' : ''}<div class="sub">${esc(c.localidad)}</div></td>
       <td class="prob">${esc(c.problemas || c.notas || '')}</td>
       <td><span class="pill ${esc(estCls)}">${esc(c.estado || '')}</span></td>
       <td class="links">${links}</td>

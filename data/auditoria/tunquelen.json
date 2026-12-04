@@ -32,17 +32,17 @@
     "title": "Cabañas en Mar de las Pampas | Complejo de Cabañas Tunquelen",
     "error": null
   },
-  "puntaje": 20,
+  "puntaje": 35,
   "prioridad": "C",
   "problemas": [
     "Copyright © 2020: se ve abandonada",
     "No muestra tarifas",
-    "No se puede reservar ni consultar disponibilidad"
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
   ],
   "mejoras": [
     "Contenido y fechas al día",
     "Tarifas o \"desde $\" a la vista",
-    "Formulario de consulta con fechas y personas"
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
   ],
   "reglas": [
     "copyright_viejo",

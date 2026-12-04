@@ -33,7 +33,7 @@
     "title": "HOTEL MAR AZUL - Mar azul apart boutique",
     "error": null
   },
-  "puntaje": 25,
+  "puntaje": 10,
   "prioridad": "C",
   "problemas": [
     "No tiene botón de WhatsApp",
@@ -48,6 +48,7 @@
   "reglas": [
     "sin_whatsapp",
     "sin_precios",
+    "con_reserva_online",
     "pesada_lenta"
   ]
 }

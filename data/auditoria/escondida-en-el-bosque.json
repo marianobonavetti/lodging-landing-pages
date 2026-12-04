@@ -36,21 +36,21 @@
     "title": "Escondida en el bosque | Inicio",
     "error": null
   },
-  "puntaje": 35,
+  "puntaje": 50,
   "prioridad": "B",
   "problemas": [
     "Copyright © 2023: se ve abandonada",
     "Tecnología vieja: jQuery 1.x",
     "No tiene botón de WhatsApp",
     "No muestra tarifas",
-    "No se puede reservar ni consultar disponibilidad"
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
   ],
   "mejoras": [
     "Contenido y fechas al día",
     "Página liviana y actual, sin dependencias",
     "Botón de WhatsApp fijo con mensaje armado",
     "Tarifas o \"desde $\" a la vista",
-    "Formulario de consulta con fechas y personas"
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
   ],
   "reglas": [
     "copyright_viejo",

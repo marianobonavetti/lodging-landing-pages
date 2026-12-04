@@ -25,7 +25,7 @@ Criterios: [[landing-vieja]]. Zona: [[costa-atlantica]].
 Capturas: `raw/assets/capturas/medano-29-compu.jpg` y `raw/assets/capturas/medano-29-celular.jpg`.
 
 ## Auditoría automática (2026-12-03)
-**55/100 · Prioridad A · puesto 3 de 49** (vuelve a A con el puntaje parejo; en la revisión manual había bajado a B). Ver [[puntaje]].
+**70/100 · Prioridad A · puesto 3 de 49** (repuntuado 2026-12-04; reserva por WhatsApp y mail, sin reserva online) (vuelve a A con el puntaje parejo; en la revisión manual había bajado a B). Ver [[puntaje]].
 
 Lo que vería el dueño:
 - "En el celular se ve chiquito": la versión aparte (index-mov.html) no está preparada para teléfono.

@@ -27,7 +27,7 @@ Criterios: [[landing-vieja]]. Zona: [[costa-atlantica]].
 Capturas: `raw/assets/capturas/abuelo-berto-compu.jpg` y `raw/assets/capturas/abuelo-berto-celular.jpg`.
 
 ## Auditoría automática (2026-12-03)
-**55/100 · Prioridad A · puesto 2 de 49.** Ver [[puntaje]].
+**70/100 · Prioridad A · puesto 2 de 49** (repuntuado 2026-12-04; reserva por formulario y mail, sin reserva online). Ver [[puntaje]].
 
 Lo que vería el dueño:
 - "Si me busco en Google no aparezco": la home tiene noindex.
