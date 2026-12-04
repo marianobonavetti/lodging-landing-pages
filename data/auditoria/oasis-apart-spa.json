@@ -31,7 +31,7 @@
     "title": "Oasis Apart Spa | Pileta climatizada y spa a 100 m del mar en Las Gaviotas",
     "error": null
   },
-  "puntaje": 5,
+  "puntaje": 0,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas"
@@ -40,6 +40,7 @@
     "Tarifas o \"desde $\" a la vista"
   ],
   "reglas": [
-    "sin_precios"
+    "sin_precios",
+    "con_reserva_online"
   ]
 }

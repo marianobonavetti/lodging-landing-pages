@@ -37,7 +37,7 @@ Escapadas octubre 2026 (3 noches): Loft $240.000, Mediana $270.000, Grande $300.
 Carpeta `sites/entremares/` (index.html + img/). Ver [[plantilla]] y [[mail-diagnostico]].
 
 ## Auditoría automática (2026-12-03)
-**75/100 · Prioridad A · puesto 1 de 49.** Ver [[puntaje]].
+**90/100 · Prioridad A · puesto 1 de 49** (repuntuado 2026-12-04; reserva por mail y teléfono, sin reserva online). Ver [[puntaje]].
 
 Lo que vería el dueño:
 - "Desde el celular la página sale chiquita, hay que hacer zoom para leer."

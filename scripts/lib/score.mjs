@@ -3,6 +3,11 @@
 // Ajustar pesos acá y documentar el cambio en wiki/criterios/puntaje.md.
 const THIS_YEAR = new Date().getFullYear();
 
+// ¿La web tiene reserva online propia (motor, calendario de disponibilidad, checkout)?
+// `reservaRevisada` (Sí/No que pone el auditor en candidatos.csv mirando la web) le gana a lo que detectó el script.
+// Un link a Booking.com/Airbnb NO cuenta: el sitio en sí sigue reservando por mail/WhatsApp.
+export const reservaOnline = m => (m.reservaRevisada ?? m.bookingEngine) === true;
+
 export const RULES = [
   { id: 'sin_celular', pts: 20, test: m => !m.mobileFriendly,
     problema: 'No se adapta al celular', mejora: 'Diseño pensado primero para el teléfono' },
@@ -19,8 +24,13 @@ export const RULES = [
     problema: 'No tiene botón de WhatsApp', mejora: 'Botón de WhatsApp fijo con mensaje armado' },
   { id: 'sin_precios', pts: 5, test: m => !m.prices,
     problema: 'No muestra tarifas', mejora: 'Tarifas o "desde $" a la vista' },
-  { id: 'sin_reserva', pts: 5, test: m => !m.bookingEngine,
-    problema: 'No se puede reservar ni consultar disponibilidad', mejora: 'Formulario de consulta con fechas y personas' },
+  // Prioridad de Marian (2026-12-04): todavía no hay backend de reservas, así que primero van las webs
+  // que reservan por mail/WhatsApp/formulario, y las que ya tienen motor o calendario bajan. Ver wiki/criterios/puntaje.md.
+  { id: 'sin_reserva', pts: 20, test: m => !reservaOnline(m),
+    problema: 'No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario',
+    mejora: 'Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail' },
+  { id: 'con_reserva_online', pts: -15, test: m => reservaOnline(m),
+    problema: null, mejora: null }, // no es un problema para el dueño: solo baja la prioridad
   { id: 'pesada_lenta', pts: 10, test: m => m.bytes > 5e6 || m.loadMs > 4000,
     problema: m => `Pesada o lenta (${(m.bytes / 1e6).toFixed(1)} MB, ${(m.loadMs / 1000).toFixed(1)} s)`,
     mejora: 'Carga en menos de 2 s, imágenes optimizadas' },
@@ -34,10 +44,12 @@ export function score(m) {
     if (!r.test(m)) continue;
     const pts = typeof r.pts === 'function' ? r.pts(m) : r.pts;
     total += pts; reglas.push(r.id);
-    problemas.push(typeof r.problema === 'function' ? r.problema(m) : r.problema);
-    mejoras.push(r.mejora);
+    if (r.problema) problemas.push(typeof r.problema === 'function' ? r.problema(m) : r.problema);
+    if (r.mejora) mejoras.push(r.mejora);
   }
-  total = Math.min(100, total);
-  const prioridad = total >= 55 ? 'A' : total >= 35 ? 'B' : 'C';
+  total = Math.max(0, Math.min(100, total));
+  // Cortes subidos 15 puntos junto con el peso de sin_reserva (2026-12-04): una web sin reserva online
+  // mantiene la letra que tenía antes; una con motor baja.
+  const prioridad = total >= 70 ? 'A' : total >= 50 ? 'B' : 'C';
   return { puntaje: total, prioridad, problemas, mejoras, reglas };
 }

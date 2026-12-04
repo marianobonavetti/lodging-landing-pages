@@ -31,7 +31,7 @@
     "title": "ABRIL MAS DE LAS PAMPAS",
     "error": null
   },
-  "puntaje": 30,
+  "puntaje": 15,
   "prioridad": "C",
   "problemas": [
     "Tecnología vieja: Mobirise",
@@ -48,6 +48,7 @@
   "reglas": [
     "tecnologia_vieja",
     "sin_precios",
+    "con_reserva_online",
     "pesada_lenta",
     "poco_contenido"
   ]

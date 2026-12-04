@@ -32,15 +32,15 @@
     "title": "Cabañas Caleuche | Cabañas en Mar Azul",
     "error": null
   },
-  "puntaje": 10,
+  "puntaje": 25,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas",
-    "No se puede reservar ni consultar disponibilidad"
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
   ],
   "mejoras": [
     "Tarifas o \"desde $\" a la vista",
-    "Formulario de consulta con fechas y personas"
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
   ],
   "reglas": [
     "sin_precios",

@@ -34,7 +34,7 @@
     "title": "Bienvenidos a Alamos Hostería – Bienvenidos a Alamos Hostería",
     "error": null
   },
-  "puntaje": 15,
+  "puntaje": 0,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas",
@@ -46,6 +46,7 @@
   ],
   "reglas": [
     "sin_precios",
+    "con_reserva_online",
     "pesada_lenta"
   ]
 }

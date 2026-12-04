@@ -33,7 +33,7 @@
     "title": "LEYENDAS - Cabañas y Aparts del Bosque, Mar de las Pampas",
     "error": null
   },
-  "puntaje": 15,
+  "puntaje": 0,
   "prioridad": "C",
   "problemas": [
     "Tecnología vieja: HTML de los 90/2000",
@@ -45,6 +45,7 @@
   ],
   "reglas": [
     "tecnologia_vieja",
-    "sin_precios"
+    "sin_precios",
+    "con_reserva_online"
   ]
 }

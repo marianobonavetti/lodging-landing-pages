@@ -33,15 +33,11 @@
     "title": "Posta Cangrejo Apart — Departamentos en Las Gaviotas, Villa Gesell",
     "error": null
   },
-  "puntaje": 5,
+  "puntaje": 0,
   "prioridad": "C",
-  "problemas": [
-    "No se puede reservar ni consultar disponibilidad"
-  ],
-  "mejoras": [
-    "Formulario de consulta con fechas y personas"
-  ],
+  "problemas": [],
+  "mejoras": [],
   "reglas": [
-    "sin_reserva"
+    "con_reserva_online"
   ]
 }

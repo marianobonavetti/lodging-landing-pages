@@ -33,16 +33,16 @@
     "title": "Dúplex y departamentos a 40 m de la playa | Apart Los 22, Mar Azul",
     "error": null
   },
-  "puntaje": 15,
+  "puntaje": 30,
   "prioridad": "C",
   "problemas": [
     "No muestra tarifas",
-    "No se puede reservar ni consultar disponibilidad",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
     "Muy poco contenido o fotos"
   ],
   "mejoras": [
     "Tarifas o \"desde $\" a la vista",
-    "Formulario de consulta con fechas y personas",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
     "Secciones completas: unidades, servicios, ubicación, galería"
   ],
   "reglas": [

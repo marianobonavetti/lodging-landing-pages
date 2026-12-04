@@ -34,8 +34,8 @@
     "title": "INICIO",
     "error": null
   },
-  "puntaje": 45,
-  "prioridad": "B",
+  "puntaje": 30,
+  "prioridad": "C",
   "problemas": [
     "No se adapta al celular",
     "Tecnología vieja: jQuery 1.x, Mobirise",
@@ -52,6 +52,7 @@
     "sin_celular",
     "tecnologia_vieja",
     "sin_precios",
+    "con_reserva_online",
     "pesada_lenta"
   ]
 }
