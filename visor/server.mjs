@@ -131,7 +131,7 @@ const server = createServer(async (req, res) => {
         const de = await G.remitente();
         if (CONFIG.mail.nombre) de.nombre = CONFIG.mail.nombre;
         const imagen = existe(Mail.rutaCaptura(slug)) ? readFileSync(join(ROOT, Mail.rutaCaptura(slug))) : null;
-        const raw = Mail.armarMIME({ de, para: datos.para, replyTo: CONFIG.mail.replyTo, asunto: datos.asunto, cuerpo: datos.cuerpo, demo, imagen, firma: CONFIG.mail.firma ? de.firma : '' });
+        const raw = Mail.armarMIME({ de, para: datos.para, replyTo: CONFIG.mail.replyTo && CONFIG.mail.replyTo.toLowerCase() !== de.email.toLowerCase() ? CONFIG.mail.replyTo : '', asunto: datos.asunto, cuerpo: datos.cuerpo, demo, imagen, firma: CONFIG.mail.firma ? de.firma : '' });
         borrador = await G.guardarBorrador(raw, f?.borrador?.id);
       }
       const est = S.actualizar(slug, { accion: 'borrador', id: borrador.id, mensaje: borrador.message?.id, para: datos.para });

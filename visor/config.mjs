@@ -20,7 +20,8 @@ export const CONFIG = {
   maxTurnos: +(process.env.VISOR_MAX_TURNOS || 80),
   // Borradores de mail en Gmail (pestaña Seguimiento). Ver wiki/herramientas/gmail.md.
   mail: {
-    cuenta: process.env.VISOR_GMAIL_CUENTA || 'aurabit.ia@gmail.com',      // casilla donde quedan los borradores (y desde la que sale)
+    cuenta: process.env.VISOR_GMAIL_CUENTA || 'aurabit.ia@gmail.com',      // casilla donde quedan los borradores
+    desde: process.env.VISOR_MAIL_DESDE ?? 'hola@aurabit.com.ar',          // dirección del remitente: un "Enviar como" verificado de Gmail (sale por Brevo). '' = la cuenta
     nombre: process.env.VISOR_MAIL_NOMBRE ?? 'AuraBit',                     // nombre del remitente que ve el dueño ('' = el de la cuenta de Gmail)
     replyTo: process.env.VISOR_MAIL_REPLY_TO ?? 'hola@aurabit.com.ar',     // "Responder" va acá ('' para no ponerlo)
     firma: process.env.VISOR_MAIL_FIRMA !== '0',                            // agrega la firma de Gmail al borrador
