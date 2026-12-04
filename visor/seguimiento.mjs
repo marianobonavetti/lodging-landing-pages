@@ -68,6 +68,11 @@ export function listar(filas, slugDe) {
   return filas.filter(r => POST_DEMO.includes(r.estado) || /Demo: https:\/\//.test(r.notas || '') || d[slugDe(r)])
     .map(r => fila(r, slugDe(r)));
 }
+// URL de la demo publicada en Cloudflare, o null si todavía no se publicó.
+export function demoPublicada(r, slug) {
+  const publicada = POST_DEMO.includes(r.estado) || /Demo: https:\/\//.test(r.notas || '') || cargar()[slug];
+  return publicada ? demoDe(r, slug) : null;
+}
 function demoDe(r, slug) {
   const m = (r.notas || '').match(/Demo: (https:\/\/\S+)/);
   if (m) return m[1];

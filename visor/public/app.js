@@ -62,7 +62,8 @@ function pintarCandidatos() {
     const a = c.archivos || {}, ej = c.ejecucion, u = c.ultima;
     const links = [c.web && `<a href="${esc(c.web)}" target="_blank" rel="noopener">web vieja</a>`,
       a.captura && `<a href="/captura/${esc(c.slug)}-compu.jpg" target="_blank">captura</a>`,
-      a.demo && `<a href="/demo/${esc(c.slug)}/" target="_blank">demo</a>`,
+      c.demo_publicada ? `<a href="${esc(c.demo_publicada)}" target="_blank" rel="noopener" title="Demo publicada en Cloudflare">demo</a>`
+        : a.demo && `<a href="/demo/${esc(c.slug)}/" target="_blank" title="Todavía no está publicada: es la copia de tu Mac">vista local</a>`,
       a.verificacion && `<a href="/archivo?ruta=data/prospectos/${esc(c.slug)}/verificacion.md" target="_blank">verificación</a>`,
       a.mail && `<a href="/archivo?ruta=data/prospectos/${esc(c.slug)}/mail.md" target="_blank">mail</a>`].filter(Boolean).join('');
     const ultima = ej ? `<a href="#ej=${ej}" data-ej="${ej}"><span class="pill corriendo">en curso</span></a>`
@@ -243,12 +244,16 @@ function pintarDetalle() {
   const e = ejecs.get(actual); if (!e) return;
   const vivo = ['corriendo', 'en_cola', 'esperando'].includes(e.estado);
   const hayDemo = e.slug && e.pasos.some(p => p.id === 'construir' && p.estado === 'ok' || p.estado === 'saltado');
+  // Demo publicada: la URL que dejó el paso Publicar, o la que ya figura en candidatos.
+  const demoPub = e.slug && (e.pasos.find(p => p.id === 'publicar' && p.estado === 'ok')?.resultado?.url
+    || cands.find(c => c.slug === e.slug)?.demo_publicada);
   $('#detalleEjec').innerHTML = `
     <div class="cab-ejec">
       <h2>${esc(e.titulo)}</h2><span class="pill ${e.estado}">${ESTADOS_EJ[e.estado] || e.estado}</span>
       <span class="sub">${fecha(e.creada)}</span>
       <div class="der">
-        ${e.slug && hayDemo ? `<a href="/demo/${esc(e.slug)}/" target="_blank"><button>Ver demo</button></a>` : ''}
+        ${e.slug && demoPub ? `<a href="${esc(demoPub)}" target="_blank" rel="noopener"><button>Ver demo</button></a>`
+          : e.slug && hayDemo ? `<a href="/demo/${esc(e.slug)}/" target="_blank" title="Todavía no está publicada: es la copia de tu Mac"><button>Vista local</button></a>` : ''}
         ${vivo ? '<button class="peligro" data-acc="cancelar">Cancelar</button>' : '<button data-acc="borrar" title="Saca la ejecución de la lista (no borra archivos)">Quitar de la lista</button>'}
       </div>
     </div>
@@ -288,7 +293,7 @@ function pintarPaso() {
       ${p.error.detalle ? `<pre>${esc(p.error.detalle)}</pre>` : ''}
       <div class="sol"><b style="display:inline;color:inherit">Qué hacer:</b> ${md(p.error.solucion)}</div></div>` : ''}
     ${p.estado === 'esperando' ? `<div class="caja-espera"><span>Revisá la demo y la verificación. <b>Nada se publica hasta que apruebes.</b></span>
-      ${e.slug ? `<a href="/demo/${esc(e.slug)}/" target="_blank"><button>Ver demo</button></a>` : ''}
+      ${e.slug ? `<a href="/demo/${esc(e.slug)}/" target="_blank"><button>Vista local</button></a>` : ''}
       <button class="pri" data-acc="aprobar">✓ Aprobar y publicar</button></div>` : ''}
     <div class="botones">
       ${puedeReintentar && p.estado === 'error' ? `<button class="pri" data-acc="reintentar" data-desde="${p.id}">↻ Reintentar este paso</button>` : ''}
