@@ -16,6 +16,7 @@
 ## Herramientas
 - [Skills existentes](wiki/herramientas/skills-existentes.md): qué skills públicas sirven por etapa.
 - [Visor del workflow](wiki/herramientas/visor.md): web local estilo n8n para lanzar y seguir el workflow en paralelo.
+- [Borradores en Gmail](wiki/herramientas/gmail.md): cómo el visor deja el mail en Borradores de aurabit.ia@gmail.com y cómo configurar Google (paso a paso).
 
 ## Outreach
 - [Mail de diagnóstico + demo](wiki/outreach/mail-diagnostico.md): estructura del mail de venta.

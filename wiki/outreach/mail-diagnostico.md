@@ -1,7 +1,7 @@
 ---
 titulo: Mail de diagnóstico + demo
 tipo: outreach
-fuentes: [raw/2026-12-03-idea-marian.md]
+fuentes: [raw/2026-12-03-idea-marian.md, pedido de Marian 2026-12-04 en el chat del proyecto]
 actualizado: 2026-12-04
 ---
 # Mail de diagnóstico + demo (estructura)
@@ -16,6 +16,17 @@ actualizado: 2026-12-04
 
 Cada mail lo aprueba Marian antes de enviarse.
 
-La firma con el banner de la empresa la pone Gmail (Marian la configura como firma): el borrador termina en "Saludos, Marian" y no la repite.
+La firma con el banner de la empresa la pone Gmail (Marian la configura como firma): el borrador termina en "Saludos, Marian" y no la repite. El visor la copia de Gmail al crear el borrador.
+
+## Reglas anti-spam (desde 2026-12-04)
+El mail sale de una casilla de Gmail nueva (aurabit.ia@gmail.com), así que tiene que parecer escrito a mano:
+- Texto plano, sin negritas ni HTML. Un solo link (la demo) y una sola imagen (la captura de la demo en celular, que agrega el visor debajo del link y abre la demo).
+- Sin "gratis", "oferta", "promo", "descuento", "sin costo", "urgente", MAYÚSCULAS ni "!!".
+- Línea de baja: "Si no les interesa, avísenme y no les escribo más."
+- Cierre con una pregunta simple de sí o no.
+- Menos de 180 palabras.
+
+## Envío
+Desde la pestaña Seguimiento del visor se edita y se crea el **borrador en Gmail** (ver [[gmail]]): sale de aurabit.ia@gmail.com con "Responder a" hola@aurabit.com.ar. Marian lo manda desde Gmail y marca "Mail enviado".
 
 Si no responden en 3 días, sigue el [[whatsapp-seguimiento]].

@@ -163,3 +163,22 @@ button.wa-btn { background: #1fa855; border-color: #1fa855; color: #fff; font-we
   :root:not([data-theme="light"]) .pill.est-toca, :root:not([data-theme="light"]) .aviso-wa { background: #12301f; color: #4ade80; }
   :root:not([data-theme="light"]) .wa-ico:hover { background: #12301f; }
 }
+
+/* Mail (diálogo) */
+.dlg-mail { width: min(980px, calc(100% - 32px)); max-height: calc(100vh - 40px); border: 1px solid var(--borde); border-radius: 14px; padding: 16px 20px; background: var(--panel); color: var(--texto); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.dlg-mail::backdrop { background: rgba(10,15,20,.45); }
+.dlg-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dlg-cab h2 { margin: 0; font-size: 18px; }
+.mail-grid { display: grid; grid-template-columns: 1fr 280px; gap: 18px; margin: 12px 0; }
+.mail-form label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.mail-form input, .mail-form textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+.mail-form textarea { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; font: inherit; font-weight: 400; background: var(--panel); color: inherit; resize: vertical; line-height: 1.5; }
+.mail-img img { width: 100%; border: 1px solid var(--borde); border-radius: 10px; margin: 6px 0; display: block; }
+.mail-img .vacio { padding: 30px 10px; border: 1px dashed var(--borde); border-radius: 10px; margin: 6px 0; }
+.avisos-mail { margin: 4px 0; padding-left: 18px; color: var(--wait); font-size: 13px; }
+.avisos-mail li.grave { color: var(--err); font-weight: 600; }
+.ok-mail { color: var(--ok); }
+.aviso-mail { background: var(--wait-bg); color: var(--wait); border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.seg .botones a { font-size: 13px; }
+@media (max-width: 820px) { .mail-grid { grid-template-columns: 1fr; } }
+.ya-creado { background: var(--ok-bg); color: var(--texto); border: 1px solid var(--ok); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }

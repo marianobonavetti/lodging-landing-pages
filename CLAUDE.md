@@ -14,12 +14,12 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 | 4. Construir | `/construir <slug>` | `constructor` | web vieja | `data/prospectos/<slug>/{source.json, content.json}`, `sites/<slug>/` |
 | 5. Verificar | `/verificar <slug>` | `verificador` | `source.json` vs landing | `data/prospectos/<slug>/verificacion.md` |
 | 6. Publicar | `/publicar <slug>` | `publicador` | landing verificada | `https://<slug>-demo.pages.dev` (Cloudflare Pages, gratis, noindex) |
-| 7. Contactar | `/mail <slug>` | `redactor` | diagnóstico + demo | borrador en `data/prospectos/<slug>/mail.md` |
+| 7. Contactar | `/mail <slug>`, después visor (Seguimiento → Crear borrador en Gmail) | `redactor` | diagnóstico + demo | `data/prospectos/<slug>/mail.md` → borrador en Gmail de aurabit.ia@gmail.com ([[gmail]]); Marian lo envía |
 | 8. Seguir | visor, pestaña Seguimiento (`/whatsapp <slug>` opcional) | `whatsapp` | mail enviado sin respuesta | `data/seguimiento.json`; a los 3 días, WhatsApp armado (`wa.me`) que Marian manda a mano |
 
 **Visor:** `npm run visor` abre una web local (http://localhost:4321) para elegir candidatos, lanzar estos pasos en paralelo, aprobar publicaciones y ver errores por paso. Cada paso que sale bien se commitea y se sube solo a la rama actual (`visor/git.mjs`, `VISOR_GIT=0` lo apaga). Ver [[visor]] (`wiki/herramientas/visor.md`).
 
-La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Mail enviado → Respondió / Vendido / Descartado`. Después de publicar, el detalle (fechas de mail y WhatsApp, "Toca WhatsApp") vive en `data/seguimiento.json` y se maneja desde la pestaña Seguimiento del visor ([[whatsapp-seguimiento]]).
+La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Borrador creado → Mail enviado → Respondió / Vendido / Descartado`. Después de publicar, el detalle (fechas de mail y WhatsApp, "Toca WhatsApp") vive en `data/seguimiento.json` y se maneja desde la pestaña Seguimiento del visor ([[whatsapp-seguimiento]]).
 
 ## Reglas que no se rompen
 - **Nunca se inventan datos.** Contactos, precios, m², capacidades, distancias y servicios salen de la web original (`source.json`). Lo que falta va a `pendientes_con_cliente`. `scripts/verify.mjs` lo controla y `deploy.mjs` no publica si hay errores.
@@ -47,7 +47,8 @@ Las webs de los alojamientos se auditan desde la Mac de Marian: el contenedor de
 - `sites/<slug>/` — la landing lista para subir (`index.html`, `img/`, `_headers`).
 - `data/seguimiento.json` — seguimiento post-demo por slug: estado, fechas de mail/WhatsApp/respuesta/cierre, mensaje editado.
 - `data/ejecuciones/` — historial del visor (fuera de git).
-- `visor/` — visor local: `server.mjs`, `motor.mjs` (cola y paralelo), `workflow.mjs` (pasos), `errores.mjs`, `git.mjs` (commit + push por paso), `seguimiento.mjs` (pestaña Seguimiento, teléfonos → WhatsApp), `public/`.
+- `.secretos/` — credenciales y token de Gmail del visor (fuera de git, solo en la Mac).
+- `visor/` — visor local: `server.mjs`, `motor.mjs` (cola y paralelo), `workflow.mjs` (pasos), `errores.mjs`, `git.mjs` (commit + push por paso), `seguimiento.mjs` (pestaña Seguimiento, teléfonos → WhatsApp), `mail.mjs` + `gmail.mjs` (mail editable y borrador en Gmail), `public/`.
 - `templates/lodging/` — plantilla (`render.mjs`, `styles.css`, `icons.mjs`, esquema en `README.md`).
 
 ## Conocimiento: LLM Wiki (patrón de Karpathy)

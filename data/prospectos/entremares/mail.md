@@ -6,7 +6,7 @@ estado: borrador (falta que Marian lo apruebe, no se envió)
 fecha: 2026-12-04
 ---
 
-**Asunto:** Una web nueva para Entremares
+Asunto: Una web nueva para Entremares
 
 Hola María y Gustavo, ¿cómo andan?
 
@@ -26,5 +26,4 @@ En la nueva se lee bien en el teléfono, es segura, el WhatsApp queda siempre a 
 Saludos,
 Marian
 
----
-<small>Si no quieren recibir más mails míos, respondan "no" y no les escribo más.</small>
+Si no quieren recibir más mails míos, respondan "no" y no les escribo más.

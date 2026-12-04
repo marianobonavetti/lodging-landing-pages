@@ -97,5 +97,5 @@ export const TAREAS = {
 
 // Desde qué paso conviene arrancar según el estado del candidato.
 export function pasoSugerido(estado) {
-  return { 'Demo armada': 'verificar', 'Verificada': 'aprobar', 'Publicada': 'mail' }[estado] || 'construir';
+  return { 'Demo armada': 'verificar', 'Verificada': 'aprobar', 'Publicada': 'mail', 'Borrador creado': 'mail' }[estado] || 'construir';
 }

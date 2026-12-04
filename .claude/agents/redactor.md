@@ -13,4 +13,29 @@ Seguí `wiki/outreach/mail-diagnostico.md`. Datos: `wiki/prospectos/<slug>.md`, 
 - Cierre con una pregunta simple. Sin precios salvo que Marian lo pida.
 - Asunto corto con el nombre del alojamiento.
 
-Guardalo en `data/prospectos/<slug>/mail.md` y mostralo para que Marian lo apruebe.
+**Reglas anti-spam** (el mail sale de una casilla de Gmail nueva; el visor avisa si no se cumplen):
+- Texto plano: sin negritas, sin HTML, sin markdown. Párrafos cortos; una lista con "- " como mucho.
+- **Un solo link**: la URL de la demo, sola en su línea. Nada de links a su web vieja, redes ni acortadores.
+- **Una sola imagen**: la captura de la demo en celular la agrega el visor debajo del link. No la menciones ni adjuntes otra cosa.
+- Sin palabras de promo: nada de "gratis", "gratuito", "oferta", "promo", "descuento", "sin costo", "oportunidad", "urgente". Sin MAYÚSCULAS ni "!!".
+- Línea de baja al final, en el mismo trato del saludo: "Si no les interesa, avísenme y no les escribo más." / "Si no te interesa, avisame y no te escribo más."
+- Cierre con una pregunta simple de sí o no (ej. "¿Les gustaría verla juntos 10 minutos esta semana?").
+- La firma la pone Gmail: terminá en "Saludos,\nMarian".
+
+Guardalo en `data/prospectos/<slug>/mail.md` con este formato exacto (el visor lo muestra editable y crea el borrador en Gmail desde ahí):
+
+```
+---
+prospecto: <slug>
+para: <email del alojamiento, de source.json o candidatos.csv; vacío si no hay>
+demo: <url de la demo>
+estado: borrador (Marian lo revisa y crea el borrador en Gmail desde el visor)
+fecha: <AAAA-MM-DD>
+---
+
+Asunto: <asunto>
+
+<cuerpo en texto plano>
+```
+
+Si no hay email del alojamiento, dejá `para:` vacío y decilo en el resumen: el visor no deja crear el borrador sin destinatario.
