@@ -16,6 +16,23 @@ function waLink(cls, msg, inner, extra = '') {
   return `<a class="${cls} wa-link" data-msg="${attr(msg)}" href="${attr(href)}"${tgt}${extra}>${inner}</a>`;
 }
 
+// id de la unidad para el hash (#loft-premium). Se puede fijar con "id" en content.json.
+const unitId = u => u.id || String(u.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const consultaUnidad = u => `Hola! Quería consultar disponibilidad de ${u.nombre_consulta || u.nombre}.`;
+
+// Carrusel liviano: scroll-snap (swipe nativo en celular) + flechas, teclado y contador desde el JS de la página.
+function carrusel(fotos, cls, link = '') {
+  const n = fotos.length;
+  const slides = fotos.map((f, i) => link
+    ? `<a ${link} data-i="${i}">${img(f.src, f.alt, i ? lazy : '')}</a>`
+    : `<figure>${img(f.src, f.alt, lazy)}${f.alt ? `<figcaption>${esc(f.alt)}</figcaption>` : ''}</figure>`).join('');
+  return `<div class="car ${cls}">
+          <div class="slides" tabindex="0">${slides}</div>
+          ${n > 1 ? `<button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / ${n}</span>` : ''}
+        </div>`;
+}
+
 function themeVars(tema = {}) {
   const map = { tinta: '--ink', principal: '--sea', principal2: '--sea-2', fondo: '--sand', claro: '--foam', verde: '--pine', acento: '--sun' };
   const vars = Object.entries(tema).filter(([k]) => map[k]).map(([k, v]) => `${map[k]}:${v}`).join(';');
@@ -114,19 +131,37 @@ ${c.datos.map(d => `  <li>${icon(d.icono)}<span><b>${esc(d.titulo)}</b>${esc(d.t
     </div>
     <div class="units">
 ${a.unidades.map(u => `      <article class="unit reveal">
-        <div class="slides">${u.fotos.map(f => img(f.src, f.alt, lazy)).join('')}</div>
-        <div class="dots">${u.fotos.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>
+        ${carrusel(u.fotos, 'car-card', `href="#${attr(unitId(u))}" aria-label="Ver ${attr(u.nombre)}"`)}
         <div class="unit-body">
           <span class="pax">${esc(u.capacidad)}</span>
-          <h3>${esc(u.nombre)}</h3>
+          <h3><a href="#${attr(unitId(u))}">${esc(u.nombre)}</a></h3>
           <ul>${u.caracteristicas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          ${waLink('btn btn-ghost', `Hola! Quería consultar disponibilidad de ${u.nombre_consulta || u.nombre}.`, esc(u.boton || 'Consultar'))}
+          <a class="more" href="#${attr(unitId(u))}">Ver fotos y detalles <span aria-hidden="true">→</span></a>
+          ${waLink('btn btn-ghost', consultaUnidad(u), esc(u.boton || 'Consultar'))}
         </div>
       </article>`).join('\n')}
     </div>
   </div>
 </section>
 `;
+
+  // Ficha por unidad: modal sobre la misma página, se abre con #<id> (link compartible y botón atrás).
+  const fichas = a.unidades.map(u => `<dialog class="ficha" data-ficha="${attr(unitId(u))}" aria-label="${attr(u.nombre)}">
+  <div class="ficha-in">
+    <button class="ficha-x" type="button" aria-label="Cerrar">×</button>
+    ${carrusel(u.fotos, 'car-ficha')}
+    <div class="ficha-body">
+      <span class="pax">${esc(u.capacidad)}</span>
+      <h3>${esc(u.nombre)}</h3>
+      ${u.descripcion ? `<p class="ficha-desc">${esc(u.descripcion)}</p>` : ''}
+      ${(u.detalle || []).length
+        ? u.detalle.map(d => `<div class="ficha-det"><h4>${esc(d.titulo)}</h4><ul>${d.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')
+        : `<ul class="ficha-list">${u.caracteristicas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`}
+      ${(a.incluye || []).length ? `<div class="ficha-det"><h4>${esc(a.incluye_titulo || 'Incluye')}</h4><ul class="ficha-inc">${a.incluye.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      <div class="ficha-cta">${waLink('btn btn-wa', consultaUnidad(u), WA_SVG + ' ' + esc(u.boton_ficha || 'Consultar por WhatsApp'))}</div>
+    </div>
+  </div>
+</dialog>`).join('\n');
 
   const t = c.tarifas;
   const rates = t ? `<section id="tarifas" class="rates">
@@ -250,6 +285,7 @@ ${ct.whatsapp ? waLink('fab', saludo, WA_SVG.replace('fill="currentColor"', 'fil
   ${ct.whatsapp ? waLink('btn btn-wa', saludo, 'WhatsApp') : ''}
 </div>
 <dialog id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p></dialog>
+${fichas}
 `;
 
   const script = `<script>
@@ -268,14 +304,51 @@ if (form) form.addEventListener("submit", e => {
     (f.get("comentarios") ? "\\n• Comentarios: " + f.get("comentarios") : "");
   window.open(waUrl(msg), "_blank", "noopener");
 });
-document.querySelectorAll(".unit").forEach(u => {
-  const s = u.querySelector(".slides"), dots = [...u.querySelectorAll(".dots i")];
-  s.addEventListener("scroll", () => { const i = Math.round(s.scrollLeft / s.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, { passive: true });
+// Carruseles: swipe nativo (scroll-snap) + flechas + contador
+const carIdx = s => s._t ?? Math.round(s.scrollLeft / (s.clientWidth || 1));
+const carGo = (s, i, smooth = true) => { const n = s.children.length; s._t = (i + n) % n; s.scrollTo({ left: s._t * s.clientWidth, behavior: smooth ? "smooth" : "auto" }); clearTimeout(s._k); s._k = setTimeout(() => { s._t = undefined; }, smooth ? 600 : 50); };
+document.querySelectorAll(".car").forEach(car => {
+  const s = car.querySelector(".slides"), cnt = car.querySelector(".cnt"), n = s.children.length;
+  car.querySelector(".prev")?.addEventListener("click", e => { e.preventDefault(); carGo(s, carIdx(s) - 1); });
+  car.querySelector(".next")?.addEventListener("click", e => { e.preventDefault(); carGo(s, carIdx(s) + 1); });
+  if (cnt) s.addEventListener("scroll", () => { cnt.textContent = (Math.round(s.scrollLeft / (s.clientWidth || 1)) + 1) + " / " + n; }, { passive: true });
+  s.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); carGo(s, carIdx(s) + (e.key === "ArrowLeft" ? -1 : 1)); } });
 });
+// Fichas por unidad: #<id> abre la ficha; atrás o cerrar vuelve al mismo lugar
+const fichas = {};
+document.querySelectorAll("dialog.ficha").forEach(d => { fichas[d.dataset.ficha] = d; });
+let fichaPush = false, fichaFoto = 0;
+const fichaSync = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), d = fichas[id];
+  Object.values(fichas).forEach(x => { if (x !== d && x.open) x.close(); });
+  if (d && !d.open) {
+    d.showModal(); document.documentElement.classList.add("ficha-on");
+    const s = d.querySelector(".slides"); s.focus({ preventScroll: true }); carGo(s, fichaFoto, false); fichaFoto = 0;
+    d.scrollTop = 0; d.querySelectorAll(".ficha-in,.ficha-body").forEach(x => { x.scrollTop = 0; });
+  }
+  if (!d) document.documentElement.classList.remove("ficha-on");
+};
+const fichaCerrar = () => {
+  if (fichaPush) { fichaPush = false; history.back(); return; }
+  history.replaceState(null, "", location.pathname + location.search); fichaSync();
+};
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  const id = a.getAttribute("href").slice(1);
+  if (!fichas[id]) return;
+  a.addEventListener("click", e => { e.preventDefault(); fichaFoto = +(a.dataset.i || 0); history.pushState(null, "", "#" + id); fichaPush = true; fichaSync(); });
+});
+Object.values(fichas).forEach(d => {
+  d.querySelector(".ficha-x").addEventListener("click", fichaCerrar);
+  d.addEventListener("cancel", e => { e.preventDefault(); fichaCerrar(); });
+  d.addEventListener("click", e => { if (e.target === d) fichaCerrar(); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const s = d.querySelector(".slides"); carGo(s, carIdx(s) + (e.key === "ArrowLeft" ? -1 : 1)); } });
+});
+addEventListener("popstate", () => { fichaPush = false; fichaSync(); });
+addEventListener("hashchange", fichaSync);
+fichaSync();
 const lb = document.getElementById("lb");
 const openLb = (src, cap) => { lb.querySelector("img").src = src; lb.querySelector("img").alt = cap; lb.querySelector("p").textContent = cap; lb.showModal(); };
 document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(b.querySelector("img").src, b.dataset.cap || b.querySelector("img").alt)));
-document.querySelectorAll(".slides img").forEach(i => i.addEventListener("click", () => openLb(i.src, i.alt)));
 lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("x")) lb.close(); });
 const hd = document.querySelector("header");
 addEventListener("scroll", () => hd.classList.toggle("scrolled", scrollY > 8), { passive: true });

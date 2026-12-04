@@ -2,7 +2,7 @@
 titulo: Plantilla de landing para alojamientos
 tipo: plantilla
 fuentes: [raw/prospectos/entremares/textos-web-2026-12-03.md]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 # Plantilla de landing para alojamientos
 
@@ -12,7 +12,7 @@ Primera versión construida para [[entremares]] (`sites/entremares/index.html`).
 1. Cinta "Propuesta de rediseño" (sacarla al entregar) + header fijo con botón de WhatsApp.
 2. Hero: localidad, titular con el diferencial de ubicación, bajada, 2 botones (WhatsApp / ver alojamientos), chips de servicios clave, mosaico de 3 fotos con badge de distancia al mar.
 3. Franja de 5 datos duros (distancia, predio, desayuno, piscina, cuotas).
-4. Alojamientos: una tarjeta por unidad con carrusel de fotos, capacidad, características y botón de WhatsApp con mensaje prearmado por unidad.
+4. Alojamientos: una tarjeta por unidad con carrusel de fotos (swipe, flechas en compu, contador), capacidad, características y botón de WhatsApp con mensaje prearmado por unidad. "Ver fotos y detalles" (o tocar una foto) abre la **ficha de la unidad**: modal con todas sus fotos deslizables y epígrafe, descripción, planta alta/baja, "Todas las unidades incluyen" y "Consultar por WhatsApp" con el nombre de la unidad. Se abre con `#<id>` (link compartible) y se cierra con ×, Esc o el botón atrás del celular, volviendo al mismo lugar. Marian la eligió el 2026-12-04 porque las fotos de las unidades no se podían deslizar.
 5. Tarifas: tarjetas de precio + nota de vigencia + pastilla de cuotas.
 6. Servicios: grilla de 12 con íconos.
 7. Galería con lightbox.

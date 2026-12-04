@@ -22,11 +22,7 @@
     "bajada": "Cabañas y lofts amplios en un predio parquizado de 3.150 m², con desayuno, piscina climatizada y servicio de playa. Para desconectarse de verdad, a pasos de Mar Azul y Mar de las Pampas.",
     "chips": ["Desayuno incluido", "Piscina climatizada", "Mucama y ropa blanca", "Wi-Fi gratis", "Hasta 4 cuotas sin interés"],
     "badge": { "valor": "150 m", "texto": "de la playa" },
-    "fotos": [
-      { "src": "img/fotos-3.webp", "alt": "Cabañas y piscina del complejo entre la arboleda" },
-      { "src": "img/fotos-4.webp", "alt": "Piscina con deck y reposeras" },
-      { "src": "img/fotos-1.webp", "alt": "Playa amplia de Las Gaviotas" }
-    ]
+    "fotos": [{ "src": "img/fotos-3.webp", "alt": "Cabañas y piscina del complejo entre la arboleda" }, { "src": "img/fotos-4.webp", "alt": "Piscina con deck y reposeras" }, { "src": "img/fotos-1.webp", "alt": "Playa amplia de Las Gaviotas" }]
   },
   "datos": [
     { "icono": "mar", "titulo": "150 m del mar", "texto": "Bajada a la playa a pie" },
@@ -40,42 +36,70 @@
     "intro": "Lofts de 35 m² para parejas y cabañas dúplex para familias. Todas con cocina equipada, deck con parrilla propia, calefacción y cochera cubierta.",
     "unidades": [
       {
-        "nombre": "Loft Premium", "nombre_consulta": "el Loft Premium", "capacidad": "2 a 3 personas", "boton": "Consultar este loft",
+        "nombre": "Loft Premium",
+        "nombre_consulta": "el Loft Premium",
+        "capacidad": "2 a 3 personas",
+        "boton": "Consultar este loft",
         "caracteristicas": ["35 m², cama matrimonial con sommier", "Sillón futón para un tercer huésped", "Baño con hidromasaje doble", "Comedor y cocina"],
-        "fotos": [
-          { "src": "img/cabanias-4.webp", "alt": "Loft Premium, vista general" },
-          { "src": "img/cabanias-6.webp", "alt": "Loft Premium, hidromasaje doble" },
-          { "src": "img/cabanias-3.webp", "alt": "Loft Premium, comedor y futón" }
-        ]
+        "fotos": [{ "src": "img/cabanias-4.webp", "alt": "Loft Premium, vista general" }, { "src": "img/cabanias-6.webp", "alt": "Loft Premium, hidromasaje doble" }, { "src": "img/cabanias-3.webp", "alt": "Loft Premium, comedor y futón" }],
+        "descripcion": "Amplio loft de 35 m² en un solo ambiente, pensado para parejas: cama matrimonial con sommier, sillón futón para un tercer huésped, comedor y cocina. El baño tiene hidromasaje doble."
       },
       {
-        "nombre": "Loft Standard", "nombre_consulta": "el Loft Standard", "capacidad": "2 a 3 personas", "boton": "Consultar este loft",
+        "nombre": "Loft Standard",
+        "nombre_consulta": "el Loft Standard",
+        "capacidad": "2 a 3 personas",
+        "boton": "Consultar este loft",
         "caracteristicas": ["35 m², cama matrimonial con sommier", "Sillón futón para un tercer huésped", "Baño con bañera", "Deck propio en planta alta"],
-        "fotos": [
-          { "src": "img/cabanias-9.webp", "alt": "Loft Standard, cama matrimonial" },
-          { "src": "img/cabanias-10.webp", "alt": "Loft Standard, deck en planta alta" },
-          { "src": "img/cabanias-12.webp", "alt": "Loft Standard, baño con bañera" }
-        ]
+        "fotos": [{ "src": "img/cabanias-9.webp", "alt": "Loft Standard, cama matrimonial" }, { "src": "img/cabanias-10.webp", "alt": "Loft Standard, deck en planta alta" }, { "src": "img/cabanias-12.webp", "alt": "Loft Standard, baño con bañera" }],
+        "descripcion": "Amplio loft de 35 m² con cama matrimonial con sommier, sillón futón para un tercer huésped, comedor y cocina. Baño con bañera y deck propio en planta alta."
       },
       {
-        "nombre": "Cabaña Mediana", "nombre_consulta": "una Cabaña Mediana", "capacidad": "3 a 4 personas", "boton": "Consultar esta cabaña",
+        "nombre": "Cabaña Mediana",
+        "nombre_consulta": "una Cabaña Mediana",
+        "capacidad": "3 a 4 personas",
+        "boton": "Consultar esta cabaña",
         "caracteristicas": ["Dúplex con dormitorio en planta alta que balconea al estar", "Estar con sillón cama marinera", "Baño con bañera y antebaño", "Comedor y cocina"],
         "fotos": [
+          { "src": "img/cabanias-21.webp", "alt": "Cabañas medianas, exterior" },
           { "src": "img/cabanias-13.webp", "alt": "Cabaña mediana, frente" },
           { "src": "img/cabanias-14.webp", "alt": "Cabaña mediana, dormitorio matrimonial" },
           { "src": "img/cabanias-15.webp", "alt": "Cabaña mediana, comedor y cocina" }
-        ]
+        ],
+        "descripcion": "Cabaña dúplex para hasta 4 personas, con el dormitorio en planta alta balconeando al estar.",
+        "detalle": [{ "titulo": "Planta alta", "items": ["Dormitorio matrimonial con cama sommier y placard, que balconea al estar", "Baño con bañera y antebaño"] }, { "titulo": "Planta baja", "items": ["Estar con sillón cama marinera", "Comedor y cocina"] }]
       },
       {
-        "nombre": "Cabaña Grande", "nombre_consulta": "una Cabaña Grande", "capacidad": "5 a 6 personas", "boton": "Consultar esta cabaña",
+        "nombre": "Cabaña Grande",
+        "nombre_consulta": "una Cabaña Grande",
+        "capacidad": "5 a 6 personas",
+        "boton": "Consultar esta cabaña",
         "caracteristicas": ["Dúplex con dos dormitorios con placard", "Matrimonial + cama de una plaza y cucheta", "Baño con bañera, antebaño y toilette", "Estar, comedor y cocina"],
         "fotos": [
           { "src": "img/cabanias-25.webp", "alt": "Cabaña grande, vista lateral" },
+          { "src": "img/cabanias-22.webp", "alt": "Cabañas grandes, vista desde la piscina" },
           { "src": "img/cabanias-27.webp", "alt": "Cabaña grande, dormitorio principal" },
-          { "src": "img/cabanias-26.webp", "alt": "Cabaña grande, estar comedor" },
+          { "src": "img/cabanias-26.webp", "alt": "Cabaña grande, desayunando en el comedor" },
           { "src": "img/cabanias-23.webp", "alt": "Cabaña grande, cocina" }
+        ],
+        "descripcion": "Cabaña dúplex para familias de hasta 6 personas, con dos dormitorios en planta alta.",
+        "detalle": [
+          { "titulo": "Planta alta", "items": ["Dormitorio matrimonial con sommier y placard", "Dormitorio con cama de una plaza y cucheta de dos camas, con placard", "Baño con bañera y antebaño"] },
+          { "titulo": "Planta baja", "items": ["Estar con sillón cama marinera", "Toilette", "Comedor y cocina"] }
         ]
       }
+    ],
+    "incluye_titulo": "Todas las unidades incluyen",
+    "incluye": [
+      "Desayuno completo",
+      "Mucama y ropa blanca",
+      "Cocina con horno, microondas y heladera con freezer",
+      "Cafetera, juguera y tostadora",
+      "Calefacción por tiro balanceado en cada ambiente",
+      "Wi-Fi, TV por cable y equipo de música",
+      "Deck con parrilla individual, mesa y sillas",
+      "Cofre de seguridad",
+      "Cochera cubierta en el predio",
+      "Baño completo con secador de pelo"
     ]
   },
   "tarifas": {
@@ -155,8 +179,5 @@
     "aviso_destacado": "Reservá solo por nuestros canales oficiales.",
     "aviso": "Te atienden directamente María Cobarrubia o Gustavo Castells. No trabajamos con intermediarios."
   },
-  "pendientes_con_cliente": [
-    "Confirmar tarifas de temporada 2027 (la imagen de tarifas de su web no carga).",
-    "Pedir fotos nuevas en alta resolución: las actuales son de 375 px con marca de agua."
-  ]
+  "pendientes_con_cliente": ["Confirmar tarifas de temporada 2027 (la imagen de tarifas de su web no carga).", "Pedir fotos nuevas en alta resolución: las actuales son de 375 px con marca de agua."]
 }
