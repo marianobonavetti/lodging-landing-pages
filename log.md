@@ -56,3 +56,6 @@ Se revisó `data/prospectos/entremares/mail.md` contra la demo publicada (con fi
 
 ## [2026-12-04] plantilla | Tono de la web original
 Marian pidió (2026-12-04) que la demo hable como la web original: Entremares dice "A la brevedad te contestaremos" y la demo decía "te respondemos al toque". Regla nueva en [[tono]]: mismo trato (vos/tú/usted) y registro; sin referencia, vos formal-cordial sin coloquialismos. Plantilla: campo `tono` y textos fijos por trato (`TONOS` en `render.mjs`), sin "al toque", "Hola," en vez de "Hola!". `verify.mjs` avisa diferencias de tono. [[entremares]]: "Escribinos y te respondemos a la brevedad", "niños" en vez de "chicos", texto de contacto más prolijo; contacto copiado en `raw/prospectos/entremares/contacto-2026-12-04.md`. Verify: 0 errores. No se publicó: lo publica Marian desde el visor.
+
+## [2026-12-04] herramienta | Visor: "demo" abre la publicada
+Marian pidió (2026-12-04) que el link de demo del [[visor]] lleve a la demo de Cloudflare y no a la local. Ahora "demo" y "Ver demo" abren `https://<slug>-demo.pages.dev` cuando está publicada; si no, aparece "vista local" (la copia de la Mac, para revisar antes de aprobar).

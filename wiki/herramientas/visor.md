@@ -35,6 +35,9 @@ Cada paso que termina bien se commitea y se sube solo (`visor/git.mjs`), con un 
 Construir → Verificar → Tu aprobación → Publicar → Mail. Se puede arrancar desde cualquiera ("Según su estado" elige solo: Demo armada → Verificar, Verificada → aprobación, Publicada → Mail).
 Cada paso se da por bueno con un chequeo propio (`chequear` en `visor/workflow.mjs`): por ejemplo, Verificar falla si `verificacion.md` dice "NO LISTA" o el verificador pide volver al constructor.
 
+## Links de demo
+"demo" (tabla de candidatos) y "Ver demo" (ejecución) abren la **demo publicada** en Cloudflare (`https://<slug>-demo.pages.dev`, o la URL que guardó el paso Publicar en las notas). Si todavía no se publicó, el link se llama **"vista local"** y abre la copia de la Mac (`/demo/<slug>/`), que es la que se revisa antes de aprobar. Marian lo pidió el 2026-12-04.
+
 ## Errores descriptivos
 `visor/errores.mjs` traduce fallas conocidas a "qué pasó" y "qué hacer": Claude sin sesión, límite de uso del plan, Wrangler sin login, web caída, faltan dependencias o Pillow, permiso de herramienta negado, tope de vueltas. Si el agente termina con `ERROR: ...`, eso se muestra tal cual. Para sumar un caso nuevo, agregar una regla ahí.
 

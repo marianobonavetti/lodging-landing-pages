@@ -41,6 +41,7 @@ function candidatos() {
     const aud = existe(`data/auditoria/${slug}.json`) ? readJSON(join(ROOT, `data/auditoria/${slug}.json`), null) : null;
     const u = ultimas.get(slug);
     return { ...r, slug, sugerido: pasoSugerido(r.estado), wa: S.whatsappProspecto(slug, r.telefono),
+      demo_publicada: S.demoPublicada(r, slug),
       archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
         mail: existe(`data/prospectos/${slug}/mail.md`), captura: existe(`data/auditoria/capturas/${slug}-compu.jpg`),
         capturaCel: existe(`data/auditoria/capturas/${slug}-celular.jpg`), wiki: existe(`wiki/prospectos/${slug}.md`) },
