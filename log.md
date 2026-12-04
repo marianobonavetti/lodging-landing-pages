@@ -53,3 +53,6 @@ Marian eligió (2026-12-04) que cada unidad abra una ficha modal sobre la misma 
 
 ## [2026-12-04] mail | entremares: borrador revisado después de la nueva publicación
 Se revisó `data/prospectos/entremares/mail.md` contra la demo publicada (con fichas por unidad): sigue vigente, mismos tres problemas (celular, "No segura", sin WhatsApp ni precios), link a https://entremares-demo.pages.dev, unas 160 palabras, sin precio del servicio y con pie para darse de baja. Ojo: la demo muestra las tarifas de escapadas de octubre 2026; las de temporada 2027 siguen pendientes con el cliente. No se envió: lo tiene que aprobar Marian.
+
+## [2026-12-04] plantilla | Tono de la web original
+Marian pidió (2026-12-04) que la demo hable como la web original: Entremares dice "A la brevedad te contestaremos" y la demo decía "te respondemos al toque". Regla nueva en [[tono]]: mismo trato (vos/tú/usted) y registro; sin referencia, vos formal-cordial sin coloquialismos. Plantilla: campo `tono` y textos fijos por trato (`TONOS` en `render.mjs`), sin "al toque", "Hola," en vez de "Hola!". `verify.mjs` avisa diferencias de tono. [[entremares]]: "Escribinos y te respondemos a la brevedad", "niños" en vez de "chicos", texto de contacto más prolijo; contacto copiado en `raw/prospectos/entremares/contacto-2026-12-04.md`. Verify: 0 errores. No se publicó: lo publica Marian desde el visor.

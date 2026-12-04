@@ -2,7 +2,7 @@
 
 Fecha: 2026-12-04 · Original: http://www.entremares.com.ar (extraído 2026-12-03)
 
-**✓ Lista para publicar**: 0 errores, 1 avisos, 10 chequeos OK.
+**✓ Lista para publicar**: 0 errores, 1 avisos, 11 chequeos OK.
 
 ## Errores
 - Ninguno
@@ -25,3 +25,4 @@ Fecha: 2026-12-04 · Original: http://www.entremares.com.ar (extraído 2026-12-0
 - ✓ Precio $270.000 (tarifas.precios[1].precio) coincide
 - ✓ Precio $300.000 (tarifas.precios[2].precio) coincide
 - ✓ Dirección coincide
+- ✓ Tono: la web original trata de vos (contactanos, sugerinos, completá, envialo, querés)

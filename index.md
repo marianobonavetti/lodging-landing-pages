@@ -39,6 +39,7 @@ Primera lectura manual (49 alojamientos): [costa-2026-12-lectura-inicial.csv](da
 
 ## Plantilla
 - [Landing para alojamientos](wiki/plantilla/landing-alojamiento.md): secciones y técnica de la primera demo (Entremares).
+- [Tono de los textos](wiki/plantilla/tono.md): lo que redactamos imita el trato y registro de la web original; sin referencia, vos formal-cordial.
 
 ## Fuentes
 - [raw/2026-12-03-idea-marian.md](raw/2026-12-03-idea-marian.md): la idea contada por Marian.

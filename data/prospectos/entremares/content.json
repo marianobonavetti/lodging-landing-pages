@@ -15,6 +15,11 @@
     "og_description": "A 150 m de la playa, entre el mar y el bosque. Desayuno, piscina climatizada y servicio de playa."
   },
   "tema": {},
+  "tono": {
+    "trato": "vos",
+    "registro": "formal-cordial",
+    "referencia": "Contactanos: \"Para más información completá con tus datos y envialo. A la brevedad te contestaremos. [...] Muchas gracias por contactarnos.\" Voseo prolijo, sin coloquialismos."
+  },
   "hero": {
     "eyebrow": "Las Gaviotas · Villa Gesell",
     "titulo": "Entre el mar y el bosque,",
@@ -117,7 +122,7 @@
     "titulo": "Todo resuelto, para que solo descanses",
     "items": [
       { "icono": "desayuno", "titulo": "Desayuno completo", "texto": "Servido en cada cabaña y loft." },
-      { "icono": "piscina", "titulo": "Piscina climatizada", "texto": "Climatización ecológica, solárium, sector para chicos, reposeras y toallones." },
+      { "icono": "piscina", "titulo": "Piscina climatizada", "texto": "Climatización ecológica, solárium, sector para niños, reposeras y toallones." },
       { "icono": "playa", "titulo": "Servicio de playa", "texto": "Reposeras y sombrillas. En temporada, servicio de playa y asistencia médica." },
       { "icono": "blanqueria", "titulo": "Mucama y ropa blanca", "texto": "Limpieza diaria y blanquería incluidas." },
       { "icono": "parrilla", "titulo": "Parrilla individual", "texto": "Deck con parrilla propia, mesas y sillas en cada unidad." },
@@ -127,7 +132,7 @@
       { "icono": "wifi", "titulo": "Wi-Fi gratis", "texto": "Además TV por cable y equipo de música." },
       { "icono": "cocina", "titulo": "Cocina equipada", "texto": "Horno, microondas, heladera con freezer, cafetera, juguera, tostadora y plancha." },
       { "icono": "calefaccion", "titulo": "Calefacción", "texto": "Calefacción por tiro balanceado en cada ambiente." },
-      { "icono": "juegos", "titulo": "Juegos para chicos", "texto": "Plaza de juegos dentro del parque." }
+      { "icono": "juegos", "titulo": "Juegos para niños", "texto": "Plaza de juegos dentro del parque." }
     ]
   },
   "galeria_titulo": "El complejo y su entorno",
@@ -175,7 +180,8 @@
     "telefono_etiqueta": "Teléfono, las 24 h",
     "email": "entremares@gesell.com.ar",
     "max_personas": 6,
-    "texto": "Contanos fechas y cuántos son, y te pasamos disponibilidad y tarifa. Atención directa de los dueños, todos los días.",
+    "titulo": "Escribinos y te respondemos a la brevedad",
+    "texto": "Contanos tus fechas y cuántas personas viajan, y te enviamos disponibilidad y tarifa. Atención directa de los dueños, todos los días.",
     "aviso_destacado": "Reservá solo por nuestros canales oficiales.",
     "aviso": "Te atienden directamente María Cobarrubia o Gustavo Castells. No trabajamos con intermediarios."
   },
