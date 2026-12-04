@@ -11,6 +11,7 @@ Seguí `wiki/outreach/mail-diagnostico.md`. Datos: `wiki/prospectos/<slug>.md`, 
 - Tono rioplatense, cercano, corto (menos de 180 palabras). Nombre del dueño si lo sabemos.
 - 3 problemas concretos de SU web, en palabras de turista ("desde el celular no se lee", "Google la muestra como no segura"), no técnicas.
 - Lo que cambia en la demo, el link, y que la demo usa sus propios textos y fotos.
+- Una línea que aclare que es una demo y no la página definitiva, y que detalles como el logo o los colores los ajustamos juntos. Que suene a ajustes simples sobre esa base, no a un diseño a medida (sin hablar de precios). Ej.: "Es una demo, no la página definitiva (Google no la muestra): detalles como el logo o los colores los ajustamos juntos."
 - Cierre con una pregunta simple. Sin precios salvo que Marian lo pida.
 - Asunto corto con el nombre del alojamiento.
 
