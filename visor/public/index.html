@@ -12,6 +12,7 @@
   <div class="marca"><span class="logo">🏖</span><div><b>Visor del workflow</b><small>Landings para alojamientos</small></div></div>
   <nav class="tabs" role="tablist">
     <button data-tab="candidatos" class="activo">Candidatos</button>
+    <button data-tab="seguimiento">Seguimiento <span id="nToca" class="contador wa" hidden title="Prospectos a los que toca escribirles por WhatsApp"></span></button>
     <button data-tab="ejecuciones">Ejecuciones <span id="nCorriendo" class="contador" hidden></span></button>
   </nav>
   <div class="acciones-top">
@@ -36,7 +37,7 @@
     <div class="tabla-wrap"><table id="tabla">
       <thead><tr>
         <th class="c-sel"><input type="checkbox" id="selTodos" aria-label="Elegir todos"></th>
-        <th>Prio</th><th>Puntaje</th><th>Alojamiento</th><th class="c-prob">Problemas</th><th>Estado</th><th>Archivos</th><th>Última ejecución</th>
+        <th>Prio</th><th>Puntaje</th><th>Alojamiento</th><th class="c-wa" title="WhatsApp del alojamiento">WA</th><th class="c-prob">Problemas</th><th>Estado</th><th>Archivos</th><th>Última ejecución</th>
       </tr></thead>
       <tbody></tbody>
     </table></div>
@@ -48,6 +49,14 @@
       </label>
       <button id="btnLanzar" class="pri">▶ Lanzar workflow</button>
     </div>
+  </section>
+
+  <section id="tab-seguimiento" class="tab">
+    <div class="filtros">
+      <span class="nota" id="segAviso"></span>
+      <label class="check" style="margin-left:auto"><input type="checkbox" id="fCerrados"> Ver cerrados</label>
+    </div>
+    <div id="segLista" class="seg-lista"></div>
   </section>
 
   <section id="tab-ejecuciones" class="tab">

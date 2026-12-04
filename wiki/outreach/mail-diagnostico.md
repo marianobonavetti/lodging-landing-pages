@@ -2,7 +2,7 @@
 titulo: Mail de diagnóstico + demo
 tipo: outreach
 fuentes: [raw/2026-12-03-idea-marian.md]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 # Mail de diagnóstico + demo (estructura)
 
@@ -15,3 +15,7 @@ actualizado: 2026-12-03
 7. Pie con opción de no recibir más mails (requisito de la Ley 25.326 para comunicaciones comerciales).
 
 Cada mail lo aprueba Marian antes de enviarse.
+
+La firma con el banner de la empresa la pone Gmail (Marian la configura como firma): el borrador termina en "Saludos, Marian" y no la repite.
+
+Si no responden en 3 días, sigue el [[whatsapp-seguimiento]].

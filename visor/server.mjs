@@ -10,8 +10,10 @@ import { ROOT, readJSON } from '../scripts/lib/util.mjs';
 import { CONFIG } from './config.mjs';
 import { PASOS_PROSPECTO, TAREAS, pasoSugerido } from './workflow.mjs';
 import * as M from './motor.mjs';
+import * as S from './seguimiento.mjs';
+import { sincronizar } from './git.mjs';
 
-if (process.argv.includes('--simular')) M.setSimular(true);
+if (process.argv.includes('--simular')) { M.setSimular(true); S.setSimulado(true); }
 const PUB = join(ROOT, 'visor/public');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg',
@@ -38,7 +40,7 @@ function candidatos() {
     const slug = M.slugDe(r);
     const aud = existe(`data/auditoria/${slug}.json`) ? readJSON(join(ROOT, `data/auditoria/${slug}.json`), null) : null;
     const u = ultimas.get(slug);
-    return { ...r, slug, sugerido: pasoSugerido(r.estado),
+    return { ...r, slug, sugerido: pasoSugerido(r.estado), wa: S.whatsappProspecto(slug, r.telefono),
       archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
         mail: existe(`data/prospectos/${slug}/mail.md`), captura: existe(`data/auditoria/capturas/${slug}-compu.jpg`),
         capturaCel: existe(`data/auditoria/capturas/${slug}-celular.jpg`), wiki: existe(`wiki/prospectos/${slug}.md`) },
@@ -68,6 +70,20 @@ const server = createServer(async (req, res) => {
     if (req.method === 'POST' && (m = ruta.match(/^\/api\/candidatos\/([\w-]+)$/))) {
       const b = await cuerpo(req);
       await M.actualizarCandidato(m[1], { seleccionado: b.seleccionado ? 'sí' : '' });
+      return json(res, { ok: true });
+    }
+    if (req.method === 'GET' && ruta === '/api/seguimiento') {
+      const { filas } = M.leerCandidatos();
+      return json(res, { dias: S.DIAS_WHATSAPP, estados: S.ESTADOS, filas: S.listar(filas, M.slugDe) });
+    }
+    if (req.method === 'POST' && (m = ruta.match(/^\/api\/seguimiento\/([\w-]+)$/))) {
+      const b = await cuerpo(req), slug = m[1];
+      if (!M.leerCandidatos().filas.some(r => M.slugDe(r) === slug)) throw new Error(`"${slug}" no está en data/candidatos.csv`);
+      const r = S.actualizar(slug, b);
+      if (r.csv && !M.esSimulado()) await M.actualizarCandidato(slug, { estado: r.csv });
+      if (CONFIG.git && !M.esSimulado() && !['mensaje', 'notas'].includes(b.accion))
+        sincronizar([S.ARCHIVO, 'data/candidatos.csv'], `Seguimiento: ${slug} → ${b.resultado || r.estado} (visor)`, (t, x) => console.log(x));
+      enviar('seguimiento', { slug });
       return json(res, { ok: true });
     }
     if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());

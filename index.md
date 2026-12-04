@@ -19,6 +19,7 @@
 
 ## Outreach
 - [Mail de diagnóstico + demo](wiki/outreach/mail-diagnostico.md): estructura del mail de venta.
+- [WhatsApp de seguimiento](wiki/outreach/whatsapp-seguimiento.md): a los 3 días sin respuesta, mensaje armado que Marian manda desde el visor.
 
 ## Prospectos
 - [Diagnóstico tanda 1](wiki/prospectos/diagnostico-tanda-1.md): ranking de las 12 prioridad A y propuesta de primera demo.
