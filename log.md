@@ -68,3 +68,6 @@ Marian pidió (2026-12-04) tener el mail integrado al visor. En Seguimiento, "Ve
 
 ## [2026-12-04] outreach | Mail firmado por Marian y Bruno, remitente Aurabits
 Marian decidió (2026-12-04) que el mail lo escriban y firmen "Marian y Bruno, de Aurabits", en plural, porque con nombres queda más natural; lo que no quería era que el remitente dijera el nombre de la cuenta de Gmail. El visor ahora pone "Aurabits" como nombre del remitente (`CONFIG.mail.nombre`). Redactor y mail de Entremares actualizados. El WhatsApp sigue saliendo del teléfono de Marian con "Soy Marian". Ver [[mail-diagnostico]].
+
+## [2026-12-04] outreach | El nombre es AuraBit
+Marian aclaró (2026-12-04) que la empresa se llama **AuraBit**, no "Aurabits". Corregidos el remitente del visor ("AuraBit" <aurabit.ia@gmail.com>), el redactor, el mail de Entremares y el wiki. El WhatsApp no nombra a la empresa.

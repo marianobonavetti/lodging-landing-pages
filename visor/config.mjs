@@ -21,7 +21,7 @@ export const CONFIG = {
   // Borradores de mail en Gmail (pestaña Seguimiento). Ver wiki/herramientas/gmail.md.
   mail: {
     cuenta: process.env.VISOR_GMAIL_CUENTA || 'aurabit.ia@gmail.com',      // casilla donde quedan los borradores (y desde la que sale)
-    nombre: process.env.VISOR_MAIL_NOMBRE ?? 'Aurabits',                     // nombre del remitente que ve el dueño ('' = el de la cuenta de Gmail)
+    nombre: process.env.VISOR_MAIL_NOMBRE ?? 'AuraBit',                     // nombre del remitente que ve el dueño ('' = el de la cuenta de Gmail)
     replyTo: process.env.VISOR_MAIL_REPLY_TO ?? 'hola@aurabit.com.ar',     // "Responder" va acá ('' para no ponerlo)
     firma: process.env.VISOR_MAIL_FIRMA !== '0',                            // agrega la firma de Gmail al borrador
     envioDirecto: false,                                                    // botón Enviar / envío escalonado: todavía no

@@ -10,7 +10,7 @@ Asunto: Una web nueva para Entremares
 
 Hola María y Gustavo, ¿cómo andan?
 
-Somos Marian y Bruno, de Aurabits. Rehicimos la web de Entremares para que vean cómo podría quedar:
+Somos Marian y Bruno, de AuraBit. Rehicimos la web de Entremares para que vean cómo podría quedar:
 https://entremares-demo.pages.dev
 
 Miramos la página que tienen hoy como la mira alguien que busca dónde quedarse en Las Gaviotas, y hay tres cosas que les juegan en contra:
