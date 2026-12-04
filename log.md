@@ -80,3 +80,6 @@ Brevo suspendió el envío de la cuenta por su política anti-spam y Marian deci
 
 ## [2026-12-04] herramienta | Visor: la captura llegaba como el logo de la firma
 En el mail recibido, en lugar de la captura de la demo se veía el logo AB de la firma de Gmail. La firma trae el logo como imagen data: y Gmail la convierte en adjunto con Content-ID propio al guardar el borrador. Ahora el visor separa cada imagen data: de la firma como parte inline con Content-ID único, y la captura también usa un Content-ID único por mail.
+
+## [2026-12-04] outreach | El mail aclara que la demo no es la página definitiva
+Marian pidió (2026-12-04) dejar claro que es una demo y que detalles como logo o colores se ajustan juntos: ajustes simples sobre la plantilla, no un diseño a medida (eso tendría otro costo, sin decirlo en el mail). Regla nueva en el redactor y en [[mail-diagnostico]]; mail de Entremares actualizado.
