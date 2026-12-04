@@ -228,7 +228,7 @@ function pintarMail() {
   $('#dlgMailTit').textContent = 'Mail para ' + m.alojamiento;
   const gm = !g.cliente ? `<div class="aviso-mail">Gmail no está configurado todavía: seguí la guía <a href="/archivo?ruta=wiki/herramientas/gmail.md" target="_blank">wiki/herramientas/gmail.md</a> (5 minutos, gratis).</div>`
     : !g.conectado ? `<div class="aviso-mail">Gmail no está conectado. <a href="/api/gmail/conectar"><button class="pri">Conectar Gmail (${esc(g.esperada)})</button></a></div>`
-    : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b>${g.replyTo ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
+    : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b> · salen desde <b>${esc(g.desde)}</b>${g.replyTo && g.replyTo !== g.desde ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
   if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}<div class="vacio">Todavía no hay borrador para este prospecto. Lanzá el paso <b>✉️ Mail</b> desde Candidatos (el agente redactor lo escribe).</div>`; return; }
   const yaCreado = m.borrador ? `<div class="ya-creado">✓ Ya creaste el borrador el ${fecha(m.borrador.fecha)} para ${esc(m.borrador.para || '')}. <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir en Gmail</a><br><span class="sub">Si lo querés rehacer, tocá "Crear de nuevo": saca el anterior de Borradores y deja uno nuevo (si ya lo mandaste o lo borraste, solo crea el nuevo).</span></div>` : '';
   const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : ''}">${esc(a.t)}</li>`).join('');

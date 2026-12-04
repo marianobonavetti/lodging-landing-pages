@@ -71,3 +71,6 @@ Marian decidió (2026-12-04) que el mail lo escriban y firmen "Marian y Bruno, d
 
 ## [2026-12-04] outreach | El nombre es AuraBit
 Marian aclaró (2026-12-04) que la empresa se llama **AuraBit**, no "Aurabits". Corregidos el remitente del visor ("AuraBit" <aurabit.ia@gmail.com>), el redactor, el mail de Entremares y el wiki. El WhatsApp no nombra a la empresa.
+
+## [2026-12-04] herramienta | Borradores salen desde hola@aurabit.com.ar
+Con Brevo configurado (hola@aurabit.com.ar como "Enviar como" verificado en Gmail, dominio autenticado), el visor arma el borrador con From "AuraBit" <hola@aurabit.com.ar> (`CONFIG.mail.desde`) y la firma de ese remitente; el Reply-To sobra y no se pone. Ver [[gmail]].

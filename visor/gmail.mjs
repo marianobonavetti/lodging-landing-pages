@@ -29,7 +29,7 @@ export function desconectar() { if (existsSync(TOKEN)) rmSync(TOKEN); }
 
 export function estado() {
   const c = cliente(), t = leerToken();
-  return { cliente: !!c, conectado: !!t?.refresh_token, cuenta: t?.cuenta || null, esperada: CONFIG.mail.cuenta, replyTo: CONFIG.mail.replyTo };
+  return { cliente: !!c, conectado: !!t?.refresh_token, cuenta: t?.cuenta || null, esperada: CONFIG.mail.cuenta, desde: CONFIG.mail.desde || CONFIG.mail.cuenta, replyTo: CONFIG.mail.replyTo };
 }
 
 // ---------- OAuth (con PKCE) ----------
@@ -90,12 +90,17 @@ async function llamar(ruta, opciones = {}, token) {
 }
 
 // Nombre y firma de la casilla (los mismos que pone Gmail al redactar a mano).
+// Si CONFIG.mail.desde es un "Enviar como" verificado (hola@aurabit.com.ar por Brevo), el mail sale desde ahí.
 export async function remitente() {
-  const cuenta = leerToken()?.cuenta || CONFIG.mail.cuenta;
-  try {
-    const s = await llamar('/settings/sendAs/' + encodeURIComponent(cuenta));
-    return { email: cuenta, nombre: s.displayName || '', firma: s.signature || '' };
-  } catch { return { email: cuenta, nombre: '', firma: '' }; }
+  const cuenta = leerToken()?.cuenta || CONFIG.mail.cuenta, email = CONFIG.mail.desde || cuenta;
+  let s;
+  try { s = await llamar('/settings/sendAs/' + encodeURIComponent(email)); }
+  catch (err) {
+    if (email !== cuenta) throw new Error(`${email} no está configurada en Gmail como "Enviar como" (Ajustes → Cuentas). Configurala o vaciá VISOR_MAIL_DESDE.`);
+    return { email, nombre: '', firma: '' };
+  }
+  if (s.verificationStatus && s.verificationStatus !== 'accepted') throw new Error(`Gmail todavía no verificó ${email} como "Enviar como".`);
+  return { email, nombre: s.displayName || '', firma: s.signature || '' };
 }
 
 // Crea un borrador nuevo. Si ya habíamos creado uno, primero lo saca de Borradores (así no quedan duplicados);
