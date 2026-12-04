@@ -74,3 +74,6 @@ Marian aclaró (2026-12-04) que la empresa se llama **AuraBit**, no "Aurabits". 
 
 ## [2026-12-04] herramienta | Borradores salen desde hola@aurabit.com.ar
 Con Brevo configurado (hola@aurabit.com.ar como "Enviar como" verificado en Gmail, dominio autenticado), el visor arma el borrador con From "AuraBit" <hola@aurabit.com.ar> (`CONFIG.mail.desde`) y la firma de ese remitente; el Reply-To sobra y no se pone. Ver [[gmail]].
+
+## [2026-12-04] herramienta | Se deja Brevo: los borradores vuelven a salir desde aurabit.ia@gmail.com
+Brevo suspendió el envío de la cuenta por su política anti-spam y Marian decidió (2026-12-04) dejarlo y sacar su configuración de Gmail. El visor vuelve a armar el borrador con From "AuraBit" <aurabit.ia@gmail.com> y Reply-To hola@aurabit.com.ar (`CONFIG.mail.desde` vacío). Ver [[gmail]].
