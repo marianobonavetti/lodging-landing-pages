@@ -137,7 +137,7 @@ const server = createServer(async (req, res) => {
       if (est.csv && !M.esSimulado()) await M.actualizarCandidato(slug, { estado: est.csv });
       subir(`Mail: borrador en Gmail para ${slug} (visor)`);
       enviar('seguimiento', { slug });
-      return json(res, { ok: true, actualizado: !!f?.borrador?.id, link: G.linkBorrador(borrador.message?.id) });
+      return json(res, { ok: true, reemplazado: !!borrador.reemplazado, link: G.linkBorrador(borrador.message?.id) });
     }
     if (req.method === 'GET' && (m = ruta.match(/^\/captura\/([\w-]+)$/))) return servir(res, ROOT, Mail.rutaCaptura(m[1]));
     if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());

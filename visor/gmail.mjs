@@ -98,14 +98,16 @@ export async function remitente() {
   } catch { return { email: cuenta, nombre: '', firma: '' }; }
 }
 
-// Crea el borrador, o reemplaza el que ya habíamos creado (si Marian lo borró en Gmail, crea otro).
+// Crea un borrador nuevo. Si ya habíamos creado uno, primero lo saca de Borradores (así no quedan duplicados);
+// si Marian ya lo borró o lo mandó, Gmail no lo encuentra y se sigue igual.
 export async function guardarBorrador(raw, idAnterior) {
-  const cuerpo = { message: { raw } };
+  let reemplazado = false;
   if (idAnterior) {
-    try { return await llamar('/drafts/' + idAnterior, { method: 'PUT', body: JSON.stringify({ id: idAnterior, ...cuerpo }) }); }
+    try { await llamar('/drafts/' + idAnterior, { method: 'DELETE' }); reemplazado = true; }
     catch (err) { if (![400, 404].includes(err.status)) throw err; }
   }
-  return llamar('/drafts', { method: 'POST', body: JSON.stringify(cuerpo) });
+  const d = await llamar('/drafts', { method: 'POST', body: JSON.stringify({ message: { raw } }) });
+  return { ...d, reemplazado };
 }
 
 // PREPARADO, NO SE USA TODAVÍA: mandar un borrador ya creado (botón "Enviar" y envío escalonado).

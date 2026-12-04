@@ -230,8 +230,9 @@ function pintarMail() {
     : !g.conectado ? `<div class="aviso-mail">Gmail no está conectado. <a href="/api/gmail/conectar"><button class="pri">Conectar Gmail (${esc(g.esperada)})</button></a></div>`
     : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b>${g.replyTo ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
   if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}<div class="vacio">Todavía no hay borrador para este prospecto. Lanzá el paso <b>✉️ Mail</b> desde Candidatos (el agente redactor lo escribe).</div>`; return; }
+  const yaCreado = m.borrador ? `<div class="ya-creado">✓ Ya creaste el borrador el ${fecha(m.borrador.fecha)} para ${esc(m.borrador.para || '')}. <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir en Gmail</a><br><span class="sub">Si lo querés rehacer, tocá "Crear de nuevo": saca el anterior de Borradores y deja uno nuevo (si ya lo mandaste o lo borraste, solo crea el nuevo).</span></div>` : '';
   const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : ''}">${esc(a.t)}</li>`).join('');
-  $('#dlgMailCuerpo').innerHTML = `${gm}
+  $('#dlgMailCuerpo').innerHTML = `${gm}${yaCreado}
     <div class="mail-grid">
       <div class="mail-form">
         <label>Para <input data-m="para" list="mailOpciones" value="${esc(m.para)}" placeholder="email del alojamiento"></label>
@@ -249,9 +250,8 @@ function pintarMail() {
     </div>
     <div class="botones">
       <button data-m="guardar">Guardar cambios</button>
-      <button class="pri" data-m="borrador" ${g.conectado ? '' : 'disabled title="Primero conectá Gmail"'}>${m.borrador ? '↻ Actualizar borrador en Gmail' : '📝 Crear borrador en Gmail'}</button>
+      <button class="pri" data-m="borrador" ${g.conectado ? '' : 'disabled title="Primero conectá Gmail"'} ${m.borrador ? 'title="Saca el borrador anterior de Gmail y crea uno nuevo con lo que ves acá"' : ''}>${m.borrador ? '↻ Crear de nuevo en Gmail' : '📝 Crear borrador en Gmail'}</button>
       <button disabled title="Más adelante: por ahora lo mandás vos desde Gmail">Enviar (pronto)</button>
-      ${m.borrador ? `<a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir el borrador en Gmail</a> <span class="sub">creado ${fecha(m.borrador.fecha)}</span>` : ''}
     </div>
     <div class="sub">Nada se envía desde acá: el borrador queda en Gmail, lo revisás y tocás Enviar vos. Después marcá "Mail enviado".</div>`;
 }
@@ -270,7 +270,7 @@ $('#dlgMailCuerpo').addEventListener('click', accion(async ev => {
       toast('Creando el borrador en Gmail…');
       const r = await api(`/api/mail/${slug}/borrador`, datosMail());
       mailActual = await api('/api/mail/' + slug); pintarMail(); cargarSeguimiento();
-      toast(`${r.actualizado ? 'Borrador actualizado' : 'Borrador creado'} en Gmail. Revisalo ahí y mandalo vos; después marcá "Mail enviado".`);
+      toast(`${r.reemplazado ? 'Borrador nuevo creado (el anterior se sacó de Borradores)' : 'Borrador creado'} en Gmail. Revisalo ahí y mandalo vos; después marcá "Mail enviado".`);
     }
   } finally { if (document.contains(b)) b.disabled = false; }
 }));

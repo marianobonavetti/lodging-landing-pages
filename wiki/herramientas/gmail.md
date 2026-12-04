@@ -15,7 +15,7 @@ En la pestaña **Seguimiento** del [[visor]], "✉️ Ver mail y crear borrador"
 - **Para:** el email de `mail.md`; si falta, el de la web (`source.json`) o el de `candidatos.csv`. Si no hay ninguno, el visor no deja crear el borrador y lo dice.
 
 ## Estado
-Al crear el borrador: `Publicada → Borrador creado` (en `data/seguimiento.json` y `candidatos.csv`). "Mail enviado" lo marca Marian. Si se vuelve a tocar el botón, se **actualiza el mismo borrador** (si lo borraste en Gmail, crea otro).
+Al crear el borrador: `Publicada → Borrador creado` (en `data/seguimiento.json` y `candidatos.csv`). "Mail enviado" lo marca Marian. Si ya hay un borrador, el diálogo lo muestra (fecha, destinatario, "Abrir en Gmail") y el botón pasa a **"Crear de nuevo en Gmail"**: saca el anterior de Borradores y crea uno nuevo con lo que está en pantalla (si ya lo mandaste o lo borraste, solo crea el nuevo). Pedido de Marian 2026-12-04.
 
 ## Reglas anti-spam (el visor avisa si no se cumplen)
 Texto plano, **un solo link** (la demo), **una imagen**, nada de "gratis", "oferta", "promo", "descuento", MAYÚSCULAS o "!!"; línea de baja ("Si no te interesa, avisame y no te escribo más"); cierre con una pregunta simple; menos de 180 palabras. Faltan email, asunto o link → no deja crear el borrador. Detalle en [[mail-diagnostico]].
