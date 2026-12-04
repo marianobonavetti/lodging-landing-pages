@@ -37,14 +37,18 @@
       {
         "fecha": "2026-12-04T17:40:27.227Z",
         "estado": "Borrador creado"
+      },
+      {
+        "fecha": "2026-12-04T17:43:39.042Z",
+        "estado": "Borrador creado"
       }
     ],
     "borrador": {
-      "id": "r-5012301511845696338",
-      "mensaje": "1a24224a398a8045",
+      "id": "r5466595878675587403",
+      "mensaje": "1a24227911036507",
       "para": "entremares@gesell.com.ar",
-      "fecha": "2026-12-04T17:40:27.227Z"
+      "fecha": "2026-12-04T17:43:39.042Z"
     },
-    "borrador_creado": "2026-12-04T17:40:27.227Z"
+    "borrador_creado": "2026-12-04T17:43:39.042Z"
   }
 }
