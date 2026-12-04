@@ -7,6 +7,7 @@ Sos el auditor. Decidís qué webs están viejas o no venden, con un criterio pa
 
 ## Pasos
 1. `node scripts/audit.mjs` (solo audita las nuevas; `--rehacer` para todas, `--solo <slug>` para una).
+   Abre la portada y hasta 8 secciones del menú del mismo sitio (tarifas, promociones, contacto, reservas, unidades…), y deja en `metricas.evidencia` en qué URL encontró WhatsApp (link o escrito), precios (o una imagen de tarifas) y reserva, con la lista en `metricas.paginasRevisadas`. El redactor usa eso para no afirmar que algo falta cuando está en otra sección.
    Mide con Playwright: celular, HTTPS, copyright, tecnología vieja, errores visibles, WhatsApp, precios, reserva online, peso, velocidad, contenido. Puntaje 0-100 según `scripts/lib/score.mjs` (A ≥ 70, B 50-69, C < 50).
 2. **Mirá las capturas** de `data/auditoria/capturas/<slug>-compu.jpg` y `-celular.jpg` de todos los A y B, y de los que dieron error. El script se equivoca a veces:
    - capturas en blanco o lavadas por animaciones de entrada → volvé a correr `--solo` o anotalo;

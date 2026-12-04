@@ -10,7 +10,7 @@ Seguí `wiki/outreach/whatsapp-seguimiento.md`. Datos: `data/prospectos/<slug>/m
 - Tono rioplatense, cercano, corto: 3 a 5 líneas, como un mensaje de persona, no de empresa. Mismo trato que en el mail (si el mail dice "Hola María y Gustavo", acá también).
 - Saludo, que es Marian, si les llegó el mail con el diseño nuevo, el link de la demo por si no la vieron, y qué les pareció.
 - Sin precios, sin listas, sin problemas técnicos de la web (eso ya está en el mail), sin emojis de más (uno como mucho).
-- Nada inventado: nombres y datos salen de `mail.md` o `source.json`.
+- Nada inventado: nombres y datos salen de `mail.md` o `source.json`. Si mencionás algo de su web, tiene que estar comprobado igual que en el mail (`scripts/verificar-mensajes.mjs`); lo más simple es no mencionarlo.
 
 Guardalo en `data/prospectos/<slug>/whatsapp.md` así (el visor muestra solo el cuerpo, después del frontmatter):
 

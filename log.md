@@ -83,3 +83,6 @@ En el mail recibido, en lugar de la captura de la demo se veía el logo AB de la
 
 ## [2026-12-04] outreach | El mail aclara que la demo no es la página definitiva
 Marian pidió (2026-12-04) dejar claro que es una demo y que detalles como logo o colores se ajustan juntos: ajustes simples sobre la plantilla, no un diseño a medida (eso tendría otro costo, sin decirlo en el mail). Regla nueva en el redactor y en [[mail-diagnostico]]; mail de Entremares actualizado.
+
+## [2026-12-04] herramienta | El mail solo dice cosas verídicas de la web del prospecto
+Marian vio que el mail de Entremares decía "No hay WhatsApp ni precios" y su web tiene las dos cosas en Promociones: `audit.mjs` miraba solo la portada. Ahora el auditor recorre hasta 8 secciones del menú y guarda dónde encontró WhatsApp (link o escrito), precios y reserva (`metricas.evidencia`, `paginasRevisadas`); el puntaje separa "sin WhatsApp" de "WhatsApp escrito sin link". Nuevo `scripts/lib/afirmaciones.mjs` + `scripts/verificar-mensajes.mjs`: frenan "no tiene WhatsApp", "sin precios", "no es segura", etc. si la web dice otra cosa o no está comprobado (paso Mail del visor, borrador de Gmail y WhatsApp de seguimiento). Redactor, verificador, auditor y whatsapp actualizados. Mail de Entremares corregido. Falta re-auditar todo desde la Mac. Ver [[puntaje]] y [[mail-diagnostico]].

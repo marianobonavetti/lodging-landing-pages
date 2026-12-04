@@ -15,8 +15,9 @@ Mide **cuánto necesita una web nueva** un alojamiento. Más puntos = web peor =
 | Copyright viejo | 10 si tiene 5+ años, 5 si 2-4 | Se ve abandonada. |
 | Tecnología vieja (tablas, Flash, Joomla/WordPress viejos, builders de escritorio) | 10 | Difícil de actualizar, se rompe. |
 | Errores visibles (noindex, acentos rotos, texto de plantilla, carteles vencidos, 404) | 15 | Pierde confianza o no aparece en Google. |
-| Sin botón de WhatsApp | 10 | Es el canal donde se cierran las reservas. |
-| Sin precios | 5 | El turista se va a Booking a comparar. |
+| Sin WhatsApp en ninguna sección | 10 | Es el canal donde se cierran las reservas. |
+| WhatsApp escrito pero sin link (no se puede tocar) | 5 | Desde el celular hay que copiar el número a mano. |
+| Sin precios en ninguna sección (ni imagen de tarifas) | 5 | El turista se va a Booking a comparar. |
 | **Sin reserva online** (reservan por mail, WhatsApp o formulario; no muestran disponibilidad) | **20** | Es lo que hoy podemos mejorar sin backend de reservas (criterio de Marian, 2026-12-04). |
 | **Con reserva online** (motor, calendario de disponibilidad o checkout propio) | **−15** | Todavía no les podemos ofrecer algo mejor: van al fondo. Ver [[segunda-iteracion-reservas]]. |
 | Pesada (> 5 MB) o lenta (> 4 s) | 10 | Se abandona antes de cargar. |
@@ -33,6 +34,9 @@ Marian todavía no tiene backend de reservas, así que primero se encaran las la
 - **El auditor confirma a mano** en la columna `reserva_revisada` (`Sí`/`No`) de `candidatos.csv`; eso le gana a lo detectado. Después `node scripts/audit.mjs --repuntuar` recalcula todo sin abrir las webs.
 
 Revisión 2026-12-04 (Claude, desde el navegador de la Mac): Complejo Punta Pampa ("Reserva Online" es un formulario), Terrazas del Bosque y Tunquelen ("Reservar" lleva a WhatsApp), Marina de las Pampas y San Dionisio (solo link a su ficha de Booking) → **No**. Posta Cangrejo (buscador de fechas y cotizador) → **Sí**. Punta 28, Cafila, Abril, Colina Blanca, Pillmayken, Oasis (Octorate), Mar Azul Suites, Altos Médanos (Reservadirecto), Leyendas, 365 Playa (Todoalojamiento), Álamos, Casiopea → Sí, coincide con la lectura manual.
+
+## Qué páginas mira (desde 2026-12-04)
+Antes solo la portada, y Entremares salió "sin WhatsApp ni precios" cuando los tenía en Promociones; el mail lo repitió (lo vio Marian). Ahora `audit.mjs` abre la portada y hasta 8 secciones del menú del mismo sitio, primero tarifas, promociones, reservas y contacto, y también lee los frames de las webs viejas. Guarda en `metricas.evidencia` la URL donde encontró WhatsApp (link o escrito), precios, imagen de tarifas y motor de reservas, y la lista en `metricas.paginasRevisadas`. `candidatos.csv` suma las columnas `precios` y `paginas_revisadas`. Una auditoría sin `paginasRevisadas` es vieja: el mail no puede afirmar que algo falta con ella (`scripts/lib/afirmaciones.mjs`).
 
 Lo que el script no ve (fotos pixeladas, textos de otra temporada, todo en mayúsculas) lo agrega el auditor en `notas` mirando las capturas. Ver [[landing-vieja]].
 

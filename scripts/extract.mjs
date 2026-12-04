@@ -83,7 +83,9 @@ const source = {
   contactos: {
     emails: uniq((todo.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []).map(e => e.toLowerCase())),
     telefonos: uniq((todo.match(/(?:\+?54\s?9?\s?)?\(?0?\d{2,4}\)?[\s-]?(?:15[\s-]?)?\d{2,4}[\s-]?\d{4}/g) || []).map(x => x.trim())),
-    whatsapp: uniq([...links].filter(l => /wa\.me|whatsapp/i.test(l)).map(l => (l.match(/(?:wa\.me\/|phone=)(\d+)/) || [])[1]).filter(Boolean)),
+    // Links wa.me y también números escritos como texto ("wapp +54 9 2477 565869"): el mail no puede decir que no tienen WhatsApp.
+    whatsapp: uniq([...links].filter(l => /wa\.me|whatsapp/i.test(l)).map(l => (l.match(/(?:wa\.me\/|phone=)(\d+)/) || [])[1]).filter(Boolean)
+      .concat([...todo.matchAll(/(?:whats\s?app|whatsap|wapp|wpp|wsp)\W{0,20}(\+?\d[\d\s().-]{7,}\d)/gi)].map(x => x[1].replace(/\D/g, '')))),
     redes: uniq([...links].filter(l => /instagram\.com|facebook\.com|tripadvisor|booking\.com|airbnb/i.test(l))),
     mapas: uniq(paginas.flatMap(p => p.mapa)),
   },

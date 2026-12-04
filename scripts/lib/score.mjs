@@ -20,10 +20,14 @@ export const RULES = [
     problema: m => 'Tecnología vieja: ' + m.oldTech.join(', '), mejora: 'Página liviana y actual, sin dependencias' },
   { id: 'errores_visibles', pts: 15, test: m => m.visibleErrors.length > 0,
     problema: m => 'Errores visibles: ' + m.visibleErrors.join('; '), mejora: 'Textos revisados, sin errores' },
+  // Desde 2026-12-04 el auditor recorre las secciones del menú y distingue WhatsApp con link (se toca y abre el chat)
+  // de WhatsApp escrito como texto. Auditorías viejas: `whatsapp` era "hay link en la portada".
   { id: 'sin_whatsapp', pts: 10, test: m => !m.whatsapp,
-    problema: 'No tiene botón de WhatsApp', mejora: 'Botón de WhatsApp fijo con mensaje armado' },
-  { id: 'sin_precios', pts: 5, test: m => !m.prices,
-    problema: 'No muestra tarifas', mejora: 'Tarifas o "desde $" a la vista' },
+    problema: m => m.paginasRevisadas ? 'No tiene WhatsApp en ninguna sección' : 'No tiene botón de WhatsApp en la portada', mejora: 'Botón de WhatsApp fijo con mensaje armado' },
+  { id: 'whatsapp_sin_boton', pts: 5, test: m => m.whatsapp && m.whatsappLink === false,
+    problema: 'El WhatsApp está escrito pero no se puede tocar para abrir el chat', mejora: 'Botón de WhatsApp fijo con mensaje armado' },
+  { id: 'sin_precios', pts: 5, test: m => !m.prices && !m.preciosEnImagen,
+    problema: m => m.paginasRevisadas ? 'No muestra tarifas en ninguna sección' : 'No muestra tarifas en la portada', mejora: 'Tarifas o "desde $" a la vista' },
   // Prioridad de Marian (2026-12-04): todavía no hay backend de reservas, así que primero van las webs
   // que reservan por mail/WhatsApp/formulario, y las que ya tienen motor o calendario bajan. Ver wiki/criterios/puntaje.md.
   { id: 'sin_reserva', pts: 20, test: m => !reservaOnline(m),

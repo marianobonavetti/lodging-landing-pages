@@ -109,7 +109,7 @@ const server = createServer(async (req, res) => {
         const md = Mail.leer(slug), opciones = Mail.emails(slug, r);
         const datos = md ? { para: md.meta.para || opciones[0] || '', asunto: md.asunto, cuerpo: md.cuerpo } : null;
         return json(res, { slug, alojamiento: r.alojamiento, demo, existe: !!md, ...datos, opciones,
-          avisos: datos ? Mail.revisar(datos, demo) : [], captura: existe(Mail.rutaCaptura(slug)),
+          avisos: datos ? Mail.revisar(datos, demo, slug) : [], captura: existe(Mail.rutaCaptura(slug)),
           borrador: f?.borrador ? { ...f.borrador, link: G.linkBorrador(f.borrador.mensaje) } : null, gmail: G.estado() });
       }
       if (req.method !== 'POST') return fallo(res, 'No encontrado', 404);
@@ -120,9 +120,9 @@ const server = createServer(async (req, res) => {
       }
       const datos = { para: String(b.para || '').trim(), asunto: String(b.asunto || '').trim(), cuerpo: Mail.aTextoPlano(String(b.cuerpo || '')) };
       if (!M.esSimulado()) Mail.guardar(slug, datos);
-      if (!m[2]) { subir(`Mail: ${slug} editado (visor)`); return json(res, { ok: true, avisos: Mail.revisar(datos, demo) }); }
+      if (!m[2]) { subir(`Mail: ${slug} editado (visor)`); return json(res, { ok: true, avisos: Mail.revisar(datos, demo, slug) }); }
       // Crear (o actualizar) el borrador en Gmail. No se envía nada.
-      const graves = Mail.revisar(datos, demo).filter(a => a.grave);
+      const graves = Mail.revisar(datos, demo, slug).filter(a => a.grave);
       if (graves.length) throw new Error(graves.map(a => a.t).join('\n'));
       if (!existe(Mail.rutaCaptura(slug)) && demo && !M.esSimulado()) await Mail.capturar(slug, demo);
       let borrador;

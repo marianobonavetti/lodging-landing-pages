@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Audita las webs de data/relevamiento/sitios.csv y arma data/candidatos.csv ordenado por puntaje.
 // Uso: node scripts/audit.mjs [--solo <slug>] [--rehacer] [--repuntuar]
+//   Mira la portada y hasta 8 secciones del menú del mismo sitio (tarifas, promociones, contacto, reservas, unidades…)
+//   y guarda en metricas.evidencia en qué URL encontró WhatsApp, precios y reserva (metricas.paginasRevisadas).
 //   Sin --rehacer, salta los sitios que ya tienen data/auditoria/<slug>.json.
 //   --repuntuar: no abre ninguna web; recalcula puntajes con las métricas guardadas (sirve cuando cambian las reglas).
 // Conserva las columnas que se completan a mano en candidatos.csv: seleccionado, estado, notas, reserva_revisada.
@@ -42,11 +44,67 @@ const OLD_TECH = [
   [/<frameset|<marquee|<font /i, 'HTML de los 90/2000'],
 ];
 
+// Secciones del menú que se recorren además de la portada (lo pidió Marian 2026-12-04: los precios de Entremares
+// estaban en "Promociones" y la auditoría de solo la portada dijo "sin precios"). Primero las que suelen tener
+// WhatsApp, tarifas o reservas; hasta MAX_SUB páginas del mismo sitio.
+const MAX_SUB = 8;
+const SECCION_UTIL = /tarifa|precio|promo|oferta|temporada|reserv|disponib|contact|consult|cabañ|caban|loft|depto|departament|habitaci|unidad|aloja|servicio|ubicaci|como llegar|info/i;
+const SKIP = /\.(pdf|jpe?g|png|gif|webp|zip|docx?|xlsx?|mp4|mp3|swf)(\?|$)|^mailto:|^tel:|^javascript:|^whatsapp:/i;
+const PRECIO = /\$\s?\d{2,3}([.,]\d{3})+|\bARS\s?\d|\bUSD\s?\d|U\$S\s?\d|tarifa[s]?\s*(desde|:)\s*\$?\s?\d/i;
+const WA_LINK = /wa\.me|api\.whatsapp|whatsapp:\/\/|web\.whatsapp|wa\.link/i;
+const WA_TEXTO = /(?:whats\s?app|whatsap|wapp|wpp|wsp)\W{0,20}(\+?\d[\d\s().-]{7,}\d)/i;
+const TARIFA_IMG = /tarifa|precio|promo/i;
+
+// Texto, links y HTML de una página, incluidos sus frames (las webs viejas con <frameset> no tienen nada en el documento principal).
+async function leerPagina(page) {
+  const partes = [];
+  for (const f of page.frames()) {
+    try {
+      partes.push(await f.evaluate(() => {
+        const a = [...document.querySelectorAll('a[href]')];
+        const nav = a.filter(x => x.closest('nav,header,menu,[class*=menu],[id*=menu],[class*=nav],[id*=nav]'));
+        return {
+          text: document.body ? document.body.innerText : '', html: document.documentElement.outerHTML,
+          robots: document.querySelector('meta[name=robots]')?.content || '',
+          tablesLayout: [...document.querySelectorAll('table')].filter(t => t.offsetWidth > 600 && t.querySelector('img')).length,
+          imgs: [...document.images].filter(i => i.naturalWidth >= 150).length,
+          imgTarifas: [...document.images].map(i => `${i.alt} ${i.src}`).concat(a.filter(x => /\.(jpe?g|png|gif|webp|pdf)(\?|$)/i.test(x.href)).map(x => `${x.innerText} ${x.href}`)),
+          links: a.map(x => ({ text: x.innerText.trim().slice(0, 40), href: x.href, nav: nav.includes(x) })),
+          title: document.title,
+        };
+      }));
+    } catch {}
+  }
+  const p0 = partes[0] || { text: '', html: '', robots: '', tablesLayout: 0, imgs: 0, imgTarifas: [], links: [], title: '' };
+  return {
+    text: partes.map(p => p.text).join('\n'), html: partes.map(p => p.html).join('\n'), robots: p0.robots, title: p0.title,
+    tablesLayout: partes.reduce((n, p) => n + p.tablesLayout, 0), imgs: partes.reduce((n, p) => n + p.imgs, 0),
+    imgTarifas: partes.flatMap(p => p.imgTarifas), links: partes.flatMap(p => p.links),
+  };
+}
+
+// Anota en m.evidencia qué se encontró y en qué URL (el redactor no puede afirmar que algo falta si está acá).
+function buscarEvidencia(m, url, info, frames = '') {
+  const ev = m.evidencia, corto = s => s.replace(/\s+/g, ' ').trim().slice(0, 60);
+  const waL = info.links.find(l => WA_LINK.test(l.href));
+  if (waL && !ev.whatsapp.some(e => e.tipo === 'link')) ev.whatsapp.push({ url, tipo: 'link', muestra: corto(waL.href) });
+  const waT = info.text.match(WA_TEXTO);
+  if (waT && !ev.whatsapp.some(e => e.tipo === 'texto')) ev.whatsapp.push({ url, tipo: 'texto', muestra: corto(waT[0]) });
+  const pr = info.text.match(PRECIO);
+  if (pr && ev.precios.length < 3) ev.precios.push({ url, muestra: corto(info.text.slice(Math.max(0, pr.index - 30), pr.index + pr[0].length + 10)) });
+  const img = info.imgTarifas.find(x => TARIFA_IMG.test(x));
+  if (img && !ev.preciosImagen.length) ev.preciosImagen.push({ url, muestra: corto(img) });
+  const motor = BOOKING_NAME(info.html) || BOOKING_NAME(frames) || BOOKING_NAME(info.links.map(l => l.href).join(' '));
+  if (motor && !ev.reserva.length) ev.reserva.push({ url, muestra: motor });
+}
+
 async function auditar(browser, s) {
   const url = /^https?:/.test(s.web) ? s.web : 'http://' + s.web;
   const m = { url, finalUrl: null, https: false, mobileFriendly: true, copyrightYear: null, oldTech: [],
-    visibleErrors: [], whatsapp: false, prices: false, bookingEngine: false, bookingVia: '', bookingHints: [], bytes: 0, loadMs: 0,
-    words: 0, images: 0, tablesLayout: 0, emails: [], phones: [], title: '', error: null };
+    visibleErrors: [], whatsapp: false, whatsappLink: false, prices: false, preciosEnImagen: false,
+    bookingEngine: false, bookingVia: '', bookingHints: [], bytes: 0, loadMs: 0,
+    words: 0, images: 0, tablesLayout: 0, emails: [], phones: [], title: '', error: null,
+    paginasRevisadas: [], evidencia: { whatsapp: [], precios: [], preciosImagen: [], reserva: [] } };
 
   // Escritorio
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, ignoreHTTPSErrors: true });
@@ -60,19 +118,9 @@ async function auditar(browser, s) {
     m.finalUrl = page.url();
     m.https = m.finalUrl.startsWith('https:');
     if (resp && resp.status() >= 400) m.visibleErrors.push('responde ' + resp.status());
-    const html = await page.content();
-    const info = await page.evaluate(() => {
-      const text = document.body ? document.body.innerText : '';
-      const robots = document.querySelector('meta[name=robots]')?.content || '';
-      const tablesLayout = [...document.querySelectorAll('table')].filter(t => t.offsetWidth > 600 && t.querySelector('img')).length;
-      const imgs = [...document.images].filter(i => i.naturalWidth >= 150).length;
-      const hasViewport = !!document.querySelector('meta[name=viewport]');
-      const reservaLinks = [...document.querySelectorAll('a[href]')]
-        .filter(a => /reserv|disponib|booking|tarifas y fechas|buscar fecha/i.test(a.innerText + ' ' + a.href))
-        .map(a => ({ text: a.innerText.trim().slice(0, 40), href: a.href }));
-      return { text, robots, tablesLayout, imgs, hasViewport, title: document.title, reservaLinks,
-        links: [...document.querySelectorAll('a[href]')].map(a => a.href) };
-    });
+    const info = await leerPagina(page);
+    const html = info.html;
+    m.paginasRevisadas.push(m.finalUrl);
     m.title = info.title;
     m.words = info.text.split(/\s+/).filter(Boolean).length;
     m.images = info.imgs;
@@ -87,28 +135,47 @@ async function auditar(browser, s) {
     if (/en construcci[oó]n|under construction/i.test(info.text)) m.visibleErrors.push('secciones "en construcción"');
     const closed = info.text.match(/cerrado hasta[^\n]{0,40}(20\d{2})/i);
     if (closed && +closed[1] < new Date().getFullYear()) m.visibleErrors.push('cartel vencido: "' + closed[0].trim() + '"');
-    m.whatsapp = info.links.some(h => /wa\.me|api\.whatsapp|whatsapp:\/\//i.test(h));
-    m.prices = /\$\s?\d{2,3}([.,]\d{3})+|\bARS\s?\d|\bUSD\s?\d|U\$S\s?\d|tarifa[s]?\s*(desde|:)\s*\$?\s?\d/i.test(info.text);
-    m.bookingVia = BOOKING_NAME(html) || BOOKING_NAME(info.links.join(' '));
+    buscarEvidencia(m, m.finalUrl, info, page.frames().map(f => f.url()).join(' '));
     m.bookingHints = [...new Set((info.text.match(new RegExp(BOOKING_HINT, 'gi')) || []).map(x => x.toLowerCase()))];
-    // El motor suele estar en una subpágina ("Reservar" → /reservas/): se abre la primera del mismo sitio
-    // y se mira adónde termina (a veces redirige a WhatsApp o a un formulario, eso no es motor).
-    const sub = !m.bookingVia && info.reservaLinks.find(l => new URL(l.href).hostname === new URL(m.finalUrl).hostname && l.href !== m.finalUrl);
-    if (sub) {
+    let textoTodo = info.text, linksTodo = info.links.map(l => l.href);
+
+    // Secciones del menú del mismo sitio: tarifas, promociones, contacto, reservas, unidades…
+    const host = h => { try { return new URL(h).hostname.replace(/^www\./, ''); } catch { return ''; } };
+    const limpia = h => h.split('#')[0].replace(/\/(index|default|inicio)\.(html?|php|asp)$/i, '/');
+    const sitio = host(m.finalUrl), vistas = new Set([limpia(m.finalUrl)]);
+    const candidatas = [];
+    for (const l of info.links) {
+      const u = limpia(l.href);
+      if (host(u) !== sitio || SKIP.test(u) || vistas.has(u) || candidatas.some(c => c.u === u)) continue;
+      const util = SECCION_UTIL.test(l.text + ' ' + u);
+      if (!util && !l.nav) continue;
+      candidatas.push({ u, text: l.text, peso: (util ? 2 : 0) + (l.nav ? 1 : 0) + (/tarifa|precio|promo|reserv|contact/i.test(l.text + ' ' + u) ? 2 : 0) });
+    }
+    candidatas.sort((a, b) => b.peso - a.peso);
+    for (const c of candidatas.slice(0, MAX_SUB)) {
       try {
         const sp = await ctx.newPage();
-        await sp.goto(sub.href, { waitUntil: 'load', timeout: 30000 });
-        await sp.waitForTimeout(1500);
-        const shtml = await sp.content();
-        const frames = sp.frames().map(f => f.url()).join(' ');
-        m.bookingVia = BOOKING_NAME(shtml) || BOOKING_NAME(frames) || BOOKING_NAME(sp.url());
-        if (/wa\.me|whatsapp/i.test(sp.url())) m.bookingHints.push(`"${sub.text}" lleva a WhatsApp`);
+        await sp.goto(c.u, { waitUntil: 'load', timeout: 30000 });
+        await sp.waitForTimeout(1200);
+        const si = await leerPagina(sp);
+        m.paginasRevisadas.push(sp.url());
+        buscarEvidencia(m, sp.url(), si, sp.frames().map(f => f.url()).join(' ') + ' ' + sp.url());
+        // "Reservar" que termina en WhatsApp o en un formulario no es motor.
+        if (/reserv|disponib/i.test(c.text + ' ' + c.u) && /wa\.me|whatsapp/i.test(sp.url())) m.bookingHints.push(`"${c.text}" lleva a WhatsApp`);
+        for (const h of si.text.match(new RegExp(BOOKING_HINT, 'gi')) || []) if (!m.bookingHints.includes(h.toLowerCase())) m.bookingHints.push(h.toLowerCase());
+        textoTodo += '\n' + si.text; linksTodo = linksTodo.concat(si.links.map(l => l.href));
         await sp.close();
       } catch {}
     }
+    const ev = m.evidencia;
+    m.whatsappLink = ev.whatsapp.some(e => e.tipo === 'link');
+    m.whatsapp = ev.whatsapp.length > 0;
+    m.prices = ev.precios.length > 0;
+    m.preciosEnImagen = !m.prices && ev.preciosImagen.length > 0;
+    m.bookingVia = ev.reserva[0]?.muestra || '';
     m.bookingEngine = !!m.bookingVia;
-    m.emails = [...new Set((info.text + ' ' + info.links.join(' ')).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])];
-    m.phones = [...new Set((info.text.match(/(?:\+?54\s?9?\s?)?\(?0?\d{2,4}\)?[\s-]?(?:15[\s-]?)?\d{2,4}[\s-]?\d{4}/g) || []).map(x => x.trim()))].slice(0, 6);
+    m.emails = [...new Set((textoTodo + ' ' + linksTodo.join(' ')).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [])];
+    m.phones = [...new Set((textoTodo.match(/(?:\+?54\s?9?\s?)?\(?0?\d{2,4}\)?[\s-]?(?:15[\s-]?)?\d{2,4}[\s-]?\d{4}/g) || []).map(x => x.trim()))].slice(0, 6);
     await page.screenshot({ path: join(capDir, s.slug + '-compu.jpg'), quality: 70, type: 'jpeg' });
   } catch (e) {
     m.error = String(e.message || e).split('\n')[0];
@@ -152,7 +219,7 @@ await browser?.close();
 const csvPath = join(ROOT, 'data/candidatos.csv');
 const previo = existsSync(csvPath) ? Object.fromEntries(parseCSV(readFileSync(csvPath, 'utf8')).map(r => [r.slug, r])) : {};
 const COLS = ['prioridad', 'puntaje', 'seleccionado', 'estado', 'localidad', 'alojamiento', 'web', 'problemas', 'mejoras',
-  'contacto_en_web', 'reserva_online', 'reserva_detalle', 'reserva_revisada', 'whatsapp', 'email', 'telefono', 'notas', 'auditado', 'slug'];
+  'contacto_en_web', 'reserva_online', 'reserva_detalle', 'reserva_revisada', 'whatsapp', 'precios', 'email', 'telefono', 'notas', 'auditado', 'paginas_revisadas', 'slug'];
 const SI = v => /^s[ií]$/i.test(v || ''), NO = v => /^no$/i.test(v || '');
 const filas = sitios.map(s => {
   const a = readJSON(join(auditDir, s.slug + '.json'), null);
@@ -177,7 +244,9 @@ const filas = sitios.map(s => {
     reserva_online: m.error ? '' : conReserva ? 'Sí' : 'No',
     reserva_detalle: [m.bookingVia && 'motor: ' + m.bookingVia, ...(m.bookingHints || [])].filter(Boolean).join('; '),
     reserva_revisada: p.reserva_revisada || '',
-    whatsapp: m.whatsapp ? 'Sí' : 'No',
+    whatsapp: m.whatsapp ? (m.whatsappLink === false ? 'Escrito, sin botón' : 'Sí') : 'No',
+    precios: m.error ? '' : m.prices ? 'Sí' : m.preciosEnImagen ? 'En imagen' : 'No',
+    paginas_revisadas: (m.paginasRevisadas || []).length || '',
     email: s.email || m.emails[0] || '', telefono: s.telefono || m.phones[0] || '',
     seleccionado: p.seleccionado || '', estado: p.estado || 'Auditado', notas: p.notas || '', auditado: a.fecha,
   };
