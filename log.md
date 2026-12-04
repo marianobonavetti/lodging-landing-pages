@@ -77,3 +77,6 @@ Con Brevo configurado (hola@aurabit.com.ar como "Enviar como" verificado en Gmai
 
 ## [2026-12-04] herramienta | Se deja Brevo: los borradores vuelven a salir desde aurabit.ia@gmail.com
 Brevo suspendió el envío de la cuenta por su política anti-spam y Marian decidió (2026-12-04) dejarlo y sacar su configuración de Gmail. El visor vuelve a armar el borrador con From "AuraBit" <aurabit.ia@gmail.com> y Reply-To hola@aurabit.com.ar (`CONFIG.mail.desde` vacío). Ver [[gmail]].
+
+## [2026-12-04] herramienta | Visor: la captura llegaba como el logo de la firma
+En el mail recibido, en lugar de la captura de la demo se veía el logo AB de la firma de Gmail. La firma trae el logo como imagen data: y Gmail la convierte en adjunto con Content-ID propio al guardar el borrador. Ahora el visor separa cada imagen data: de la firma como parte inline con Content-ID único, y la captura también usa un Content-ID único por mail.

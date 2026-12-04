@@ -96,33 +96,51 @@ const direccion = (nombre, email) => nombre ? `${encabezado(nombre.replace(/"/g,
 
 // HTML lo más parecido a un mail escrito a mano: párrafos, links clickeables y la captura (linkeada a la demo)
 // justo después del párrafo que tiene el link.
-function aHTML(cuerpo, demo, conImagen, firma) {
+function aHTML(cuerpo, demo, cidCaptura, firma) {
   let imagenPuesta = false;
+  const img = `<a href="${escHTML(demo || '')}"><img src="cid:${cidCaptura}" alt="Así se ve la demo en el celular" width="260" style="border:1px solid #ddd;border-radius:8px"></a>`;
   const parrafos = cuerpo.split(/\n{2,}/).map(p => {
     let h = escHTML(p).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}">${u}</a>`).replace(/\n/g, '<br>');
-    if (conImagen && !imagenPuesta && demo && p.includes(demo.replace(/\/$/, ''))) {
-      imagenPuesta = true;
-      h += `<br><br><a href="${escHTML(demo)}"><img src="cid:demo-celular" alt="Así se ve la demo en el celular" width="260" style="border:1px solid #ddd;border-radius:8px"></a>`;
-    }
+    if (cidCaptura && !imagenPuesta && demo && p.includes(demo.replace(/\/$/, ''))) { imagenPuesta = true; h += '<br><br>' + img; }
     return h;
   });
-  if (conImagen && !imagenPuesta && demo) parrafos.push(`<a href="${escHTML(demo)}"><img src="cid:demo-celular" alt="Así se ve la demo en el celular" width="260" style="border:1px solid #ddd;border-radius:8px"></a>`);
+  if (cidCaptura && !imagenPuesta && demo) parrafos.push(img);
   return `<div dir="ltr">${parrafos.join('<br><br>')}${firma ? `<br><br><div class="gmail_signature">${firma}</div>` : ''}</div>`;
 }
+// La firma de Gmail trae el logo como data: URI. Gmail no las muestra y al guardar el borrador las pasa a
+// adjuntos con Content-ID propios, que llegaron a pisar la captura (se veía el logo en su lugar).
+// Por eso cada imagen data: de la firma va como parte inline propia, con un Content-ID único.
+function separarImagenesFirma(firma, sufijo) {
+  const partes = [];
+  const html = String(firma || '').replace(/src=(["'])data:(image\/[\w.+-]+);base64,([^"']+)\1/gi, (_, q, tipo, datos) => {
+    const n = partes.length + 1, ext = tipo.split('/')[1].replace('jpeg', 'jpg').replace(/\W.*/, '');
+    const cid = `firma-${n}.${sufijo}@aurabit`;
+    partes.push({ cid, tipo, nombre: `firma-${n}.${ext}`, datos: Buffer.from(datos.replace(/\s+/g, ''), 'base64') });
+    return `src=${q}cid:${cid}${q}`;
+  });
+  return { html, partes };
+}
 export function armarMIME({ de, para, replyTo, asunto, cuerpo, demo, imagen, firma }) {
-  const sep1 = 'rel_' + Math.random().toString(36).slice(2), sep2 = 'alt_' + Math.random().toString(36).slice(2);
-  const textoFirma = firma ? '\n\n-- \n' + aTextoPlano(firma.replace(/<\/(div|p)>/gi, '\n')) : '';
+  const sufijo = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const sep1 = 'rel_' + sufijo, sep2 = 'alt_' + sufijo;
+  const sig = separarImagenesFirma(firma, sufijo);
+  const textoFirma = firma ? '\n\n-- \n' + aTextoPlano(sig.html.replace(/<\/(div|p)>/gi, '\n')) : '';
+  const inline = [
+    ...(imagen ? [{ cid: `captura-demo.${sufijo}@aurabit`, tipo: 'image/jpeg', nombre: 'demo-celular.jpg', datos: imagen }] : []),
+    ...sig.partes,
+  ];
   const alt = [
     `--${sep2}`, 'Content-Type: text/plain; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', b64(cuerpo + textoFirma),
-    `--${sep2}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', b64(aHTML(cuerpo, demo, !!imagen, firma)),
+    `--${sep2}`, 'Content-Type: text/html; charset="UTF-8"', 'Content-Transfer-Encoding: base64', '', b64(aHTML(cuerpo, demo, imagen ? inline[0].cid : null, sig.html)),
     `--${sep2}--`,
   ];
   const cab = [`From: ${direccion(de.nombre, de.email)}`, `To: ${para}`, replyTo ? `Reply-To: ${replyTo}` : null, `Subject: ${encabezado(asunto)}`, 'MIME-Version: 1.0'].filter(Boolean);
-  const partes = imagen ? [
+  const partes = inline.length ? [
     ...cab, `Content-Type: multipart/related; boundary="${sep1}"`, '',
     `--${sep1}`, `Content-Type: multipart/alternative; boundary="${sep2}"`, '', ...alt,
-    `--${sep1}`, 'Content-Type: image/jpeg; name="demo-celular.jpg"', 'Content-Transfer-Encoding: base64', 'Content-ID: <demo-celular>',
-    'Content-Disposition: inline; filename="demo-celular.jpg"', '', b64(imagen), `--${sep1}--`,
+    ...inline.flatMap(p => [`--${sep1}`, `Content-Type: ${p.tipo}; name="${p.nombre}"`, 'Content-Transfer-Encoding: base64', `Content-ID: <${p.cid}>`,
+      `X-Attachment-Id: ${p.cid.split('@')[0]}`, `Content-Disposition: inline; filename="${p.nombre}"`, '', b64(p.datos)]),
+    `--${sep1}--`,
   ] : [...cab, `Content-Type: multipart/alternative; boundary="${sep2}"`, '', ...alt];
   return Buffer.from(partes.join('\r\n')).toString('base64url');
 }
