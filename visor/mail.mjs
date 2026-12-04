@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, readJSON } from '../scripts/lib/util.mjs';
+import { revisarAfirmaciones } from '../scripts/lib/afirmaciones.mjs';
 
 const dir = slug => join(ROOT, 'data/prospectos', slug);
 export const rutaMail = slug => `data/prospectos/${slug}/mail.md`;
@@ -46,8 +47,9 @@ export function emails(slug, fila) {
 
 // ---------- Reglas anti-spam (avisos, no bloquean) ----------
 const PALABRAS = ['gratis', 'gratuito', 'gratuita', 'oferta', 'promo', 'promoción', 'descuento', 'oportunidad única', 'urgente', 'ganá', 'gana dinero', 'sin costo', 'imperdible', '100%', 'garantizado', 'click aquí', 'hacé click', 'clic aquí'];
-export function revisar({ para, asunto, cuerpo }, demo) {
-  const avisos = [], t = `${asunto}\n${cuerpo}`.toLowerCase();
+// Con slug, además cruza lo que el mail dice de su web con source.json y la auditoría (graves: frenan el borrador).
+export function revisar({ para, asunto, cuerpo }, demo, slug) {
+  const avisos = slug ? revisarAfirmaciones(slug, `${asunto}\n${cuerpo}`) : [], t = `${asunto}\n${cuerpo}`.toLowerCase();
   if (!para) avisos.push({ grave: true, t: 'Falta el email del prospecto: no está en su web ni en candidatos.csv. Conseguilo (Facebook, Google Maps) y escribilo en "Para".' });
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(para)) avisos.push({ grave: true, t: `"${para}" no parece un email.` });
   if (!asunto) avisos.push({ grave: true, t: 'Falta el asunto.' });

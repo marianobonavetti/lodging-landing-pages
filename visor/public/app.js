@@ -157,6 +157,7 @@ function tarjetaSeg(f) {
     <details class="wa-msg" ${est === 'Toca WhatsApp' ? 'open' : ''}>
       <summary>💬 Mensaje de WhatsApp <span class="sub">(${fuenteMsg})</span></summary>
       <textarea rows="5" data-msg>${esc(f.mensaje)}</textarea>
+      ${(f.avisosMensaje || []).length ? `<ul class="avisos-mail">${f.avisosMensaje.map(t => `<li class="grave">${esc(t)}</li>`).join('')}</ul>` : ''}
       <div class="botones">
         <button class="wa-btn" data-seg="abrir-wa">${ICONO_WA} ${sinNumero ? 'Abrir WhatsApp y elegir contacto' : 'Abrir WhatsApp'}</button>
         <button data-seg="copiar">Copiar</button>
@@ -240,7 +241,7 @@ function pintarMail() {
         ${m.opciones.length > 1 ? `<div class="sub">En su web figuran: ${m.opciones.map(esc).join(', ')}</div>` : ''}
         <label>Asunto <input data-m="asunto" value="${esc(m.asunto)}"></label>
         <label>Texto <textarea data-m="cuerpo" rows="17">${esc(m.cuerpo)}</textarea></label>
-        ${avisos ? `<ul class="avisos-mail">${avisos}</ul>` : '<div class="sub ok-mail">✓ Pasa las reglas anti-spam (un link, una imagen, sin palabras de promo, línea de baja, pregunta al final).</div>'}
+        ${avisos ? `<ul class="avisos-mail">${avisos}</ul>` : '<div class="sub ok-mail">✓ Pasa las reglas anti-spam (un link, una imagen, sin palabras de promo, línea de baja, pregunta al final) y no dice nada de su web que no esté comprobado.</div>'}
       </div>
       <div class="mail-img">
         <div class="sub">Va debajo del link, y al tocarla abre la demo:</div>

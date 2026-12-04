@@ -17,7 +17,7 @@ Miramos su página como la ve alguien que busca dónde quedarse en Las Gaviotas,
 
 - Desde el celular se ve chiquita y hay que hacer zoom para poder leerla.
 - Chrome la marca como "No segura" al lado de la dirección.
-- No hay WhatsApp ni precios: para saber cuánto sale hay que mandar un mail y esperar.
+- Las tarifas de la temporada están en una imagen que no abre, y los precios de las escapadas y el WhatsApp quedan escondidos en Promociones.
 
 En la nueva se lee bien en el teléfono, es segura, el WhatsApp queda siempre a mano con el mensaje ya armado, y los lofts, las cabañas, la pileta y las tarifas se ven de un vistazo. Está hecha con sus propios textos y fotos, no inventamos nada.
 

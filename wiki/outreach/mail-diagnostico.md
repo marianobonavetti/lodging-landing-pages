@@ -30,6 +30,12 @@ El mail sale de una casilla de Gmail nueva (aurabit.ia@gmail.com), así que tien
 - Cierre con una pregunta simple de sí o no.
 - Menos de 180 palabras.
 
+## Solo cosas verídicas (desde 2026-12-04)
+El primer mail de Entremares decía "No hay WhatsApp ni precios" y su web tenía las dos cosas en Promociones: la auditoría había mirado solo la portada. Desde ahí:
+- El auditor recorre las secciones del menú y guarda dónde encontró cada cosa ([[puntaje]]).
+- El redactor no afirma que algo falta sin evidencia en la auditoría y en `source.json`; ante la duda, elige otro problema.
+- `scripts/verificar-mensajes.mjs` (y el visor, al terminar Mail y antes de crear el borrador en Gmail) frena frases como "no tiene WhatsApp", "sin precios", "no es segura" o "no se adapta al celular" si la web dice otra cosa o no está comprobado. Lo mismo para el WhatsApp de seguimiento.
+
 ## Envío
 Desde la pestaña Seguimiento del visor se edita y se crea el **borrador en Gmail** (ver [[gmail]]): sale de aurabit.ia@gmail.com con "Responder a" hola@aurabit.com.ar. Marian lo manda desde Gmail y marca "Mail enviado".
 

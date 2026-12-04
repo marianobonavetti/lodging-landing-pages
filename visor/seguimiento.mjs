@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, readJSON } from '../scripts/lib/util.mjs';
+import { revisarAfirmaciones } from '../scripts/lib/afirmaciones.mjs';
 
 export const ARCHIVO = 'data/seguimiento.json';
 const RUTA = join(ROOT, ARCHIVO);
@@ -94,6 +95,8 @@ function fila(r, slug) {
     diasDesdeMail: dMail, faltanParaWhatsApp: guardado === 'Mail enviado' && dMail != null ? Math.max(0, DIAS_WHATSAPP - dMail) : null,
     wa: whatsappProspecto(slug, r.telefono),
     mensaje: s.mensaje || sug.texto, mensajeFuente: s.mensaje ? 'editado' : sug.fuente, mensajeSugerido: sug.texto,
+    // Lo que el WhatsApp diga de su web tiene que estar respaldado (mismas reglas que el mail).
+    avisosMensaje: revisarAfirmaciones(slug, s.mensaje || sug.texto).map(a => a.t.replace(/^El mail/, 'El mensaje')),
     notas: s.notas || '', historial: s.historial || [], borrador: s.borrador || null,
     archivos: { mail: !!leerMd(slug, 'mail.md'), whatsapp: !!leerMd(slug, 'whatsapp.md') },
   };
