@@ -39,3 +39,6 @@ Marian pidió (2026-12-04, [raw](raw/2026-12-04-prioridad-sin-reserva-marian.md)
 ## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
 
 ## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
+
+## [2026-12-04] mail | entremares: borrador de diagnóstico + demo
+Borrador en `data/prospectos/entremares/mail.md` para María Cobarrubia y Gustavo Castells (entremares@gesell.com.ar). Tres problemas: en el celular no se lee, Chrome la marca "No segura", y no tiene WhatsApp ni precios. Link a https://entremares-demo.pages.dev, sin precio del servicio, con pie para darse de baja. No se envió: lo tiene que aprobar Marian.
