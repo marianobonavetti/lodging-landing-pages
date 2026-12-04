@@ -1,0 +1,12 @@
+{
+  "entremares": {
+    "estado": "Mail enviado",
+    "historial": [
+      {
+        "fecha": "2026-12-04T14:05:03.636Z",
+        "estado": "Mail enviado"
+      }
+    ],
+    "mail_enviado": "2026-12-04T14:05:03.635Z"
+  }
+}
