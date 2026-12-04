@@ -45,3 +45,6 @@ Borrador en `data/prospectos/entremares/mail.md` para María Cobarrubia y Gustav
 
 ## [2026-12-04] herramienta | Seguimiento por WhatsApp en el visor
 Marian pidió (2026-12-04) seguir a los prospectos después del mail en una pestaña aparte. Nueva pestaña **Seguimiento** en el [[visor]]: Publicada → Mail enviado → Toca WhatsApp (a los 3 días sin respuesta) → WhatsApp enviado → Respondió → Cerrado. Botón "Abrir WhatsApp" con `wa.me` y el mensaje armado: Marian toca Enviar, no se manda nada solo. Estado y fechas en `data/seguimiento.json`. Columna chica **WA** en Candidatos. Agente y comando `/whatsapp` opcional. Reglas en [[whatsapp-seguimiento]]. La firma con el banner de la empresa va en Gmail, no en los borradores.
+
+## [2026-12-04] plantilla | Ficha por unidad con galería deslizable
+Marian eligió (2026-12-04) que cada unidad abra una ficha modal sobre la misma página. En `templates/lodging/`: carrusel liviano sin librerías (scroll-snap + flechas + teclado + contador), ficha `<dialog>` por unidad con todas sus fotos, descripción, `detalle[]`, `incluye[]` y WhatsApp con la unidad; `#<id>` la abre y atrás la cierra. Esquema en `templates/lodging/README.md`, constructor actualizado. [[entremares]] rehecho: fotos agrupadas por los epígrafes de su web (Mediana 4, Grande 5), verify sin errores. La demo principal no se toca hasta que Marian apruebe el preview.

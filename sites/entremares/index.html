@@ -107,16 +107,24 @@ header.scrolled{border-color:var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
 .units{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .unit{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
-.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;position:relative}
+/* carrusel: swipe nativo con scroll-snap + flechas + contador */
+.car{position:relative;aspect-ratio:4/3;background:#0b2a36}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:0}
 .slides::-webkit-scrollbar{display:none}
-.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
-.dots{display:flex;gap:5px;justify-content:center;margin-top:-22px;position:relative;z-index:2;height:22px;align-items:center}
-.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}
-.dots i.on{background:#fff}
+.slides>*{flex:0 0 100%;width:100%;height:100%;margin:0;scroll-snap-align:start;position:relative}
+.slides img{width:100%;height:100%;object-fit:cover}
+.car-b{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font:400 26px/1 var(--sans);display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:2;transition:opacity .2s}
+.car-b.prev{left:10px}.car-b.next{right:10px}
+.cnt{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(11,42,54,.72);color:#fff;font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;pointer-events:none}
+@media (hover:hover){.car-card .car-b{opacity:0}.car-card:hover .car-b,.car-card .car-b:focus-visible{opacity:1}}
+@media (hover:none){.car-card .car-b{display:none}}
+.unit h3 a{text-decoration:none}
+.more{font-size:.9rem;font-weight:600;color:var(--sea-2);text-decoration:none;margin-top:auto}
+.more:hover{text-decoration:underline}
 .unit-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .pax{font-size:.8rem;font-weight:600;color:var(--pine);background:#e5efe8;border-radius:999px;padding:4px 10px;align-self:flex-start}
 .unit ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
-.unit .btn{margin-top:auto;justify-content:center;padding:12px 16px;font-size:.92rem}
+.unit .btn{justify-content:center;padding:12px 16px;font-size:.92rem}
 @media (max-width:1050px){.units{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.units{grid-template-columns:1fr}}
 
@@ -205,13 +213,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* lightbox */
 dialog{border:0;padding:0;background:transparent;max-width:min(1000px,94vw)}
 dialog::backdrop{background:rgba(8,20,26,.88)}
-dialog img{border-radius:12px;max-height:82vh;width:auto;margin:auto}
-dialog p{color:#fff;text-align:center;margin:12px 0 0;font-size:.95rem}
-dialog .x{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+#lb img{border-radius:12px;max-height:82vh;width:auto;margin:auto}
+#lb p{color:#fff;text-align:center;margin:12px 0 0;font-size:.95rem}
+#lb .x{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
 
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ficha por unidad (modal) */
+html.ficha-on{overflow:hidden}
+dialog.ficha{max-width:min(1040px,94vw);width:100%;max-height:92vh;max-height:92dvh;border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.ficha-in{display:grid;grid-template-columns:1.35fr 1fr;max-height:inherit}
+.car-ficha{aspect-ratio:auto;min-height:420px}
+.car-ficha .slides img{object-fit:contain}
+.car-ficha figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-size:.86rem;background:linear-gradient(transparent,rgba(0,0,0,.6));padding-right:84px}
+.car-ficha .cnt{bottom:12px;right:12px;font-size:.82rem}
+.ficha-body{padding:28px 28px 0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:92vh;max-height:92dvh}
+.ficha-body h3{font-size:1.7rem}
+.ficha-desc{margin:0;color:var(--muted)}
+.ficha-det h4{margin:6px 0 6px;font:600 .78rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--sea-2)}
+.ficha-det ul,.ficha-list{margin:0;padding-left:18px;color:var(--ink);font-size:.95rem}
+.ficha-inc{columns:2;column-gap:22px;font-size:.88rem!important;color:var(--muted)!important}
+.ficha-cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 30%);padding:18px 0 22px;margin-top:auto}
+.ficha-cta .btn{width:100%;justify-content:center}
+.ficha-x{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ficha-in{position:relative}
+@media (max-width:820px){
+  dialog.ficha{max-width:100vw;max-height:100vh;max-height:100dvh;height:100dvh;margin:0;border-radius:0}
+  .ficha-in{display:flex;flex-direction:column;height:100%;overflow-y:auto}
+  .ficha-body{flex:1 0 auto}
+  .car-ficha{aspect-ratio:4/3;min-height:0;flex:none}
+  .car-ficha .slides img{object-fit:cover}
+  .ficha-body{max-height:none;overflow:visible;padding:20px 20px 0}
+  .ficha-cta{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .ficha-x{position:fixed}
+  .ficha-inc{columns:1}
+}
 
 
 </style>
@@ -263,42 +301,54 @@ dialog .x{position:fixed;top:16px;right:20px;background:#fff;border:0;border-rad
     </div>
     <div class="units">
       <article class="unit reveal">
-        <div class="slides"><img src="img/cabanias-4.webp" alt="Loft Premium, vista general" loading="lazy"><img src="img/cabanias-6.webp" alt="Loft Premium, hidromasaje doble" loading="lazy"><img src="img/cabanias-3.webp" alt="Loft Premium, comedor y futón" loading="lazy"></div>
-        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="car car-card">
+          <div class="slides" tabindex="0"><a href="#loft-premium" aria-label="Ver Loft Premium" data-i="0"><img src="img/cabanias-4.webp" alt="Loft Premium, vista general"></a><a href="#loft-premium" aria-label="Ver Loft Premium" data-i="1"><img src="img/cabanias-6.webp" alt="Loft Premium, hidromasaje doble" loading="lazy"></a><a href="#loft-premium" aria-label="Ver Loft Premium" data-i="2"><img src="img/cabanias-3.webp" alt="Loft Premium, comedor y futón" loading="lazy"></a></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 3</span>
+        </div>
         <div class="unit-body">
           <span class="pax">2 a 3 personas</span>
-          <h3>Loft Premium</h3>
+          <h3><a href="#loft-premium">Loft Premium</a></h3>
           <ul><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con hidromasaje doble</li><li>Comedor y cocina</li></ul>
+          <a class="more" href="#loft-premium">Ver fotos y detalles <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Premium." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Premium." target="_blank" rel="noopener">Consultar este loft</a>
         </div>
       </article>
       <article class="unit reveal">
-        <div class="slides"><img src="img/cabanias-9.webp" alt="Loft Standard, cama matrimonial" loading="lazy"><img src="img/cabanias-10.webp" alt="Loft Standard, deck en planta alta" loading="lazy"><img src="img/cabanias-12.webp" alt="Loft Standard, baño con bañera" loading="lazy"></div>
-        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="car car-card">
+          <div class="slides" tabindex="0"><a href="#loft-standard" aria-label="Ver Loft Standard" data-i="0"><img src="img/cabanias-9.webp" alt="Loft Standard, cama matrimonial"></a><a href="#loft-standard" aria-label="Ver Loft Standard" data-i="1"><img src="img/cabanias-10.webp" alt="Loft Standard, deck en planta alta" loading="lazy"></a><a href="#loft-standard" aria-label="Ver Loft Standard" data-i="2"><img src="img/cabanias-12.webp" alt="Loft Standard, baño con bañera" loading="lazy"></a></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 3</span>
+        </div>
         <div class="unit-body">
           <span class="pax">2 a 3 personas</span>
-          <h3>Loft Standard</h3>
+          <h3><a href="#loft-standard">Loft Standard</a></h3>
           <ul><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con bañera</li><li>Deck propio en planta alta</li></ul>
+          <a class="more" href="#loft-standard">Ver fotos y detalles <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Standard." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Standard." target="_blank" rel="noopener">Consultar este loft</a>
         </div>
       </article>
       <article class="unit reveal">
-        <div class="slides"><img src="img/cabanias-13.webp" alt="Cabaña mediana, frente" loading="lazy"><img src="img/cabanias-14.webp" alt="Cabaña mediana, dormitorio matrimonial" loading="lazy"><img src="img/cabanias-15.webp" alt="Cabaña mediana, comedor y cocina" loading="lazy"></div>
-        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="car car-card">
+          <div class="slides" tabindex="0"><a href="#cabana-mediana" aria-label="Ver Cabaña Mediana" data-i="0"><img src="img/cabanias-21.webp" alt="Cabañas medianas, exterior"></a><a href="#cabana-mediana" aria-label="Ver Cabaña Mediana" data-i="1"><img src="img/cabanias-13.webp" alt="Cabaña mediana, frente" loading="lazy"></a><a href="#cabana-mediana" aria-label="Ver Cabaña Mediana" data-i="2"><img src="img/cabanias-14.webp" alt="Cabaña mediana, dormitorio matrimonial" loading="lazy"></a><a href="#cabana-mediana" aria-label="Ver Cabaña Mediana" data-i="3"><img src="img/cabanias-15.webp" alt="Cabaña mediana, comedor y cocina" loading="lazy"></a></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 4</span>
+        </div>
         <div class="unit-body">
           <span class="pax">3 a 4 personas</span>
-          <h3>Cabaña Mediana</h3>
+          <h3><a href="#cabana-mediana">Cabaña Mediana</a></h3>
           <ul><li>Dúplex con dormitorio en planta alta que balconea al estar</li><li>Estar con sillón cama marinera</li><li>Baño con bañera y antebaño</li><li>Comedor y cocina</li></ul>
+          <a class="more" href="#cabana-mediana">Ver fotos y detalles <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Mediana." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Mediana." target="_blank" rel="noopener">Consultar esta cabaña</a>
         </div>
       </article>
       <article class="unit reveal">
-        <div class="slides"><img src="img/cabanias-25.webp" alt="Cabaña grande, vista lateral" loading="lazy"><img src="img/cabanias-27.webp" alt="Cabaña grande, dormitorio principal" loading="lazy"><img src="img/cabanias-26.webp" alt="Cabaña grande, estar comedor" loading="lazy"><img src="img/cabanias-23.webp" alt="Cabaña grande, cocina" loading="lazy"></div>
-        <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="car car-card">
+          <div class="slides" tabindex="0"><a href="#cabana-grande" aria-label="Ver Cabaña Grande" data-i="0"><img src="img/cabanias-25.webp" alt="Cabaña grande, vista lateral"></a><a href="#cabana-grande" aria-label="Ver Cabaña Grande" data-i="1"><img src="img/cabanias-22.webp" alt="Cabañas grandes, vista desde la piscina" loading="lazy"></a><a href="#cabana-grande" aria-label="Ver Cabaña Grande" data-i="2"><img src="img/cabanias-27.webp" alt="Cabaña grande, dormitorio principal" loading="lazy"></a><a href="#cabana-grande" aria-label="Ver Cabaña Grande" data-i="3"><img src="img/cabanias-26.webp" alt="Cabaña grande, desayunando en el comedor" loading="lazy"></a><a href="#cabana-grande" aria-label="Ver Cabaña Grande" data-i="4"><img src="img/cabanias-23.webp" alt="Cabaña grande, cocina" loading="lazy"></a></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 5</span>
+        </div>
         <div class="unit-body">
           <span class="pax">5 a 6 personas</span>
-          <h3>Cabaña Grande</h3>
+          <h3><a href="#cabana-grande">Cabaña Grande</a></h3>
           <ul><li>Dúplex con dos dormitorios con placard</li><li>Matrimonial + cama de una plaza y cucheta</li><li>Baño con bañera, antebaño y toilette</li><li>Estar, comedor y cocina</li></ul>
+          <a class="more" href="#cabana-grande">Ver fotos y detalles <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Grande." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Grande." target="_blank" rel="noopener">Consultar esta cabaña</a>
         </div>
       </article>
@@ -428,6 +478,74 @@ dialog .x{position:fixed;top:16px;right:20px;background:#fff;border:0;border-rad
   <a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad en Entremares." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20en%20Entremares." target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <dialog id="lb"><button class="x" aria-label="Cerrar">×</button><img alt=""><p></p></dialog>
+<dialog class="ficha" data-ficha="loft-premium" aria-label="Loft Premium">
+  <div class="ficha-in">
+    <button class="ficha-x" type="button" aria-label="Cerrar">×</button>
+    <div class="car car-ficha">
+          <div class="slides" tabindex="0"><figure><img src="img/cabanias-4.webp" alt="Loft Premium, vista general" loading="lazy"><figcaption>Loft Premium, vista general</figcaption></figure><figure><img src="img/cabanias-6.webp" alt="Loft Premium, hidromasaje doble" loading="lazy"><figcaption>Loft Premium, hidromasaje doble</figcaption></figure><figure><img src="img/cabanias-3.webp" alt="Loft Premium, comedor y futón" loading="lazy"><figcaption>Loft Premium, comedor y futón</figcaption></figure></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 3</span>
+        </div>
+    <div class="ficha-body">
+      <span class="pax">2 a 3 personas</span>
+      <h3>Loft Premium</h3>
+      <p class="ficha-desc">Amplio loft de 35 m² en un solo ambiente, pensado para parejas: cama matrimonial con sommier, sillón futón para un tercer huésped, comedor y cocina. El baño tiene hidromasaje doble.</p>
+      <ul class="ficha-list"><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con hidromasaje doble</li><li>Comedor y cocina</li></ul>
+      <div class="ficha-det"><h4>Todas las unidades incluyen</h4><ul class="ficha-inc"><li>Desayuno completo</li><li>Mucama y ropa blanca</li><li>Cocina con horno, microondas y heladera con freezer</li><li>Cafetera, juguera y tostadora</li><li>Calefacción por tiro balanceado en cada ambiente</li><li>Wi-Fi, TV por cable y equipo de música</li><li>Deck con parrilla individual, mesa y sillas</li><li>Cofre de seguridad</li><li>Cochera cubierta en el predio</li><li>Baño completo con secador de pelo</li></ul></div>
+      <div class="ficha-cta"><a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Premium." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Premium." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar por WhatsApp</a></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" data-ficha="loft-standard" aria-label="Loft Standard">
+  <div class="ficha-in">
+    <button class="ficha-x" type="button" aria-label="Cerrar">×</button>
+    <div class="car car-ficha">
+          <div class="slides" tabindex="0"><figure><img src="img/cabanias-9.webp" alt="Loft Standard, cama matrimonial" loading="lazy"><figcaption>Loft Standard, cama matrimonial</figcaption></figure><figure><img src="img/cabanias-10.webp" alt="Loft Standard, deck en planta alta" loading="lazy"><figcaption>Loft Standard, deck en planta alta</figcaption></figure><figure><img src="img/cabanias-12.webp" alt="Loft Standard, baño con bañera" loading="lazy"><figcaption>Loft Standard, baño con bañera</figcaption></figure></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 3</span>
+        </div>
+    <div class="ficha-body">
+      <span class="pax">2 a 3 personas</span>
+      <h3>Loft Standard</h3>
+      <p class="ficha-desc">Amplio loft de 35 m² con cama matrimonial con sommier, sillón futón para un tercer huésped, comedor y cocina. Baño con bañera y deck propio en planta alta.</p>
+      <ul class="ficha-list"><li>35 m², cama matrimonial con sommier</li><li>Sillón futón para un tercer huésped</li><li>Baño con bañera</li><li>Deck propio en planta alta</li></ul>
+      <div class="ficha-det"><h4>Todas las unidades incluyen</h4><ul class="ficha-inc"><li>Desayuno completo</li><li>Mucama y ropa blanca</li><li>Cocina con horno, microondas y heladera con freezer</li><li>Cafetera, juguera y tostadora</li><li>Calefacción por tiro balanceado en cada ambiente</li><li>Wi-Fi, TV por cable y equipo de música</li><li>Deck con parrilla individual, mesa y sillas</li><li>Cofre de seguridad</li><li>Cochera cubierta en el predio</li><li>Baño completo con secador de pelo</li></ul></div>
+      <div class="ficha-cta"><a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad de el Loft Standard." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20el%20Loft%20Standard." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar por WhatsApp</a></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" data-ficha="cabana-mediana" aria-label="Cabaña Mediana">
+  <div class="ficha-in">
+    <button class="ficha-x" type="button" aria-label="Cerrar">×</button>
+    <div class="car car-ficha">
+          <div class="slides" tabindex="0"><figure><img src="img/cabanias-21.webp" alt="Cabañas medianas, exterior" loading="lazy"><figcaption>Cabañas medianas, exterior</figcaption></figure><figure><img src="img/cabanias-13.webp" alt="Cabaña mediana, frente" loading="lazy"><figcaption>Cabaña mediana, frente</figcaption></figure><figure><img src="img/cabanias-14.webp" alt="Cabaña mediana, dormitorio matrimonial" loading="lazy"><figcaption>Cabaña mediana, dormitorio matrimonial</figcaption></figure><figure><img src="img/cabanias-15.webp" alt="Cabaña mediana, comedor y cocina" loading="lazy"><figcaption>Cabaña mediana, comedor y cocina</figcaption></figure></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 4</span>
+        </div>
+    <div class="ficha-body">
+      <span class="pax">3 a 4 personas</span>
+      <h3>Cabaña Mediana</h3>
+      <p class="ficha-desc">Cabaña dúplex para hasta 4 personas, con el dormitorio en planta alta balconeando al estar.</p>
+      <div class="ficha-det"><h4>Planta alta</h4><ul><li>Dormitorio matrimonial con cama sommier y placard, que balconea al estar</li><li>Baño con bañera y antebaño</li></ul></div><div class="ficha-det"><h4>Planta baja</h4><ul><li>Estar con sillón cama marinera</li><li>Comedor y cocina</li></ul></div>
+      <div class="ficha-det"><h4>Todas las unidades incluyen</h4><ul class="ficha-inc"><li>Desayuno completo</li><li>Mucama y ropa blanca</li><li>Cocina con horno, microondas y heladera con freezer</li><li>Cafetera, juguera y tostadora</li><li>Calefacción por tiro balanceado en cada ambiente</li><li>Wi-Fi, TV por cable y equipo de música</li><li>Deck con parrilla individual, mesa y sillas</li><li>Cofre de seguridad</li><li>Cochera cubierta en el predio</li><li>Baño completo con secador de pelo</li></ul></div>
+      <div class="ficha-cta"><a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Mediana." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Mediana." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar por WhatsApp</a></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="ficha" data-ficha="cabana-grande" aria-label="Cabaña Grande">
+  <div class="ficha-in">
+    <button class="ficha-x" type="button" aria-label="Cerrar">×</button>
+    <div class="car car-ficha">
+          <div class="slides" tabindex="0"><figure><img src="img/cabanias-25.webp" alt="Cabaña grande, vista lateral" loading="lazy"><figcaption>Cabaña grande, vista lateral</figcaption></figure><figure><img src="img/cabanias-22.webp" alt="Cabañas grandes, vista desde la piscina" loading="lazy"><figcaption>Cabañas grandes, vista desde la piscina</figcaption></figure><figure><img src="img/cabanias-27.webp" alt="Cabaña grande, dormitorio principal" loading="lazy"><figcaption>Cabaña grande, dormitorio principal</figcaption></figure><figure><img src="img/cabanias-26.webp" alt="Cabaña grande, desayunando en el comedor" loading="lazy"><figcaption>Cabaña grande, desayunando en el comedor</figcaption></figure><figure><img src="img/cabanias-23.webp" alt="Cabaña grande, cocina" loading="lazy"><figcaption>Cabaña grande, cocina</figcaption></figure></div>
+          <button class="car-b prev" type="button" aria-label="Foto anterior">‹</button><button class="car-b next" type="button" aria-label="Foto siguiente">›</button><span class="cnt" aria-live="polite">1 / 5</span>
+        </div>
+    <div class="ficha-body">
+      <span class="pax">5 a 6 personas</span>
+      <h3>Cabaña Grande</h3>
+      <p class="ficha-desc">Cabaña dúplex para familias de hasta 6 personas, con dos dormitorios en planta alta.</p>
+      <div class="ficha-det"><h4>Planta alta</h4><ul><li>Dormitorio matrimonial con sommier y placard</li><li>Dormitorio con cama de una plaza y cucheta de dos camas, con placard</li><li>Baño con bañera y antebaño</li></ul></div><div class="ficha-det"><h4>Planta baja</h4><ul><li>Estar con sillón cama marinera</li><li>Toilette</li><li>Comedor y cocina</li></ul></div>
+      <div class="ficha-det"><h4>Todas las unidades incluyen</h4><ul class="ficha-inc"><li>Desayuno completo</li><li>Mucama y ropa blanca</li><li>Cocina con horno, microondas y heladera con freezer</li><li>Cafetera, juguera y tostadora</li><li>Calefacción por tiro balanceado en cada ambiente</li><li>Wi-Fi, TV por cable y equipo de música</li><li>Deck con parrilla individual, mesa y sillas</li><li>Cofre de seguridad</li><li>Cochera cubierta en el predio</li><li>Baño completo con secador de pelo</li></ul></div>
+      <div class="ficha-cta"><a class="btn btn-wa wa-link" data-msg="Hola! Quería consultar disponibilidad de una Cabaña Grande." href="https://wa.me/5492477565869?text=Hola!%20Quer%C3%ADa%20consultar%20disponibilidad%20de%20una%20Caba%C3%B1a%20Grande." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg> Consultar por WhatsApp</a></div>
+    </div>
+  </div>
+</dialog>
 <script>
 const WA = "5492477565869";
 const NOMBRE = "Entremares";
@@ -444,14 +562,51 @@ if (form) form.addEventListener("submit", e => {
     (f.get("comentarios") ? "\n• Comentarios: " + f.get("comentarios") : "");
   window.open(waUrl(msg), "_blank", "noopener");
 });
-document.querySelectorAll(".unit").forEach(u => {
-  const s = u.querySelector(".slides"), dots = [...u.querySelectorAll(".dots i")];
-  s.addEventListener("scroll", () => { const i = Math.round(s.scrollLeft / s.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, { passive: true });
+// Carruseles: swipe nativo (scroll-snap) + flechas + contador
+const carIdx = s => s._t ?? Math.round(s.scrollLeft / (s.clientWidth || 1));
+const carGo = (s, i, smooth = true) => { const n = s.children.length; s._t = (i + n) % n; s.scrollTo({ left: s._t * s.clientWidth, behavior: smooth ? "smooth" : "auto" }); clearTimeout(s._k); s._k = setTimeout(() => { s._t = undefined; }, smooth ? 600 : 50); };
+document.querySelectorAll(".car").forEach(car => {
+  const s = car.querySelector(".slides"), cnt = car.querySelector(".cnt"), n = s.children.length;
+  car.querySelector(".prev")?.addEventListener("click", e => { e.preventDefault(); carGo(s, carIdx(s) - 1); });
+  car.querySelector(".next")?.addEventListener("click", e => { e.preventDefault(); carGo(s, carIdx(s) + 1); });
+  if (cnt) s.addEventListener("scroll", () => { cnt.textContent = (Math.round(s.scrollLeft / (s.clientWidth || 1)) + 1) + " / " + n; }, { passive: true });
+  s.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); carGo(s, carIdx(s) + (e.key === "ArrowLeft" ? -1 : 1)); } });
 });
+// Fichas por unidad: #<id> abre la ficha; atrás o cerrar vuelve al mismo lugar
+const fichas = {};
+document.querySelectorAll("dialog.ficha").forEach(d => { fichas[d.dataset.ficha] = d; });
+let fichaPush = false, fichaFoto = 0;
+const fichaSync = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), d = fichas[id];
+  Object.values(fichas).forEach(x => { if (x !== d && x.open) x.close(); });
+  if (d && !d.open) {
+    d.showModal(); document.documentElement.classList.add("ficha-on");
+    const s = d.querySelector(".slides"); s.focus({ preventScroll: true }); carGo(s, fichaFoto, false); fichaFoto = 0;
+    d.scrollTop = 0; d.querySelectorAll(".ficha-in,.ficha-body").forEach(x => { x.scrollTop = 0; });
+  }
+  if (!d) document.documentElement.classList.remove("ficha-on");
+};
+const fichaCerrar = () => {
+  if (fichaPush) { fichaPush = false; history.back(); return; }
+  history.replaceState(null, "", location.pathname + location.search); fichaSync();
+};
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  const id = a.getAttribute("href").slice(1);
+  if (!fichas[id]) return;
+  a.addEventListener("click", e => { e.preventDefault(); fichaFoto = +(a.dataset.i || 0); history.pushState(null, "", "#" + id); fichaPush = true; fichaSync(); });
+});
+Object.values(fichas).forEach(d => {
+  d.querySelector(".ficha-x").addEventListener("click", fichaCerrar);
+  d.addEventListener("cancel", e => { e.preventDefault(); fichaCerrar(); });
+  d.addEventListener("click", e => { if (e.target === d) fichaCerrar(); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const s = d.querySelector(".slides"); carGo(s, carIdx(s) + (e.key === "ArrowLeft" ? -1 : 1)); } });
+});
+addEventListener("popstate", () => { fichaPush = false; fichaSync(); });
+addEventListener("hashchange", fichaSync);
+fichaSync();
 const lb = document.getElementById("lb");
 const openLb = (src, cap) => { lb.querySelector("img").src = src; lb.querySelector("img").alt = cap; lb.querySelector("p").textContent = cap; lb.showModal(); };
 document.querySelectorAll(".gallery button").forEach(b => b.addEventListener("click", () => openLb(b.querySelector("img").src, b.dataset.cap || b.querySelector("img").alt)));
-document.querySelectorAll(".slides img").forEach(i => i.addEventListener("click", () => openLb(i.src, i.alt)));
 lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("x")) lb.close(); });
 const hd = document.querySelector("header");
 addEventListener("scroll", () => hd.classList.toggle("scrolled", scrollY > 8), { passive: true });

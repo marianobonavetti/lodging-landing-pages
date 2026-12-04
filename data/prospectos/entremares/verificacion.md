@@ -20,7 +20,7 @@ Fecha: 2026-12-04 · Original: http://www.entremares.com.ar (extraído 2026-12-0
 - ✓ Contacto telefono (+5492477565869) coincide con la web original
 - ✓ Contacto whatsapp_visible (+54 9 2477 56-5869) coincide con la web original
 - ✓ Contacto telefono_visible (02477 15-565869) coincide con la web original
-- ✓ 9 links de WhatsApp apuntan a 5492477565869
+- ✓ 13 links de WhatsApp apuntan a 5492477565869
 - ✓ Precio $240.000 (tarifas.precios[0].precio) coincide
 - ✓ Precio $270.000 (tarifas.precios[1].precio) coincide
 - ✓ Precio $300.000 (tarifas.precios[2].precio) coincide

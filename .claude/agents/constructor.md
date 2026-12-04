@@ -18,7 +18,8 @@ Sos el constructor. Hacés una landing moderna, casi entregable, **con los mismo
    - Íconos válidos: los de `templates/lodging/icons.mjs`.
    - `tema`: colores que respeten la identidad del lugar (logo, fotos). Si no hay, dejalo vacío.
    - `demo: true` siempre en esta etapa.
-5. `node scripts/build.mjs <slug>`, después `npm run preview` y mirá `http://localhost:4173/<slug>/` en compu (1280) y celular (390) con Playwright. Revisá: sin scroll horizontal, fotos nítidas, botones de WhatsApp, formulario, mapa.
+   - Unidades: cada una tiene su **ficha** (modal). Poné en `fotos[]` todas las fotos de esa unidad agrupadas según la web original, más `descripcion` y `detalle[]` (planta alta/baja, ambientes) y en `alojamientos.incluye[]` lo que tienen todas. Ver "Ficha por unidad" en `templates/lodging/README.md`.
+5. `node scripts/build.mjs <slug>`, después `npm run preview` y mirá `http://localhost:4173/<slug>/` en compu (1280) y celular (390) con Playwright. Revisá: sin scroll horizontal, fotos nítidas, botones de WhatsApp, formulario, mapa, y que cada ficha abra con `#<id>`, deslice las fotos y se cierre con atrás.
 6. Cambiá `estado` a `Demo armada` en `data/candidatos.csv`, actualizá `wiki/prospectos/<slug>.md` y `log.md`.
 
 Al terminar, decí que sigue `/verificar <slug>` (lo hace otro agente para que la revisión sea independiente).
