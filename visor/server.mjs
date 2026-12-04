@@ -43,8 +43,7 @@ function candidatos() {
     return { ...r, slug, sugerido: pasoSugerido(r.estado), wa: S.whatsappProspecto(slug, r.telefono),
       demo_publicada: S.demoPublicada(r, slug),
       archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
-        mail: existe(`data/prospectos/${slug}/mail.md`), captura: existe(`data/auditoria/capturas/${slug}-compu.jpg`),
-        capturaCel: existe(`data/auditoria/capturas/${slug}-celular.jpg`), wiki: existe(`wiki/prospectos/${slug}.md`) },
+        mail: existe(`data/prospectos/${slug}/mail.md`), wiki: existe(`wiki/prospectos/${slug}.md`) },
       auditoria: aud ? { error: aud.error || aud.metricas?.error || null } : null,
       ejecucion: activas.get(slug)?.id || null,
       ultima: u ? { id: u.id, estado: u.estado } : null };
@@ -117,7 +116,6 @@ const server = createServer(async (req, res) => {
       return;
     }
     if (req.method === 'GET' && ruta.startsWith('/demo/')) return servir(res, join(ROOT, 'sites'), ruta.slice(6));
-    if (req.method === 'GET' && ruta.startsWith('/captura/')) return servir(res, join(ROOT, 'data/auditoria/capturas'), ruta.slice(9));
     if (req.method === 'GET' && ruta === '/archivo') {
       const r = url.searchParams.get('ruta') || '';
       if (!/^(data|wiki)\//.test(r) || !/\.(md|json|csv|txt)$/.test(r)) return fallo(res, 'Solo archivos de data/ o wiki/', 403);
