@@ -1,6 +1,6 @@
 # Verificación: Entremares
 
-Fecha: 2026-12-03 · Original: http://www.entremares.com.ar (extraído 2026-12-03)
+Fecha: 2026-12-04 · Original: http://www.entremares.com.ar (extraído 2026-12-03)
 
 **✓ Lista para publicar**: 0 errores, 1 avisos, 10 chequeos OK.
 

@@ -35,3 +35,7 @@ Primera auditoría automática con `scripts/audit.mjs` (hubo que instalar Chromi
 
 ## [2026-12-04] criterio | Primero las webs sin reserva online
 Marian pidió (2026-12-04, [raw](raw/2026-12-04-prioridad-sin-reserva-marian.md)) priorizar las landings simples que reservan por mail o WhatsApp, porque todavía no hay backend de reservas. En `scripts/lib/score.mjs`: "sin reserva online" pasa de 5 a 20 puntos, nueva regla −15 si tiene motor o calendario de disponibilidad, cortes A ≥ 70 · B ≥ 50. Un link a Booking.com ya no cuenta como motor. `audit.mjs` mira también la subpágina de "Reservar", agrega las columnas `reserva_detalle` y `reserva_revisada` (a mano, le gana a lo detectado) y `--repuntuar` (recalcula sin abrir webs). Revisadas en el navegador 6 dudosas (ver [[puntaje]]). Repuntuado: A 3 (Entremares 90, Abuelo Berto 70, Médano 29 70), B 11, C 35; Punta 28 y Cafila (Octorate) bajan de B a C. Pendiente para más adelante: [[segunda-iteracion-reservas]].
+
+## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
+
+## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
