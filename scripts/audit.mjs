@@ -224,7 +224,9 @@ const SI = v => /^s[ií]$/i.test(v || ''), NO = v => /^no$/i.test(v || '');
 const filas = sitios.map(s => {
   const a = readJSON(join(auditDir, s.slug + '.json'), null);
   const p = previo[s.slug] || {};
-  if (!a) return null;
+  // Sin auditoría (todavía no se corrió o se borró para rehacerla): si ya avanzó en el workflow, la fila se
+  // conserva tal cual para no perder su estado (el visor la necesita); si no, aparece cuando se audite.
+  if (!a) return p.estado && p.estado !== 'Auditado' ? { ...p, slug: s.slug } : null;
   const m = a.metricas;
   // Se repuntúa siempre con las reglas actuales y con lo que el auditor confirmó a mano en reserva_revisada.
   m.reservaRevisada = SI(p.reserva_revisada) ? true : NO(p.reserva_revisada) ? false : undefined;
