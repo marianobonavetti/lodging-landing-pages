@@ -199,7 +199,7 @@ function correr(e) {
     if (p.estado === 'cancelado') { finalizar(e); return; }
     p.fin = Date.now();
     if (textoFinal) p.resumen = textoFinal.trim().slice(-1500);
-    const lineaError = (textoFinal.match(/^ERROR:\s*(.+)$/m) || [])[1];
+    const lineaError = ((def.tipo === 'agente' ? textoFinal : salidaTexto).match(/^ERROR:\s*(.+)$/m) || [])[1];
     const errorClaude = resultadoClaude && (resultadoClaude.is_error || resultadoClaude.subtype !== 'success');
     let fallo = null;
     if (code !== 0 || errorClaude) {
