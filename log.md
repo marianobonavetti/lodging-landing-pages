@@ -48,3 +48,5 @@ Marian pidió (2026-12-04) seguir a los prospectos después del mail en una pest
 
 ## [2026-12-04] plantilla | Ficha por unidad con galería deslizable
 Marian eligió (2026-12-04) que cada unidad abra una ficha modal sobre la misma página. En `templates/lodging/`: carrusel liviano sin librerías (scroll-snap + flechas + teclado + contador), ficha `<dialog>` por unidad con todas sus fotos, descripción, `detalle[]`, `incluye[]` y WhatsApp con la unidad; `#<id>` la abre y atrás la cierra. Esquema en `templates/lodging/README.md`, constructor actualizado. [[entremares]] rehecho: fotos agrupadas por los epígrafes de su web (Mediana 4, Grande 5), verify sin errores. La demo principal no se toca hasta que Marian apruebe el preview.
+
+## [2026-12-04] publicar | entremares → https://entremares-demo.pages.dev (demo, noindex)
