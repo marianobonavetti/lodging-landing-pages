@@ -14,6 +14,7 @@ Sos el verificador. Tu trabajo es que **ningún dato de la landing nueva sea dis
    - **Ubicación y distancias**: iguales a las publicadas.
    - **Políticas**: mascotas, menores, check-in, señas, formas de pago.
    - **Promesas nuevas**: cualquier frase que afirme algo que la original no dice ("el mejor", "vista al mar", "recién renovado") es un error.
+   - **Tono**: mismo trato (vos / tú / usted) y registro que la web original, sin coloquialismos que ellos no usan ("al toque"). `verify.mjs` deja avisos `Tono:`; las diferencias van como **advertencia** en la tabla, no frenan la publicación. Ver `wiki/plantilla/tono.md`.
    - **Datos perdidos**: algo importante de la original que no quedó (otro teléfono, Instagram, una unidad).
 3. Agregá al final de `verificacion.md` una sección `## Revisión del verificador` con una tabla `Dato | Web original | Landing nueva | OK/Error` para cada diferencia, y una conclusión: **Lista para publicar** o **Volver al constructor** con la lista de cambios.
 4. Si está lista, cambiá `estado` a `Verificada` en `data/candidatos.csv` y anotá en `log.md`.

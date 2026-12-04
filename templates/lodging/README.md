@@ -10,6 +10,7 @@
 | `url_original`, `dominio_original` | sí | Web vieja (para el verificador y la cinta de demo). |
 | `demo` | sí | `true` = cinta "Demo" + noindex. `build.mjs --final` lo apaga. |
 | `seo` | sí | `title`, `description`, `og_title`, `og_description`. |
+| `tono` | sí | `trato` (`vos`, `tu` o `usted`), `registro` (p. ej. `formal-cordial`), `referencia` (cita textual de la web original), `textos{}` opcional para pisar textos fijos de `TONOS` en `render.mjs`. Ver `wiki/plantilla/tono.md`. |
 | `tema` | no | Colores: `ink`, `sea`, `sea-2`, `foam`, `sand`, `pine`, `sun`. Vacío = paleta costa. |
 | `hero` | sí | `eyebrow`, `titulo`, `titulo_destacado`, `bajada`, `chips[]`, `badge{valor,texto}`, `fotos[3]{src,alt}`. |
 | `datos[]` | sí | 4-6 datos clave: `{icono, titulo, texto}`. |
@@ -19,7 +20,7 @@
 | `galeria_titulo`, `galeria[]` | sí | `{src, alt, cap, etiqueta, tam}`; `tam`: `"w"` ancha, `"t"` alta, `"w t"` grande. |
 | `ubicacion` | sí | `titulo`, `direccion`, `direccion_mapa` (para Google Maps), `texto`, `distancias[]{valor,texto}`. |
 | `actividades` | no | `titulo`, `texto`, `items[]{foto{src,alt}, titulo, texto}`. |
-| `contacto` | sí | `whatsapp` (solo dígitos, con 549), `whatsapp_visible`, `telefono`, `telefono_visible`, `telefono_etiqueta`, `email`, `max_personas`, `texto`, `aviso_destacado`, `aviso`. |
+| `contacto` | sí | `titulo` (si falta, sale de `tono`), `whatsapp` (solo dígitos, con 549), `whatsapp_visible`, `telefono`, `telefono_visible`, `telefono_etiqueta`, `email`, `max_personas`, `texto`, `aviso_destacado`, `aviso`. |
 | `pendientes_con_cliente[]` | no | Lo que hay que pedirle al dueño. No se muestra. |
 | `verificado_manual[]` | no | Textos que el verificador acepta aunque no estén en la web original (confirmados por el dueño o por Marian). |
 | `cloudflare_project` | no | Nombre del proyecto en Cloudflare Pages (por defecto `<slug>-demo`). |

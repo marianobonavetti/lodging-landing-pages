@@ -19,7 +19,37 @@ function waLink(cls, msg, inner, extra = '') {
 // id de la unidad para el hash (#loft-premium). Se puede fijar con "id" en content.json.
 const unitId = u => u.id || String(u.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const consultaUnidad = u => `Hola! Quería consultar disponibilidad de ${u.nombre_consulta || u.nombre}.`;
+const consultaUnidad = u => `Hola, quería consultar disponibilidad de ${u.nombre_consulta || u.nombre}.`;
+
+// Textos fijos de la plantilla según el trato de la web original (content.json → tono.trato).
+// Registro formal-cordial: cálido, sin coloquialismos ("al toque", "re", "bárbaro"). Ver wiki/plantilla/tono.md.
+const TONOS = {
+  vos: {
+    contacto_titulo: 'Escribinos y te respondemos a la brevedad',
+    alojamientos_titulo: 'Elegí tu lugar',
+    form_titulo: 'Consultá disponibilidad',
+    nombre_ph: 'Tu nombre',
+    comentarios_ph: '¿Viajás con niños o mascotas? ¿Hay algo que debamos saber?',
+    galeria_ayuda: 'Tocá cualquier foto para verla más grande.',
+  },
+  tu: {
+    contacto_titulo: 'Escríbenos y te responderemos a la brevedad',
+    alojamientos_titulo: 'Elige tu lugar',
+    form_titulo: 'Consulta disponibilidad',
+    nombre_ph: 'Tu nombre',
+    comentarios_ph: '¿Viajas con niños o mascotas? ¿Hay algo que debamos saber?',
+    galeria_ayuda: 'Toca cualquier foto para verla más grande.',
+  },
+  usted: {
+    contacto_titulo: 'Escríbanos y le responderemos a la brevedad',
+    alojamientos_titulo: 'Elija su alojamiento',
+    form_titulo: 'Consulte disponibilidad',
+    nombre_ph: 'Su nombre',
+    comentarios_ph: '¿Viaja con niños o mascotas? ¿Hay algo que debamos saber?',
+    galeria_ayuda: 'Toque cualquier foto para verla más grande.',
+  },
+};
+export const textosTono = c => ({ ...TONOS[(c.tono && c.tono.trato) || 'vos'] || TONOS.vos, ...((c.tono && c.tono.textos) || {}) });
 
 // Carrusel liviano: scroll-snap (swipe nativo en celular) + flechas, teclado y contador desde el JS de la página.
 function carrusel(fotos, cls, link = '') {
@@ -42,7 +72,8 @@ function themeVars(tema = {}) {
 export function render(c, css) {
   WA_NUM = (c.contacto && c.contacto.whatsapp) || '';
   const ct = c.contacto;
-  const saludo = ct.mensaje_base || `Hola! Quería consultar disponibilidad en ${c.nombre}.`;
+  const T = textosTono(c);
+  const saludo = ct.mensaje_base || `Hola, quería consultar disponibilidad en ${c.nombre}.`;
   const mapsQ = encodeURIComponent(c.ubicacion.direccion_mapa);
 
   const head = `<!doctype html>
@@ -126,7 +157,7 @@ ${c.datos.map(d => `  <li>${icon(d.icono)}<span><b>${esc(d.titulo)}</b>${esc(d.t
   const units = `<section id="alojamientos">
   <div class="wrap">
     <div class="head reveal">
-      <div><p class="eyebrow">Alojamientos</p><h2>${esc(a.titulo || 'Elegí tu lugar')}</h2></div>
+      <div><p class="eyebrow">Alojamientos</p><h2>${esc(a.titulo || T.alojamientos_titulo)}</h2></div>
       <p class="lead">${esc(a.intro)}</p>
     </div>
     <div class="units">
@@ -197,7 +228,7 @@ ${s.items.map(x => `      <div class="reveal">${icon(x.icono)}<h3>${esc(x.titulo
   <div class="wrap">
     <div class="head reveal">
       <div><p class="eyebrow">Galería</p><h2>${esc(c.galeria_titulo || 'El complejo y su entorno')}</h2></div>
-      <p class="lead">Tocá cualquier foto para verla más grande.</p>
+      <p class="lead">${esc(T.galeria_ayuda)}</p>
     </div>
     <div class="gallery">
 ${c.galeria.map(g => `      <button${g.tam ? ` class="${attr(g.tam)}"` : ''} data-cap="${attr(g.cap || g.alt)}">${img(g.src, g.alt, lazy)}${g.etiqueta ? `<figcaption>${esc(g.etiqueta)}</figcaption>` : ''}</button>`).join('\n')}
@@ -239,7 +270,7 @@ ${ac.items.map(x => `      <div class="act reveal">${img(x.foto.src, x.foto.alt,
     ct.email && `<li><a href="mailto:${attr(ct.email)}">${icon('email')}<span>Email<small>${esc(ct.email)}</small></span></a></li>`,
   ].filter(Boolean).join('\n        ');
 
-  const unidadesSelect = ['Me da igual', ...a.unidades.map(x => x.nombre)].map(x => `<option>${esc(x)}</option>`).join('');
+  const unidadesSelect = ['Sin preferencia', ...a.unidades.map(x => x.nombre)].map(x => `<option>${esc(x)}</option>`).join('');
   const maxPax = ct.max_personas || 6;
   const personas = Array.from({ length: maxPax }, (_, i) => `<option${i === 1 ? ' selected' : ''}>${i + 1}</option>`).join('');
 
@@ -247,7 +278,7 @@ ${ac.items.map(x => `      <div class="act reveal">${img(x.foto.src, x.foto.alt,
   <div class="wrap contact-grid">
     <div class="reveal">
       <p class="eyebrow">Reservas y consultas</p>
-      <h2>${esc(ct.titulo || 'Escribinos y te respondemos al toque')}</h2>
+      <h2>${esc(ct.titulo || T.contacto_titulo)}</h2>
       <p class="lead" style="margin-top:1rem">${esc(ct.texto)}</p>
       <ul class="ways">
         ${ways}
@@ -255,8 +286,8 @@ ${ac.items.map(x => `      <div class="act reveal">${img(x.foto.src, x.foto.alt,
       ${ct.aviso ? `<p class="trust">${ct.aviso_destacado ? `<b>${esc(ct.aviso_destacado)}</b> ` : ''}${esc(ct.aviso)}</p>` : ''}
     </div>
     ${ct.whatsapp ? `<form class="form reveal" id="consulta" novalidate>
-      <h3>Consultá disponibilidad</h3>
-      <label>Nombre<input name="nombre" autocomplete="name" placeholder="Tu nombre" required></label>
+      <h3>${esc(T.form_titulo)}</h3>
+      <label>Nombre<input name="nombre" autocomplete="name" placeholder="${attr(T.nombre_ph)}" required></label>
       <div class="row">
         <label>Llegada<input type="date" name="llegada"></label>
         <label>Salida<input type="date" name="salida"></label>
@@ -265,7 +296,7 @@ ${ac.items.map(x => `      <div class="act reveal">${img(x.foto.src, x.foto.alt,
         <label>Personas<select name="personas">${personas}</select></label>
         <label>Alojamiento<select name="unidad">${unidadesSelect}</select></label>
       </div>
-      <label>Comentarios<textarea name="comentarios" rows="3" placeholder="¿Viajás con chicos o mascotas? ¿Algo que debamos saber?"></textarea></label>
+      <label>Comentarios<textarea name="comentarios" rows="3" placeholder="${attr(T.comentarios_ph)}"></textarea></label>
       <button class="btn btn-wa" type="submit">${WA_SVG} Enviar consulta por WhatsApp</button>
     </form>` : ''}
   </div>
@@ -292,13 +323,13 @@ ${fichas}
 const WA = ${JSON.stringify(ct.whatsapp || '')};
 const NOMBRE = ${JSON.stringify(c.nombre)};
 const waUrl = msg => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
-if (WA) document.querySelectorAll(".wa-link").forEach(a => { a.href = waUrl(a.dataset.msg || "Hola!"); a.target = "_blank"; a.rel = "noopener"; });
+if (WA) document.querySelectorAll(".wa-link").forEach(a => { a.href = waUrl(a.dataset.msg || "Hola"); a.target = "_blank"; a.rel = "noopener"; });
 const form = document.getElementById("consulta");
 if (form) form.addEventListener("submit", e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const fmt = d => d ? d.split("-").reverse().join("/") : "a definir";
-  const msg = "Hola! Soy " + (f.get("nombre") || "—") + ". Quería consultar disponibilidad en " + NOMBRE + ":\\n" +
+  const msg = "Hola, soy " + (f.get("nombre") || "—") + ". Quería consultar disponibilidad en " + NOMBRE + ":\\n" +
     "• Llegada: " + fmt(f.get("llegada")) + "\\n• Salida: " + fmt(f.get("salida")) + "\\n" +
     "• Personas: " + f.get("personas") + "\\n• Alojamiento: " + f.get("unidad") +
     (f.get("comentarios") ? "\\n• Comentarios: " + f.get("comentarios") : "");

@@ -21,6 +21,8 @@ Primera versión construida para [[entremares]] (`sites/entremares/index.html`).
 10. Contacto: WhatsApp, teléfono, email, aviso "sin intermediarios" y formulario que arma el mensaje de WhatsApp (no necesita servidor).
 11. Footer. Botón flotante de WhatsApp en compu y barra fija "Llamar / WhatsApp" en celular.
 
+Los textos fijos (contacto, formulario, botones) siguen el trato y registro de la web original: ver [[tono]].
+
 ## Técnico
 - `noindex` mientras es demo; quitarlo al publicar en el dominio del cliente.
 - Datos estructurados schema.org `LodgingBusiness`.

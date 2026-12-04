@@ -4,7 +4,8 @@
 // Compara data/prospectos/<slug>/content.json y sites/<slug>/index.html contra source.json (lo extraído de la web vieja).
 //   ✗ error  : contacto, precio o número que NO está en la web original (dato inventado o mal copiado),
 //              o dato de content.json que no quedó bien en el HTML.
-//   ⚠ aviso  : dato de la web original que no aparece en la nueva (¿se perdió?), número sin respaldo claro.
+//   ⚠ aviso  : dato de la web original que no aparece en la nueva (¿se perdió?), número sin respaldo claro,
+//              o tono distinto al de la original (trato vos/tú/usted, coloquialismos como "al toque").
 // Los datos confirmados por el dueño o por Marian se anotan en content.json → "verificado_manual": ["texto", ...].
 // Escribe data/prospectos/<slug>/verificacion.md y sale con código 1 si hay errores (deploy.mjs no publica).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -113,6 +114,34 @@ if (dir_) {
 for (const r of new Set(allContent.match(/img\/[\w.-]+/g) || []))
   if (!existsSync(join(ROOT, 'sites', slug, r))) errores.push(`Falta la imagen sites/${slug}/${r}`);
 if (c.demo && !/noindex/.test(html)) errores.push('Es demo pero el HTML no tiene noindex');
+
+// 7. Tono: los textos que redactamos imitan el registro de la web original (wiki/plantilla/tono.md).
+//    Solo avisos: el tono no frena la publicación, lo mira el verificador.
+const htmlN = norm(htmlText);
+const COLOQUIAL = /\b(al toque|re (lindo|linda|lindos|lindas|bueno|buena|comodo|comoda)|barbaro|copado|copada|genial|dale|posta|joya|che|mortal|zarpado|flashear|ni bien)\b/g;
+for (const m of new Set(htmlN.match(COLOQUIAL) || []))
+  if (!fuenteN.includes(m) && !confirmado(m)) avisos.push(`Tono: "${m}" es coloquial y la web original no habla así. Usar un registro cordial (p. ej. "a la brevedad").`);
+// Trato: se cuenta con tildes porque "contactanos" (vos) y "contáctanos" (tú) solo se distinguen así.
+const TRATO = {
+  usted: /(?<![\p{L}])(usted|ustedes|consulte|comuníquese|contáctenos|escríbanos|llámenos|visítenos|reserve|disfrute|no se deje|elija|le responderemos|lo esperamos|los esperamos|su (?:estadía|reserva|consulta|nombre|familia))(?![\p{L}])/giu,
+  tu: /(?<![\p{L}])(contáctanos|escríbenos|llámanos|visítanos|puedes|quieres|tienes|elige|disfruta|toca|viajas|te responderemos)(?![\p{L}])/giu,
+  vos: /(?<![\p{L}])(completá|envialo|enviala|contactanos|escribinos|llamanos|visitanos|contanos|consultá|reservá|elegí|tocá|pedila|pedilas|querés|podés|tenés|viajás|disfrutá|abonás|sugerinos|vení)(?![\p{L}])/giu,
+};
+const trato = txt => Object.fromEntries(Object.entries(TRATO).map(([k, re]) => [k, txt.match(re) || []]));
+const tOrig = trato(fuente.normalize('NFC')), tNuevo = trato(htmlText.normalize('NFC'));
+const domina = t => Object.entries(t).sort((x, y) => y[1].length - x[1].length)[0];
+const [tratoOrig, ejOrig] = domina(tOrig);
+const declarado = c.tono && c.tono.trato;
+if (!c.tono) avisos.push('Tono: content.json no declara "tono" (trato y registro de la web original). Sin eso la plantilla usa vos formal-cordial.');
+if (ejOrig.length >= 2) {
+  ok.push(`Tono: la web original trata de ${tratoOrig} (${[...new Set(ejOrig.map(x => x.toLowerCase()))].slice(0, 5).join(', ')})`);
+  if (declarado && declarado !== tratoOrig) avisos.push(`Tono: content.json declara trato "${declarado}" pero la web original usa sobre todo "${tratoOrig}" (${[...new Set(ejOrig)].slice(0, 4).join(', ')}).`);
+  for (const [t, ej] of Object.entries(tNuevo)) {
+    if (t === tratoOrig || !ej.length) continue;
+    const propios = [...new Set(ej.map(x => x.toLowerCase()))].filter(x => !fuenteN.includes(norm(x)) && !confirmado(x));
+    if (propios.length) avisos.push(`Tono: la landing usa trato de ${t} (${propios.slice(0, 5).join(', ')}) y la web original trata de ${tratoOrig}.`);
+  }
+} else if (!declarado) avisos.push('Tono: no pude detectar el trato de la web original; revisar a mano y declararlo en content.json → tono.');
 
 const pend = c.pendientes_con_cliente || [];
 const md = [`# Verificación: ${c.nombre || slug}`, '',

@@ -14,6 +14,7 @@ Sos el constructor. Hacés una landing moderna, casi entregable, **con los mismo
 4. Escribí `data/prospectos/<slug>/content.json` siguiendo el esquema de Entremares (ver `templates/lodging/README.md`):
    - Todo dato (contactos, precios, m², capacidades, distancias, servicios, horarios, nombres de unidades) sale de `source.json`. **No inventes nada.**
    - Podés reescribir textos para que vendan (más cortos, en segunda persona, beneficios primero), sin cambiar hechos.
+   - **Tono**: lo que redactás (títulos, CTAs, contacto, botones, `contacto.titulo` y `texto`) imita el tono de la web original: mismo trato (vos / tú / usted) y mismo registro. Buscá cómo hablan en su página de contacto y reusá sus frases ("a la brevedad", "lo esperamos"). Declaralo en `tono: { trato, registro, referencia }` con una cita textual. Sin web de referencia: vos formal-cordial, cálido y sin coloquialismos ("al toque", "re", "bárbaro"). Ver `wiki/plantilla/tono.md`.
    - Lo que falta o está viejo (tarifas de otra temporada, fotos chicas) va a `pendientes_con_cliente`.
    - Íconos válidos: los de `templates/lodging/icons.mjs`.
    - `tema`: colores que respeten la identidad del lugar (logo, fotos). Si no hay, dejalo vacío.
