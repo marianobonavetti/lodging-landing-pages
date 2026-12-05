@@ -1,11 +1,12 @@
-// Visor del workflow (sin frameworks): candidatos, lanzador y ejecuciones en vivo por SSE.
+// Visor del workflow (sin frameworks). Secciones: Para hacer hoy, Candidatos, Seguimiento, Actividad y Costos,
+// más una ficha lateral por alojamiento. Todo en vivo por SSE.
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ESTADOS_EJ = { ok: 'Terminada', error: 'Con error', corriendo: 'Corriendo', en_cola: 'En cola', esperando: 'Esperando tu aprobación', cancelada: 'Cancelada' };
 const ESTADOS_PASO = { pendiente: 'Pendiente', en_cola: 'En cola', corriendo: 'Corriendo…', ok: 'Listo', error: 'Error', esperando: 'Esperando aprobación', saltado: 'Salteado', cancelado: 'Cancelado' };
 const MARCA = { ok: '✓', error: '!', cancelado: '×', corriendo: '…', esperando: '?' };
 
-const ICONO_WA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const ICONO_WA = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
 // 5492477565869 → +54 9 2477 56-5869 (área de 2, 3 o 4 dígitos, como en seguimiento.mjs)
 const AREAS_3 = '220 221 223 230 236 237 249 260 261 263 264 266 280 291 294 297 299 341 342 343 345 348 351 353 358 362 364 370 376 379 380 381 383 385 387 388'.split(' ');
 const fmtWA = n => { const d = String(n).slice(3), a = d.startsWith('11') ? 2 : AREAS_3.includes(d.slice(0, 3)) ? 3 : 4, r = d.slice(a); return `+54 9 ${d.slice(0, a)} ${r.slice(0, -4)}-${r.slice(-4)}`; };
@@ -15,6 +16,9 @@ const celdaWA = w => !w ? '' : w.tipo === 'fijo' ? `<span class="sub" title="${e
 
 let info = { pasos: [] }, cands = [], fuente = '', elegidos = new Set();
 let ejecs = new Map(), actual = null, pasoSel = null, detalleLog = null;
+let seg = { filas: [], dias: 3, estados: [], canales: [], interes: [], motivos: [] };
+let costos = null, vista = 'hoy', fichaSlug = null;
+let filtroCand = 'todos', filtroSeg = 'abiertos', vistaCostos = 'demo';
 
 async function api(ruta, body) {
   const r = await fetch(ruta, body !== undefined ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
@@ -30,68 +34,119 @@ const accion = fn => async (...a) => { try { await fn(...a); } catch (e) { toast
 const dur = (a, b) => { if (!a) return ''; const s = Math.round(((b || Date.now()) - a) / 1000); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s'; };
 const hora = t => new Date(t).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 const fecha = t => new Date(t).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const fechaCorta = f => f ? new Date(f).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) : '';
+const isoDia = f => { const d = f ? new Date(f) : new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const hace = n => n == null ? '' : n === 0 ? 'hoy' : n === 1 ? 'ayer' : `hace ${n} días`;
+const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+const nf = (n, d = 0) => n.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtTok = n => n == null ? '—' : n >= 1e6 ? nf(n / 1e6, 1) + ' M' : n >= 1e3 ? nf(n / 1e3) + ' k' : nf(n);
+const fmtUSD = n => n == null ? '—' : 'US$ ' + nf(n, 2);
+const boton = (txt, attrs, cls = '') => `<button class="${cls}" ${attrs}>${txt}</button>`;
 
-// ---------- Pestañas ----------
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => irA(b.dataset.tab));
-function irA(tab) {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('activo', x.dataset.tab === tab));
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('activo', x.id === 'tab-' + tab));
-  location.hash = tab === 'ejecuciones' && actual ? 'ej=' + actual : tab;
-  if (tab === 'seguimiento') cargarSeguimiento();
+// ---------- Navegación ----------
+const VISTAS = ['hoy', 'candidatos', 'seguimiento', 'actividad', 'costos'];
+function irA(v, { hash = true } = {}) {
+  if (v === 'ejecuciones') v = 'actividad';
+  if (!VISTAS.includes(v)) v = 'hoy';
+  vista = v;
+  document.querySelectorAll('.nav-item').forEach(x => x.classList.toggle('activo', x.dataset.vista === v));
+  document.querySelectorAll('.vista').forEach(x => x.classList.toggle('activo', x.id === 'v-' + v));
+  if (hash) history.replaceState(null, '', '#' + (v === 'actividad' && actual ? 'ej=' + actual : v));
+  if (v === 'costos') cargarCostos();
+  if (v === 'hoy') pintarHoy();
+  pintarBarra();
 }
+document.querySelectorAll('.nav-item[data-vista]').forEach(b => b.onclick = () => { if (fichaSlug) cerrarFicha(); irA(b.dataset.vista); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('ej=')) abrirEjecucion(h.slice(3)); else irA(h, { hash: false }); });
+
+// ---------- Etapas y próximo paso ----------
+const ETAPAS = ['Demo', 'Verificada', 'Publicada', 'Borrador', 'Mail enviado', 'Respuesta'];
+const NIVEL = { 'Demo armada': 1, Verificada: 2, Publicada: 3, 'Borrador creado': 4, 'Mail enviado': 5, 'Toca WhatsApp': 5, 'WhatsApp enviado': 5, 'Respondió': 6, Vendido: 6, Cerrado: 6 };
+const POST_DEMO = ['Publicada', 'Borrador creado', 'Mail enviado', 'Respondió', 'Vendido', 'Descartado'];
+const segDe = slug => seg.filas.find(f => f.slug === slug);
+const ejecDe = c => c.ejecucion ? ejecs.get(c.ejecucion) : null;
+function nivelDe(c) {
+  const f = segDe(c.slug);
+  if (f) return f.estado === 'Cerrado' ? (f.fechas.respondio ? 6 : f.fechas.mail_enviado ? 5 : 3) : NIVEL[f.estado] ?? 3;
+  return NIVEL[c.estado] || 0;
+}
+// Grupo de un candidato para los filtros.
+function grupoCand(c) {
+  const ex = ejecDe(c);
+  if (ex?.estado === 'esperando' || (!ex && c.ultima?.estado === 'error')) return 'tuok';
+  if (c.estado === 'Descartado') return 'descartados';
+  if (ex || ['Demo armada', 'Verificada'].includes(c.estado)) return 'proceso';
+  if (POST_DEMO.includes(c.estado)) return 'publicadas';
+  return 'sin';
+}
+function avance(c) {
+  const n = nivelDe(c), ex = ejecDe(c), err = !ex && c.ultima?.estado === 'error';
+  return `<div class="avance" title="${ETAPAS.map((e, i) => (i < n ? '✓ ' : '· ') + e).join('\n')}">${ETAPAS.map((e, i) =>
+    `<i class="${i < n ? 'hecho' : i === n && ex ? (ex.estado === 'esperando' ? 'espera' : 'corre') : i === n && err ? 'falla' : ''}"></i>`).join('')}</div>`;
+}
+// Qué conviene hacer ahora con un candidato: { txt, attrs, cls }.
+function proximo(c) {
+  const ex = ejecDe(c);
+  if (ex?.estado === 'esperando') return { txt: '✋ Revisar y aprobar', attrs: `data-act="ej" data-id="${ex.id}"`, cls: 'pri' };
+  if (ex) return { txt: 'Ver en curso…', attrs: `data-act="ej" data-id="${ex.id}"` };
+  if (c.ultima?.estado === 'error') return { txt: 'Ver error', attrs: `data-act="ej" data-id="${c.ultima.id}"`, cls: 'peligro' };
+  if (fuente === 'sitios') return null;
+  const lanzar = (txt, desde, cls = 'pri') => ({ txt, attrs: `data-act="lanzar" data-slug="${esc(c.slug)}" data-desde="${desde}"`, cls });
+  switch (c.estado) {
+    case 'Demo armada': return lanzar('🔎 Verificar', 'verificar');
+    case 'Verificada': return lanzar('✋ Revisar y aprobar', 'aprobar');
+    case 'Publicada': return c.archivos?.mail ? { txt: '✉️ Ver mail', attrs: `data-act="mail" data-slug="${esc(c.slug)}"`, cls: 'pri' } : lanzar('✉️ Escribir mail', 'mail');
+    case 'Borrador creado': case 'Mail enviado': case 'Respondió': return { txt: 'Seguimiento →', attrs: `data-act="ficha" data-slug="${esc(c.slug)}"` };
+    case 'Vendido': case 'Descartado': return null;
+    default: return lanzar('🛠 Construir', 'construir', '');
+  }
+}
+const estTxt = c => { const ex = ejecDe(c); return ex ? (ex.estado === 'esperando' ? 'Esperando tu OK' : (ex.pasos.find(p => p.estado === 'corriendo')?.nombre || 'En cola') + '…') : !ex && c.ultima?.estado === 'error' ? 'Con error' : c.estado || ''; };
+const btnProximo = c => { const p = proximo(c); return p ? boton(p.txt, p.attrs, p.cls) : ''; };
 
 // ---------- Candidatos ----------
 async function cargarCandidatos() {
   const d = await api('/api/candidatos'); cands = d.filas; fuente = d.fuente;
-  const estados = [...new Set(cands.map(c => c.estado).filter(Boolean))];
-  const fE = $('#fEstado'), v = fE.value;
-  fE.innerHTML = '<option value="">Todos los estados</option>' + estados.map(e => `<option ${e === v ? 'selected' : ''}>${esc(e)}</option>`).join('');
-  $('#fuenteAviso').textContent = fuente === 'sitios' ? 'Todavía no hay ranking: muestro data/relevamiento/sitios.csv. Tocá "Auditar" para armar candidatos.csv.' : fuente === 'ninguna' ? '' : `${cands.length} en data/candidatos.csv`;
-  pintarCandidatos();
+  $('#nCand').textContent = cands.filter(c => c.estado !== 'Descartado').length || '';
+  $('#fuenteAviso').textContent = fuente === 'sitios' ? 'Todavía no hay ranking: muestro data/relevamiento/sitios.csv. Tocá "Auditar" (abajo a la izquierda) para armar candidatos.csv.' : '';
+  pintarCandidatos(); pintarHoy(); repintarFicha();
 }
+const CHIPS_CAND = [['todos', 'Todos'], ['sin', 'Sin empezar'], ['proceso', 'En proceso'], ['tuok', 'Necesitan tu OK'], ['publicadas', 'Publicadas'], ['descartados', 'Descartados']];
 function filtrados() {
-  const q = $('#buscar').value.toLowerCase(), pr = $('#fPrioridad').value, es = $('#fEstado').value, desc = $('#fDescartados').checked;
-  return cands.filter(c => (!pr || c.prioridad === pr) && (!es || c.estado === es) && (desc || c.estado !== 'Descartado')
+  const q = $('#buscar').value.toLowerCase(), pr = $('#fPrioridad').value;
+  return cands.filter(c => (filtroCand === 'todos' ? grupoCand(c) !== 'descartados' : grupoCand(c) === filtroCand) && (!pr || c.prioridad === pr)
     && (!q || [c.alojamiento, c.localidad, c.problemas, c.slug, c.notas].join(' ').toLowerCase().includes(q)));
 }
 function pintarCandidatos() {
+  const n = {}; for (const c of cands) { const g = grupoCand(c); n[g] = (n[g] || 0) + 1; } n.todos = cands.length - (n.descartados || 0);
+  $('#chipsCand').innerHTML = CHIPS_CAND.map(([k, t]) => `<button class="chip ${filtroCand === k ? 'on' : ''} ${k === 'tuok' && n[k] ? 'alerta' : ''}" data-chip="${k}">${t}<b>${n[k] || 0}</b></button>`).join('');
   const fs = filtrados();
   $('#vacio').hidden = cands.length > 0;
-  $('#vacio').innerHTML = 'No hay alojamientos todavía. Escribí una zona arriba y tocá <b>🧭 Relevar</b>.';
-  $('#tabla tbody').innerHTML = fs.map(c => {
-    const a = c.archivos || {}, ej = c.ejecucion, u = c.ultima;
-    const links = [c.web && `<a href="${esc(c.web)}" target="_blank" rel="noopener">web vieja</a>`,
-      c.demo_publicada ? `<a href="${esc(c.demo_publicada)}" target="_blank" rel="noopener" title="Demo publicada en Cloudflare">demo</a>`
-        : a.demo && `<a href="/demo/${esc(c.slug)}/" target="_blank" title="Todavía no está publicada: es la copia de tu Mac">vista local</a>`,
-      a.verificacion && `<a href="/archivo?ruta=data/prospectos/${esc(c.slug)}/verificacion.md" target="_blank">verificación</a>`,
-      a.mail && `<a href="/archivo?ruta=data/prospectos/${esc(c.slug)}/mail.md" target="_blank">mail</a>`].filter(Boolean).join('');
-    const ultima = ej ? `<a href="#ej=${ej}" data-ej="${ej}"><span class="pill corriendo">en curso</span></a>`
-      : u ? `<a href="#ej=${u.id}" data-ej="${u.id}"><span class="pill ${u.estado}">${ESTADOS_EJ[u.estado] || u.estado}</span></a>` : '<span class="sub">—</span>';
-    const estCls = (c.estado || '').split(' ')[0];
-    return `<tr class="${elegidos.has(c.slug) ? 'elegido' : ''}" data-slug="${esc(c.slug)}">
-      <td><input type="checkbox" ${elegidos.has(c.slug) ? 'checked' : ''} ${ej ? 'disabled title="Ya tiene una ejecución en curso"' : ''} aria-label="Elegir ${esc(c.alojamiento)}"></td>
-      <td>${c.prioridad ? `<span class="prio ${esc(c.prioridad)}">${esc(c.prioridad)}</span>` : ''}</td>
-      <td class="puntaje">${esc(c.puntaje ?? '')}</td>
-      <td><b>${esc(c.alojamiento)}</b>${c.seleccionado === 'sí' ? ' <span class="pill ok" title="seleccionado = sí">elegido</span>' : ''}${c.reserva_online === 'Sí' ? ' <span class="pill" title="Ya tiene motor de reservas o calendario de disponibilidad: va al fondo hasta tener backend de reservas">reserva online</span>' : ''}<div class="sub">${esc(c.localidad)}</div></td>
+  $('#vacio').innerHTML = 'No hay alojamientos todavía. Escribí una zona en <b>🧭 Relevar zona</b> (abajo a la izquierda).';
+  $('#tabla tbody').innerHTML = fs.length ? fs.map(c => {
+    const ex = ejecDe(c);
+    return `<tr class="fila ${elegidos.has(c.slug) ? 'elegido' : ''} ${fichaSlug === c.slug ? 'abierta' : ''}" data-slug="${esc(c.slug)}">
+      <td class="c-sel"><input type="checkbox" ${elegidos.has(c.slug) ? 'checked' : ''} ${ex ? 'disabled title="Ya tiene una ejecución en curso"' : ''} aria-label="Elegir ${esc(c.alojamiento)}"></td>
+      <td class="c-prio">${c.prioridad ? `<span class="prio ${esc(c.prioridad)}">${esc(c.prioridad)}</span>` : ''} <span class="puntaje">${esc(c.puntaje ?? '')}</span></td>
+      <td><b>${esc(c.alojamiento)}</b>${c.reserva_online === 'Sí' ? ' <span class="pill" title="Ya tiene motor de reservas o calendario: va al fondo hasta tener backend de reservas">reserva online</span>' : ''}<div class="sub">${esc(c.localidad)}</div></td>
+      <td class="prob"><div class="clamp">${esc(c.problemas || c.notas || '')}</div></td>
       <td class="c-wa">${celdaWA(c.wa)}</td>
-      <td class="prob">${esc(c.problemas || c.notas || '')}</td>
-      <td><span class="pill ${esc(estCls)}">${esc(c.estado || '')}</span></td>
-      <td class="links">${links}</td>
-      <td>${ultima}</td></tr>`;
-  }).join('');
+      <td>${avance(c)}<div class="sub est-txt">${esc(estTxt(c))}</div></td>
+      <td class="c-acc">${btnProximo(c)}</td></tr>`;
+  }).join('') : `<tr><td colspan="7" class="vacio">Nada en este filtro.</td></tr>`;
   pintarBarra();
 }
+$('#chipsCand').onclick = e => { const b = e.target.closest('[data-chip]'); if (b) { filtroCand = b.dataset.chip; pintarCandidatos(); } };
 $('#tabla tbody').addEventListener('change', e => {
   if (e.target.type !== 'checkbox') return;
   const slug = e.target.closest('tr').dataset.slug;
   e.target.checked ? elegidos.add(slug) : elegidos.delete(slug);
   e.target.closest('tr').classList.toggle('elegido', e.target.checked); pintarBarra();
 });
-$('#tabla tbody').addEventListener('click', e => { const a = e.target.closest('[data-ej]'); if (a) { e.preventDefault(); abrirEjecucion(a.dataset.ej); } });
 $('#selTodos').onchange = e => { for (const c of filtrados()) if (!c.ejecucion) e.target.checked ? elegidos.add(c.slug) : elegidos.delete(c.slug); pintarCandidatos(); };
-['#buscar', '#fPrioridad', '#fEstado', '#fDescartados'].forEach(s => $(s).addEventListener('input', pintarCandidatos));
+['#buscar', '#fPrioridad'].forEach(s => $(s).addEventListener('input', pintarCandidatos));
 function pintarBarra() {
-  $('#barraLanzar').hidden = elegidos.size === 0;
+  $('#barraLanzar').hidden = elegidos.size === 0 || vista !== 'candidatos';
   $('#nElegidos').innerHTML = `<b>${elegidos.size}</b> elegido${elegidos.size === 1 ? '' : 's'}`;
 }
 $('#btnLanzar').onclick = accion(async () => {
@@ -101,11 +156,19 @@ $('#btnLanzar').onclick = accion(async () => {
   try {
     const r = await api('/api/ejecuciones', { slugs, desde, sugeridos });
     elegidos.clear(); r.creadas.forEach(e => ejecs.set(e.id, e));
-    toast(`Lanzadas ${r.creadas.length} ejecuciones` + (r.errores.length ? `\nNo se lanzaron:\n${r.errores.join('\n')}` : ''), r.errores.length > 0);
+    toast(`Lanzadas ${r.creadas.length} ejecuciones. Las ves avanzar en la columna Avance y en Actividad.` + (r.errores.length ? `\nNo se lanzaron:\n${r.errores.join('\n')}` : ''), r.errores.length > 0);
     await cargarCandidatos(); pintarLista();
-    if (r.creadas.length) abrirEjecucion(r.creadas[0].id);
   } finally { $('#btnLanzar').disabled = false; }
 });
+async function lanzar(slug, desde) {
+  const r = await api('/api/ejecuciones', { slugs: [slug], desde });
+  r.creadas.forEach(e => ejecs.set(e.id, e));
+  if (r.errores.length) throw new Error(r.errores.join('\n'));
+  const c = cands.find(x => x.slug === slug);
+  if (desde === 'aprobar') abrirEjecucion(r.creadas[0].id);
+  else toast(`${c?.alojamiento || slug}: arrancó ${info.pasos.find(p => p.id === desde)?.nombre || desde}.`);
+  await cargarCandidatos(); pintarLista();
+}
 $('#formRelevar').onsubmit = accion(async ev => {
   ev.preventDefault(); const zona = $('#zona').value.trim();
   if (!zona) { $('#zona').focus(); throw new Error('Escribí la zona a relevar, por ejemplo "Mar Azul".'); }
@@ -114,109 +177,338 @@ $('#formRelevar').onsubmit = accion(async ev => {
 });
 $('#btnAuditar').onclick = accion(async () => { const [e] = await api('/api/ejecuciones', { tarea: 'auditar' }); ejecs.set(e.id, e); abrirEjecucion(e.id); });
 
+// ---------- Para hacer hoy ----------
+// Lo que espera algo de Marian. Cada ítem trae el botón para resolverlo ahí mismo.
+function pendientes() {
+  const decision = [], mensajes = [], cierres = [];
+  const ult = new Map(); // última ejecución por alojamiento (o por tarea)
+  for (const e of [...ejecs.values()].sort((a, b) => a.creada - b.creada)) ult.set(e.slug || e.tipo, e);
+  for (const e of ult.values()) {
+    if (e.estado === 'esperando') decision.push({ ico: '✋', cls: 'espera', tit: e.titulo, txt: 'demo verificada: falta tu OK para publicar',
+      sub: 'Mirá la vista local y la verificación antes de aprobar.', slug: e.slug,
+      bt: (e.slug ? `<a href="/demo/${esc(e.slug)}/" target="_blank"><button>Vista local</button></a>` : '') + boton('Ver detalle', `data-act="ej" data-id="${e.id}"`) + boton('✓ Aprobar y publicar', `data-act="aprobar" data-id="${e.id}"`, 'pri') });
+    if (e.estado === 'error') { const p = e.pasos.find(p => p.estado === 'error');
+      decision.push({ ico: '!', cls: 'falla', tit: e.titulo, txt: `falló ${p?.nombre || 'un paso'}`, sub: p?.error?.titulo || '', slug: e.slug,
+        bt: boton('Ver detalle', `data-act="ej" data-id="${e.id}"`) + boton('↻ Reintentar', `data-act="reintentar" data-id="${e.id}" data-desde="${p?.id || ''}"`, 'pri') }); }
+  }
+  for (const f of seg.filas) {
+    const fc = `data-act="ficha" data-slug="${esc(f.slug)}"`;
+    if (f.estado === 'Toca WhatsApp') mensajes.push({ ico: '💬', cls: 'wa', tit: f.alojamiento, txt: `toca WhatsApp: ${f.diasDesdeMail} días del mail sin respuesta`,
+      sub: f.wa && f.wa.tipo !== 'fijo' ? (f.wa.tipo === 'probable' ? '¿celular? ' : '') + fmtWA(f.wa.numero) : 'Sin celular: elegís el contacto al abrir WhatsApp', slug: f.slug,
+      bt: boton('Ver mensaje', fc) + boton(ICONO_WA + ' Abrir WhatsApp', `data-act="wa" data-slug="${esc(f.slug)}"`, 'wa-btn') });
+    if (f.estado === 'Publicada') mensajes.push(f.archivos.mail
+      ? { ico: '✉️', cls: 'run', tit: f.alojamiento, txt: 'mail listo: revisalo y pasalo a Gmail', sub: 'Queda como borrador, no se envía nada.', slug: f.slug, bt: boton('Ver mail y crear borrador', `data-act="mail" data-slug="${esc(f.slug)}"`, 'pri') }
+      : { ico: '✉️', cls: 'run', tit: f.alojamiento, txt: 'demo publicada, falta escribir el mail', sub: 'Lo escribe el agente redactor; después lo revisás.', slug: f.slug, bt: boton('✉️ Escribir mail', `data-act="lanzar" data-slug="${esc(f.slug)}" data-desde="mail"`, 'pri') });
+    if (f.estado === 'Borrador creado') mensajes.push({ ico: '📝', cls: 'run', tit: f.alojamiento, txt: 'borrador en Gmail: falta mandarlo',
+      sub: f.fechas.borrador_creado ? `Creado ${hace(Math.floor((Date.now() - new Date(f.fechas.borrador_creado)) / 864e5))}` : '', slug: f.slug,
+      bt: '<a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener"><button>Abrir Gmail</button></a>' + boton('✓ Marqué mail enviado', `data-act="seg" data-slug="${esc(f.slug)}" data-accion="mail"`, 'pri') });
+    if (f.estado === 'Respondió') cierres.push({ ico: '↩︎', cls: 'ok', tit: f.alojamiento, txt: 'respondió: ¿cómo terminó?',
+      sub: f.respuesta?.resumen || 'Anotá qué dijeron para poder medir después.', slug: f.slug, bt: boton('Registrar resultado', fc, 'pri') });
+  }
+  return { decision, mensajes, cierres };
+}
+function pintarHoy() {
+  const { decision, mensajes, cierres } = pendientes(), total = decision.length + mensajes.length + cierres.length;
+  $('#nHoy').hidden = !total; $('#nHoy').textContent = total;
+  if (vista !== 'hoy') return;
+  const sinEmpezarA = cands.filter(c => grupoCand(c) === 'sin' && c.prioridad === 'A').length;
+  const corriendo = [...ejecs.values()].filter(e => ['corriendo', 'en_cola'].includes(e.estado));
+  const esperando = seg.filas.filter(f => ['Mail enviado', 'WhatsApp enviado', 'Toca WhatsApp'].includes(f.estado)).length;
+  const kpi = (t, n, act) => `<button class="kpi" ${act}><span class="sub">${t}</span><b>${n}</b></button>`;
+  const item = i => `<div class="item ${i.cls}"><div class="ic">${i.ico}</div><div class="txt"><b ${i.slug ? `data-act="ficha" data-slug="${esc(i.slug)}" class="link"` : ''}>${esc(i.tit)}</b> · ${esc(i.txt)}${i.sub ? `<div class="sub">${esc(i.sub)}</div>` : ''}</div><div class="bt">${i.bt}</div></div>`;
+  const bloque = (t, xs) => xs.length ? `<h2>${t}</h2><div class="items">${xs.map(item).join('')}</div>` : '';
+  $('#hoyCuerpo').innerHTML = `
+    <div class="kpis">
+      ${kpi('Candidatos A sin empezar', sinEmpezarA, 'data-act="ir" data-vista="candidatos" data-chip="sin"')}
+      ${kpi('Corriendo ahora', corriendo.length, 'data-act="ir" data-vista="actividad"')}
+      ${kpi('Demos publicadas', seg.filas.length, 'data-act="ir" data-vista="seguimiento" data-chip="todos"')}
+      ${kpi('Esperando respuesta', esperando, 'data-act="ir" data-vista="seguimiento" data-chip="esperando"')}
+    </div>
+    ${total ? bloque('Tu decisión', decision) + bloque('Mensajes para mandar', mensajes) + bloque('Respuestas para cerrar', cierres)
+      : `<div class="vacio grande">✓ No hay nada esperándote.${sinEmpezarA ? `<br><button class="pri" data-act="ir" data-vista="candidatos" data-chip="sin">Ver los ${sinEmpezarA} candidatos A sin empezar</button>` : ''}</div>`}
+    ${corriendo.length ? `<h2>Corriendo ahora</h2><div class="items">${corriendo.map(e => { const p = e.pasos.find(p => p.estado === 'corriendo');
+      return `<div class="item run"><div class="ic">${p?.icono || '⏳'}</div><div class="txt"><b>${esc(e.titulo)}</b> · ${p ? esc(p.nombre) + ' · ' + dur(p.inicio) : 'en cola'}<div class="sub">${esc(p?.ultima || '')}</div></div><div class="bt">${boton('Ver', `data-act="ej" data-id="${e.id}"`)}</div></div>`; }).join('')}</div>` : ''}`;
+}
+
 // ---------- Seguimiento (mail → WhatsApp → respuesta → cierre) ----------
-let seg = { filas: [], dias: 3, estados: [] };
-const fechaCorta = f => f ? new Date(f).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) : '';
-const isoDia = f => { const d = f ? new Date(f) : new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-const hace = n => n == null ? '' : n === 0 ? 'hoy' : n === 1 ? 'ayer' : `hace ${n} días`;
 const ORDEN_SEG = { 'Toca WhatsApp': 0, 'Respondió': 1, 'Publicada': 2, 'Borrador creado': 2.5, 'Mail enviado': 3, 'WhatsApp enviado': 4, 'Cerrado': 9 };
+const GRUPO_SEG = { 'Toca WhatsApp': 'hacer', Publicada: 'hacer', 'Borrador creado': 'hacer', 'Mail enviado': 'esperando', 'WhatsApp enviado': 'esperando', 'Respondió': 'respondieron', Cerrado: 'cerrados' };
+const CHIPS_SEG = [['abiertos', 'Abiertos'], ['hacer', 'Para hacer'], ['esperando', 'Esperando respuesta'], ['respondieron', 'Respondieron'], ['cerrados', 'Cerrados'], ['todos', 'Todos']];
+const PILL_SEG = { 'Toca WhatsApp': 'wa', 'Respondió': 'ok', Publicada: '', 'Borrador creado': 'run', 'Mail enviado': 'espera', 'WhatsApp enviado': 'espera', Cerrado: '' };
+const etapaSeg = f => f.estado === 'Cerrado' ? (f.resultado === 'Vendido' ? 'Aceptó' : f.motivo === 'Nunca respondió' ? 'Sin respuesta' : 'No aceptó') : f.estado;
+const pillSeg = f => `<span class="pill ${f.estado === 'Cerrado' ? (f.resultado === 'Vendido' ? 'ok' : 'gris') : PILL_SEG[f.estado] || ''}">${esc(etapaSeg(f))}</span>`;
 async function cargarSeguimiento() {
   seg = await api('/api/seguimiento');
   const n = seg.filas.filter(f => f.estado === 'Toca WhatsApp').length;
   $('#nToca').hidden = !n; $('#nToca').textContent = n;
-  pintarSeguimiento();
+  pintarSeguimiento(); pintarHoy(); repintarFicha();
+}
+function proximoSeg(f) {
+  const s = `data-slug="${esc(f.slug)}"`;
+  return {
+    Publicada: f.archivos.mail ? boton('✉️ Ver mail y crear borrador', `data-act="mail" ${s}`, 'pri') : boton('✉️ Escribir mail', `data-act="lanzar" ${s} data-desde="mail"`, 'pri'),
+    'Borrador creado': boton('✓ Marqué mail enviado', `data-act="seg" ${s} data-accion="mail"`, 'pri'),
+    'Mail enviado': boton('Registrar respuesta', `data-act="ficha" ${s} data-foco="respuesta"`),
+    'Toca WhatsApp': boton(ICONO_WA + ' Abrir WhatsApp', `data-act="wa" ${s}`, 'wa-btn'),
+    'WhatsApp enviado': boton('Registrar respuesta', `data-act="ficha" ${s} data-foco="respuesta"`),
+    'Respondió': boton('¿Cómo terminó?', `data-act="ficha" ${s} data-foco="respuesta"`, 'pri'),
+  }[f.estado] || '';
+}
+function celdaWAseg(f) {
+  if (f.fechas.whatsapp_enviado) return `${fechaCorta(f.fechas.whatsapp_enviado)}`;
+  if (f.estado === 'Toca WhatsApp') return '<b class="verde">Toca hoy</b>';
+  if (f.estado === 'Mail enviado' && f.faltanParaWhatsApp != null) return `<span class="sub">en ${f.faltanParaWhatsApp === 1 ? '1 día' : f.faltanParaWhatsApp + ' días'}</span>`;
+  return '<span class="sub">—</span>';
+}
+function celdaRespuesta(f) {
+  const r = f.respuesta || {};
+  const etiqueta = f.estado === 'Cerrado' ? (f.resultado === 'Vendido' ? '' : f.motivo ? `<span class="pill gris">${esc(f.motivo)}</span>` : '') : r.interes ? `<span class="pill">${esc(r.interes)}</span>` : '';
+  if (!etiqueta && !r.resumen) return '<span class="sub">—</span>';
+  return `${etiqueta} <span class="sub resumen-corto" title="${esc(r.resumen || '')}">${esc(r.resumen || '')}</span>`;
+}
+// Métricas para medir: respuesta, aceptación y por qué no aceptan.
+function metricas() {
+  const fs = seg.filas, enviados = fs.filter(f => f.fechas.mail_enviado);
+  const respondieron = fs.filter(f => f.fechas.respondio || f.resultado === 'Vendido' || (f.estado === 'Cerrado' && f.motivo && f.motivo !== 'Nunca respondió'));
+  const aceptaron = fs.filter(f => f.resultado === 'Vendido');
+  const dias = respondieron.filter(f => f.fechas.respondio && f.fechas.mail_enviado).map(f => (new Date(f.fechas.respondio) - new Date(f.fechas.mail_enviado)) / 864e5);
+  const motivos = {}; for (const f of fs) if (f.estado === 'Cerrado' && f.resultado !== 'Vendido' && f.motivo) motivos[f.motivo] = (motivos[f.motivo] || 0) + 1;
+  return { enviados: enviados.length, respondieron: respondieron.length, aceptaron: aceptaron.length,
+    dias: dias.length ? dias.reduce((a, b) => a + b, 0) / dias.length : null, motivos: Object.entries(motivos).sort((a, b) => b[1] - a[1]) };
 }
 function pintarSeguimiento() {
-  const ver = $('#fCerrados').checked;
-  const fs = seg.filas.filter(f => ver || f.estado !== 'Cerrado').sort((a, b) => ORDEN_SEG[a.estado] - ORDEN_SEG[b.estado] || a.alojamiento.localeCompare(b.alojamiento));
-  $('#segAviso').textContent = seg.filas.length ? `Prospectos con demo publicada. A los ${seg.dias} días del mail sin respuesta, pasan a "Toca WhatsApp". Nada se envía solo: el botón abre WhatsApp con el mensaje y vos tocás Enviar.` : '';
-  $('#segLista').innerHTML = !seg.filas.length ? '<div class="vacio">Todavía no hay demos publicadas. Cuando publiques una, aparece acá para seguirla.</div>'
-    : fs.length ? fs.map(tarjetaSeg).join('') : '<div class="vacio">No hay nada abierto. Tildá "Ver cerrados" para ver los cerrados.</div>';
+  const n = { abiertos: 0, todos: seg.filas.length }; for (const f of seg.filas) { const g = GRUPO_SEG[f.estado]; n[g] = (n[g] || 0) + 1; if (f.estado !== 'Cerrado') n.abiertos++; }
+  $('#chipsSeg').innerHTML = CHIPS_SEG.map(([k, t]) => `<button class="chip ${filtroSeg === k ? 'on' : ''}" data-chip="${k}">${t}<b>${n[k] || 0}</b></button>`).join('');
+  const m = metricas(), maxM = Math.max(1, ...m.motivos.map(x => x[1]));
+  $('#segMetricas').innerHTML = seg.filas.length ? `
+    <div class="kpi"><span class="sub">Mails enviados</span><b>${m.enviados}</b></div>
+    <div class="kpi"><span class="sub">Respondieron</span><b>${m.respondieron} <small>${pct(m.respondieron, m.enviados)}</small></b></div>
+    <div class="kpi"><span class="sub">Aceptaron</span><b>${m.aceptaron} <small>${pct(m.aceptaron, m.enviados)}</small></b></div>
+    <div class="kpi"><span class="sub">Tardan en responder</span><b>${m.dias == null ? '—' : nf(m.dias, 1) + ' días'}</b></div>
+    <div class="kpi motivos"><span class="sub">Por qué no aceptan</span>${m.motivos.length ? m.motivos.map(([t, c]) => `<div class="barra-m"><span>${esc(t)}</span><i style="width:${Math.round(100 * c / maxM)}%"></i><b>${c}</b></div>`).join('') : '<div class="sub">Todavía nada cerrado.</div>'}</div>` : '';
+  const q = $('#buscarSeg').value.toLowerCase();
+  const fs = seg.filas.filter(f => (filtroSeg === 'todos' || (filtroSeg === 'abiertos' ? f.estado !== 'Cerrado' : GRUPO_SEG[f.estado] === filtroSeg))
+    && (!q || [f.alojamiento, f.localidad, f.respuesta?.resumen, f.motivo].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => ORDEN_SEG[a.estado] - ORDEN_SEG[b.estado] || a.alojamiento.localeCompare(b.alojamiento));
+  $('#segAviso').textContent = seg.filas.length ? `A los ${seg.dias} días del mail sin respuesta pasan a "Toca WhatsApp". Nada se envía solo: vos tocás Enviar en Gmail y en WhatsApp.` : '';
+  $('#tablaSeg tbody').innerHTML = !seg.filas.length ? '<tr><td colspan="6" class="vacio">Todavía no hay demos publicadas. Cuando publiques una, aparece acá.</td></tr>'
+    : fs.length ? fs.map(f => `<tr class="fila ${fichaSlug === f.slug ? 'abierta' : ''} ${f.estado === 'Toca WhatsApp' ? 'toca' : ''}" data-slug="${esc(f.slug)}">
+      <td><b>${esc(f.alojamiento)}</b><div class="sub">${esc(f.localidad || '')}</div></td>
+      <td>${pillSeg(f)}</td>
+      <td>${f.fechas.mail_enviado ? `${fechaCorta(f.fechas.mail_enviado)} <span class="sub">· ${hace(f.diasDesdeMail)}</span>` : '<span class="sub">—</span>'}</td>
+      <td>${celdaWAseg(f)}</td>
+      <td class="c-resp">${celdaRespuesta(f)}</td>
+      <td class="c-acc">${proximoSeg(f)}</td></tr>`).join('') : '<tr><td colspan="6" class="vacio">Nada en este filtro.</td></tr>';
 }
-function tarjetaSeg(f) {
-  const est = f.estado, F = f.fechas, w = f.wa;
-  const cls = { 'Toca WhatsApp': 'toca', 'Respondió': 'ok', Cerrado: 'cerrado' }[est] || '';
-  const linea = [F.borrador_creado && !F.mail_enviado && `📝 Borrador en Gmail ${fechaCorta(F.borrador_creado)}`, F.mail_enviado && `✉️ Mail ${fechaCorta(F.mail_enviado)} (${hace(f.diasDesdeMail)})`,
-    F.whatsapp_enviado && `💬 WhatsApp ${fechaCorta(F.whatsapp_enviado)}`, F.respondio && `↩︎ Respondió ${fechaCorta(F.respondio)}`,
-    F.cerrado && `🏁 Cerrado ${fechaCorta(F.cerrado)}${f.resultado ? ' · ' + f.resultado : ''}`].filter(Boolean).join(' · ');
-  const espera = est === 'Mail enviado' && f.faltanParaWhatsApp != null ? `Si no responden, el WhatsApp toca ${f.faltanParaWhatsApp === 1 ? 'mañana' : `en ${f.faltanParaWhatsApp} días`}.` : '';
-  const contacto = w ? (w.tipo === 'fijo' ? `<span class="sub">☎ ${esc(w.original)} (fijo, sin WhatsApp)</span>` : `<span class="sub" title="${esc(TIPO_WA[w.tipo])}">${w.tipo === 'probable' ? '¿celular? ' : ''}${esc(fmtWA(w.numero))}</span>`) : '<span class="sub">Sin teléfono</span>';
-  const botones = {
-    'Publicada': `<button class="pri" data-seg="ver-mail">✉️ Ver mail y crear borrador</button><button data-seg="mail">Marqué mail enviado</button>`,
-    'Borrador creado': `<button data-seg="ver-mail">✉️ Ver mail / borrador</button>${f.borrador ? `<a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener">Abrir Gmail</a>` : ''}<button class="pri" data-seg="mail">✓ Marqué mail enviado</button>`,
-    'Mail enviado': `<button data-seg="respondio">↩︎ Respondió</button>`,
-    'Toca WhatsApp': `<button data-seg="whatsapp">✓ Marqué WhatsApp enviado</button><button data-seg="respondio">↩︎ Respondió</button>`,
-    'WhatsApp enviado': `<button data-seg="respondio">↩︎ Respondió</button><button data-seg="cerrar" data-res="Descartado">Sin respuesta: descartar</button>`,
-    'Respondió': `<button class="pri" data-seg="cerrar" data-res="Vendido">🎉 Vendido</button><button data-seg="cerrar" data-res="Descartado">Descartado</button>`,
-    'Cerrado': '',
-  }[est];
-  const conWA = !['Publicada', 'Cerrado'].includes(est);
-  const sinNumero = !w || w.tipo === 'fijo';
-  const fuenteMsg = { 'whatsapp.md': 'redactado por /whatsapp', editado: 'editado por vos', plantilla: 'sugerido' }[f.mensajeFuente];
-  const bloqueWA = conWA ? `
-    <details class="wa-msg" ${est === 'Toca WhatsApp' ? 'open' : ''}>
-      <summary>💬 Mensaje de WhatsApp <span class="sub">(${fuenteMsg})</span></summary>
-      <textarea rows="5" data-msg>${esc(f.mensaje)}</textarea>
-      ${(f.avisosMensaje || []).length ? `<ul class="avisos-mail">${f.avisosMensaje.map(t => `<li class="revisar">${esc(t)}</li>`).join('')}</ul>` : ''}
-      <div class="botones">
-        <button class="wa-btn" data-seg="abrir-wa">${ICONO_WA} ${sinNumero ? 'Abrir WhatsApp y elegir contacto' : 'Abrir WhatsApp'}</button>
-        <button data-seg="copiar">Copiar</button>
-        ${f.mensajeFuente === 'editado' ? '<button data-seg="restaurar">Volver al sugerido</button>' : ''}
-        ${sinNumero ? `<span class="sub">${w ? 'El teléfono que tenemos es fijo.' : 'No tenemos teléfono.'} Si conseguís un celular, elegilo al abrir WhatsApp.</span>` : w.tipo === 'probable' ? '<span class="sub">El número no dice si es celular: si WhatsApp no lo encuentra, es fijo.</span>' : ''}
-      </div>
-    </details>` : '';
-  return `<article class="seg ${cls}" data-slug="${esc(f.slug)}">
-    <div class="seg-cab">
-      <div><b>${esc(f.alojamiento)}</b> <span class="sub">${esc(f.localidad || '')}</span></div>
-      <span class="pill est-${cls || 'x'}">${esc(est)}${est === 'Cerrado' && f.resultado ? ' · ' + esc(f.resultado) : ''}</span>
-      <select data-seg="estado" aria-label="Cambiar estado a mano" title="Cambiar estado a mano">
-        ${[...seg.estados.filter(e => e !== 'Cerrado'), 'Vendido', 'Descartado'].map(e => `<option value="${e}" ${e === (f.estadoGuardado === 'Cerrado' ? f.resultado : f.estadoGuardado) ? 'selected' : ''}>${['Vendido', 'Descartado'].includes(e) ? 'Cerrado · ' + e : e}</option>`).join('')}
-      </select>
-    </div>
-    <div class="seg-datos">
-      <a href="${esc(f.demo)}" target="_blank" rel="noopener">demo</a>
-      ${f.archivos.mail ? `<a href="#" data-seg="ver-mail">mail</a>` : ''}
-      ${f.email ? `<span class="sub">✉ ${esc(f.email)}</span>` : ''} ${contacto}
-      ${F.mail_enviado && est !== 'Cerrado' ? `<label class="sub">Mail enviado el <input type="date" data-seg="fecha_mail" value="${isoDia(F.mail_enviado)}"></label>` : ''}
-    </div>
-    ${linea ? `<div class="seg-linea">${linea}</div>` : ''}
-    ${est === 'Toca WhatsApp' ? `<div class="aviso-wa">Pasaron ${f.diasDesdeMail} días del mail y no respondieron: toca escribirles por WhatsApp.</div>` : espera ? `<div class="sub">${espera}</div>` : ''}
-    ${bloqueWA}
-    ${botones ? `<div class="botones">${botones}</div>` : ''}
-  </article>`;
-}
+$('#chipsSeg').onclick = e => { const b = e.target.closest('[data-chip]'); if (b) { filtroSeg = b.dataset.chip; pintarSeguimiento(); } };
+$('#buscarSeg').addEventListener('input', pintarSeguimiento);
 async function accionSeg(slug, body) { await api('/api/seguimiento/' + slug, body); await cargarSeguimiento(); }
-$('#segLista').addEventListener('click', accion(async ev => {
-  const b = ev.target.closest('button[data-seg], a[data-seg]'); if (!b) return;
-  const card = b.closest('.seg'), slug = card.dataset.slug, f = seg.filas.find(x => x.slug === slug), acc = b.dataset.seg;
-  if (acc === 'ver-mail') { ev.preventDefault(); await abrirMail(slug); return; }
-  const texto = card.querySelector('[data-msg]')?.value.trim();
-  if (acc === 'abrir-wa') {
-    if (texto && texto !== f.mensaje) await api('/api/seguimiento/' + slug, { accion: 'mensaje', mensaje: texto === f.mensajeSugerido ? '' : texto });
-    const num = f.wa && f.wa.tipo !== 'fijo' ? f.wa.numero : '';
-    window.open(`https://wa.me/${num}?text=${encodeURIComponent(texto || f.mensaje)}`, '_blank', 'noopener');
-    toast('Se abrió WhatsApp con el mensaje. Cuando lo mandes, tocá "Marqué WhatsApp enviado".');
-    return;
-  }
-  if (acc === 'copiar') { await navigator.clipboard.writeText(texto || f.mensaje); toast('Mensaje copiado.'); return; }
-  if (acc === 'restaurar') { await accionSeg(slug, { accion: 'mensaje', mensaje: '' }); return; }
-  if (acc === 'mail' || acc === 'whatsapp' || acc === 'respondio') { await accionSeg(slug, { accion: acc }); return; }
-  if (acc === 'cerrar') { await accionSeg(slug, { accion: 'cerrar', resultado: b.dataset.res }); toast(`${f.alojamiento}: cerrado como ${b.dataset.res}.`); }
-}));
-$('#segLista').addEventListener('change', accion(async ev => {
-  const el = ev.target, card = el.closest('.seg'); if (!card) return;
-  const slug = card.dataset.slug, f = seg.filas.find(x => x.slug === slug);
-  if (el.dataset.seg === 'estado') {
-    await accionSeg(slug, ['Vendido', 'Descartado'].includes(el.value) ? { accion: 'cerrar', resultado: el.value } : { accion: 'estado', estado: el.value });
-  } else if (el.dataset.seg === 'fecha_mail' && el.value) await accionSeg(slug, { accion: 'fecha_mail', fecha: el.value });
-  else if (el.matches('[data-msg]')) {
-    // Sin repintar: si el cambio vino de tocar "Abrir WhatsApp", el botón tiene que seguir ahí.
+async function abrirWhatsApp(slug, texto) {
+  const f = segDe(slug); texto = texto ?? f.mensaje;
+  if (texto && texto !== f.mensaje) await api('/api/seguimiento/' + slug, { accion: 'mensaje', mensaje: texto === f.mensajeSugerido ? '' : texto });
+  const num = f.wa && f.wa.tipo !== 'fijo' ? f.wa.numero : '';
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+  toast('Se abrió WhatsApp con el mensaje. Cuando lo mandes, tocá "Marqué WhatsApp enviado".');
+}
+
+// ---------- Ficha lateral de un alojamiento ----------
+function abrirFicha(slug, foco) {
+  fichaSlug = slug; $('#ficha').hidden = false; document.body.classList.add('con-ficha');
+  pintarFicha(); pintarCandidatos(); pintarSeguimiento();
+  if (!costos) cargarCostos();
+  if (foco) setTimeout(() => $('#ficha [data-foco="' + foco + '"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+}
+function cerrarFicha() { fichaSlug = null; $('#ficha').hidden = true; document.body.classList.remove('con-ficha'); pintarCandidatos(); pintarSeguimiento(); }
+$('#fichaCerrar').onclick = cerrarFicha;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && fichaSlug && !$('#dlgMail').open) cerrarFicha(); });
+// No repintar mientras se escribe en la ficha (se perdería lo tipeado).
+function repintarFicha() { if (fichaSlug && !$('#ficha').contains(document.activeElement)) pintarFicha(); }
+function pintarFicha() {
+  const slug = fichaSlug, c = cands.find(x => x.slug === slug), f = segDe(slug);
+  if (!c && !f) { $('#fichaCuerpo').innerHTML = '<div class="vacio">Ese alojamiento ya no está en la lista.</div>'; return; }
+  const a = c?.archivos || {}, nom = c?.alojamiento || f.alojamiento;
+  const demo = c?.demo_publicada || f?.demo;
+  const links = [(c?.web || f?.web) && `<a href="${esc(c?.web || f.web)}" target="_blank" rel="noopener">web vieja</a>`,
+    demo ? `<a href="${esc(demo)}" target="_blank" rel="noopener">demo publicada</a>` : a.demo && `<a href="/demo/${esc(slug)}/" target="_blank">vista local</a>`,
+    a.verificacion && `<a href="/archivo?ruta=data/prospectos/${esc(slug)}/verificacion.md" target="_blank">verificación</a>`,
+    (a.mail || f?.archivos.mail) && `<a href="#" data-act="mail" data-slug="${esc(slug)}">mail</a>`,
+    a.wiki && `<a href="/archivo?ruta=wiki/prospectos/${esc(slug)}.md" target="_blank">ficha wiki</a>`].filter(Boolean).join(' · ');
+  const mias = [...ejecs.values()].filter(e => e.slug === slug).sort((x, y) => y.creada - x.creada);
+  const gasto = costos ? costos.corridas.filter(r => r.slug === slug) : [];
+  const tok = gasto.reduce((s, r) => s + (r.tokens?.total || 0), 0), usd = gasto.reduce((s, r) => s + (r.usd || 0), 0);
+  $('#fichaCuerpo').innerHTML = `
+    <h2>${esc(nom)}</h2>
+    <div class="sub">${esc(c?.localidad || f?.localidad || '')}${c?.prioridad ? ` · prioridad ${esc(c.prioridad)} (${esc(c.puntaje)})` : ''}</div>
+    <div class="links">${links}</div>
+    ${c ? `<div class="bloque"><div class="fila-est">${avance(c)}<span class="sub">${esc(estTxt(c))}</span></div><div class="etapas-txt">${ETAPAS.map(esc).join(' → ')}</div>${f && !ejecDe(c) && c.ultima?.estado !== 'error' ? '' : `<div class="botones">${btnProximo(c)}</div>`}</div>` : ''}
+    ${f ? fichaSeguimiento(f) : ''}
+    ${c?.problemas ? `<div class="bloque"><h3>Qué le falta a su web</h3><p class="sub">${esc(c.problemas)}</p></div>` : ''}
+    <div class="bloque"><h3>Actividad</h3>${mias.length ? mias.slice(0, 6).map(e => `<button class="mini-ej" data-act="ej" data-id="${e.id}"><span>${fecha(e.creada)}</span><span class="mini">${e.pasos.map(p => `<i class="${p.estado}" title="${esc(p.nombre)}"></i>`).join('')}</span><span class="pill ${e.estado}">${ESTADOS_EJ[e.estado] || e.estado}</span></button>`).join('') : '<div class="sub">Todavía no corrió nada.</div>'}
+      ${gasto.length ? `<div class="sub" style="margin-top:8px">Costo de esta demo: <b>${fmtTok(tok)} tokens</b> · ≈ ${fmtUSD(usd)} si fuera por API (con tu plan no se paga aparte).</div>` : ''}</div>`;
+}
+function fichaSeguimiento(f) {
+  const F = f.fechas, w = f.wa, r = f.respuesta || {};
+  const linea = [['Publicada', true, ''], ['Borrador en Gmail', F.borrador_creado], ['Mail enviado', F.mail_enviado], ['WhatsApp', F.whatsapp_enviado], ['Respondió', F.respondio], [f.estado === 'Cerrado' ? etapaSeg(f) : 'Cierre', F.cerrado]]
+    .map(([t, d]) => `<div class="${d ? 'hecho' : ''}">${esc(t)}${d && d !== true ? ' · ' + fechaCorta(d) : ''}</div>`).join('');
+  const contacto = w ? (w.tipo === 'fijo' ? `☎ ${esc(w.original)} (fijo, sin WhatsApp)` : `${w.tipo === 'probable' ? '¿celular? ' : ''}${esc(fmtWA(w.numero))}`) : 'Sin teléfono';
+  const fuenteMsg = { 'whatsapp.md': 'redactado por /whatsapp', editado: 'editado por vos', plantilla: 'sugerido' }[f.mensajeFuente];
+  const sinNumero = !w || w.tipo === 'fijo';
+  const conWA = !['Publicada', 'Borrador creado', 'Cerrado'].includes(f.estado);
+  const tipoAct = f.estado === 'Cerrado' ? (f.resultado === 'Vendido' ? 'acepto' : f.motivo === 'Nunca respondió' ? 'sin_respuesta' : 'rechazo') : f.estado === 'Respondió' ? 'respondio' : '';
+  const opc = (xs, v, vacio) => `<option value="">${vacio}</option>` + xs.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  const puedeResp = !['Publicada', 'Borrador creado'].includes(f.estado);
+  return `
+  <div class="bloque" data-slug="${esc(f.slug)}">
+    <h3>Seguimiento ${pillSeg(f)}</h3>
+    <div class="timeline">${linea}</div>
+    <div class="sub">${f.email ? '✉ ' + esc(f.email) + ' · ' : ''}${contacto}</div>
+    ${F.mail_enviado && f.estado !== 'Cerrado' ? `<label class="sub">Mail enviado el <input type="date" data-f="fecha_mail" value="${isoDia(F.mail_enviado)}"></label>` : ''}
+    ${f.estado === 'Toca WhatsApp' ? `<div class="aviso-wa">Pasaron ${f.diasDesdeMail} días del mail y no respondieron: toca escribirles por WhatsApp.</div>` : ''}
+    <div class="botones">${proximoSeg(f).replace(/data-act="ficha"[^>]*>/, 'data-act="foco-resp">')}</div>
+  </div>
+  ${conWA ? `<div class="bloque" data-slug="${esc(f.slug)}">
+    <h3>💬 WhatsApp <span class="sub">(${fuenteMsg})</span></h3>
+    <textarea rows="5" data-f="msg">${esc(f.mensaje)}</textarea>
+    ${(f.avisosMensaje || []).length ? `<ul class="avisos-mail">${f.avisosMensaje.map(t => `<li class="revisar">${esc(t)}</li>`).join('')}</ul>` : ''}
+    <div class="botones">
+      <button class="wa-btn" data-f="abrir-wa">${ICONO_WA} ${sinNumero ? 'Abrir y elegir contacto' : 'Abrir WhatsApp'}</button>
+      <button data-f="copiar">Copiar</button>
+      ${['Toca WhatsApp', 'Mail enviado'].includes(f.estado) ? '<button data-f="whatsapp">✓ Marqué WhatsApp enviado</button>' : ''}
+      ${f.mensajeFuente === 'editado' ? '<button data-f="restaurar">Volver al sugerido</button>' : ''}
+    </div>
+    ${sinNumero ? `<div class="sub">${w ? 'El teléfono que tenemos es fijo.' : 'No tenemos teléfono.'} Si conseguís un celular, elegilo al abrir WhatsApp.</div>` : w.tipo === 'probable' ? '<div class="sub">El número no dice si es celular: si WhatsApp no lo encuentra, es fijo.</div>' : ''}
+  </div>` : ''}
+  ${puedeResp ? `<div class="bloque resp" data-slug="${esc(f.slug)}" data-foco="respuesta" data-tipo-act="${tipoAct}" data-tipo="${tipoAct}">
+    <h3>Respuesta</h3>
+    <div class="segmentado" role="radiogroup">
+      ${[['respondio', '↩︎ Respondió'], ['acepto', '🎉 Aceptó'], ['rechazo', 'No aceptó'], ['sin_respuesta', 'Nunca respondió']].map(([v, t]) =>
+        `<label><input type="radio" name="tipo-${esc(f.slug)}" value="${v}" ${v === tipoAct ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+    </div>
+    <div class="campos">
+      <label class="si-resp">Por dónde <select data-f="canal">${opc(seg.canales, r.canal, '—')}</select></label>
+      <label class="si-respondio">Cómo viene <select data-f="interes">${opc(seg.interes, r.interes, '—')}</select></label>
+      <label class="si-motivo">Motivo <select data-f="motivo">${opc(seg.motivos.filter(m => m !== 'Nunca respondió'), f.motivo, 'Elegí el motivo')}</select></label>
+      <label class="si-resp ancho">Qué dijeron <textarea rows="3" data-f="resumen" placeholder="Ej.: les gustó pero quieren saber el precio; ya tienen a alguien que les hace la web…">${esc(r.resumen || '')}</textarea></label>
+    </div>
+    <div class="botones"><button class="pri" data-f="guardar-resp">Guardar</button>
+      <select data-f="estado" title="Corregir el estado a mano" class="chico">
+        <option value="">Corregir estado a mano…</option>
+        ${seg.estados.filter(e => e !== 'Cerrado').map(e => `<option value="${e}">${e}</option>`).join('')}
+      </select></div>
+    <div class="sub">Sirve para medir después: cuántos responden, cuántos aceptan y por qué no.</div>
+  </div>` : ''}`;
+}
+function ajustarResp(bloque) {
+  const t = bloque.querySelector('input[type=radio]:checked')?.value || '';
+  bloque.dataset.tipo = t;
+}
+$('#ficha').addEventListener('change', accion(async ev => {
+  const el = ev.target, bl = el.closest('.bloque'); if (!bl) return;
+  const slug = bl.dataset.slug, f = segDe(slug); if (!f) return;
+  if (el.type === 'radio') return ajustarResp(bl);
+  const k = el.dataset.f;
+  if (k === 'fecha_mail' && el.value) await accionSeg(slug, { accion: 'fecha_mail', fecha: el.value });
+  if (k === 'estado' && el.value) await accionSeg(slug, { accion: 'estado', estado: el.value });
+  if (k === 'msg') {
     const t = el.value.trim(), propio = t && t !== f.mensajeSugerido;
     await api('/api/seguimiento/' + slug, { accion: 'mensaje', mensaje: propio ? t : '' });
     f.mensaje = propio ? t : f.mensajeSugerido; f.mensajeFuente = propio ? 'editado' : f.mensajeFuente;
   }
 }));
-$('#fCerrados').addEventListener('input', pintarSeguimiento);
+$('#ficha').addEventListener('click', accion(async ev => {
+  const b = ev.target.closest('[data-f]'); if (!b || !['BUTTON', 'A'].includes(b.tagName)) return;
+  const bl = b.closest('.bloque'), slug = bl.dataset.slug, f = segDe(slug), k = b.dataset.f;
+  const texto = bl.querySelector('[data-f="msg"]')?.value.trim();
+  if (k === 'abrir-wa') return abrirWhatsApp(slug, texto || f.mensaje);
+  if (k === 'copiar') { await navigator.clipboard.writeText(texto || f.mensaje); toast('Mensaje copiado.'); return; }
+  if (k === 'restaurar') return accionSeg(slug, { accion: 'mensaje', mensaje: '' });
+  if (k === 'whatsapp') return accionSeg(slug, { accion: 'whatsapp' });
+  if (k === 'guardar-resp') {
+    const tipo = bl.querySelector('input[type=radio]:checked')?.value || '';
+    const val = n => bl.querySelector(`[data-f="${n}"]`)?.value ?? '';
+    const body = { accion: 'respuesta', canal: val('canal'), resumen: val('resumen'), interes: tipo === 'respondio' || tipo === 'acepto' || tipo === 'rechazo' ? val('interes') : '' };
+    if (tipo === 'rechazo') body.motivo = val('motivo');
+    if (tipo === 'acepto') body.motivo = '';
+    if (tipo && tipo !== bl.dataset.tipoAct) body.tipo = tipo;
+    b.disabled = true;
+    try { document.activeElement?.blur(); await accionSeg(slug, body); } finally { b.disabled = false; }
+    toast(body.tipo === 'acepto' ? `🎉 ${f.alojamiento}: aceptó.` : body.tipo ? `${f.alojamiento}: ${etapaSeg(segDe(slug))}.` : 'Guardado.');
+  }
+}));
+
+// ---------- Costos (tokens por demo y por paso) ----------
+async function cargarCostos() {
+  costos = await api('/api/costos');
+  if (vista === 'costos') pintarCostos();
+  if (fichaSlug) repintarFicha();
+}
+const sumar = rs => rs.reduce((s, r) => ({ tok: s.tok + (r.tokens?.total || 0), usd: s.usd + (r.usd || 0), conTok: s.conTok || !!r.tokens }), { tok: 0, usd: 0, conTok: false });
+function pintarCostos() {
+  if (!costos) return;
+  const rs = costos.corridas, pros = rs.filter(r => r.tipo === 'prospecto');
+  const porSlug = new Map(); for (const r of pros) { if (!porSlug.has(r.slug)) porSlug.set(r.slug, []); porSlug.get(r.slug).push(r); }
+  // "Demo" = alojamiento con un Construir que salió bien.
+  const demos = [...porSlug.entries()].filter(([, xs]) => xs.some(r => r.paso === 'construir' && r.estado === 'ok'));
+  const prom = demos.length ? demos.map(([, xs]) => sumar(xs)).reduce((a, b) => ({ tok: a.tok + b.tok, usd: a.usd + b.usd }), { tok: 0, usd: 0 }) : null;
+  const mes = new Date(); mes.setDate(1); mes.setHours(0, 0, 0, 0);
+  const delMes = sumar(rs.filter(r => r.inicio >= mes.getTime()));
+  const pasos = ['construir', 'verificar', 'mail'];
+  const porPaso = pasos.map(p => [p, pros.filter(r => r.paso === p)]);
+  const totPros = sumar(pros).tok, caro = porPaso.map(([p, xs]) => [p, sumar(xs).tok]).sort((a, b) => b[1] - a[1])[0];
+  const nombre = id => info.pasos.find(p => p.id === id)?.nombre || id;
+  const sinTok = rs.filter(r => !r.tokens).length;
+  $('#costosKpis').innerHTML = `
+    <div class="kpi"><span class="sub">Promedio por demo</span><b>${prom ? fmtTok(prom.tok / demos.length) + ' tokens' : '—'}</b></div>
+    <div class="kpi"><span class="sub">≈ por demo si fuera API</span><b>${prom ? fmtUSD(prom.usd / demos.length) : '—'}</b></div>
+    <div class="kpi"><span class="sub">Este mes (todo)</span><b>${fmtTok(delMes.tok)} <small>${fmtUSD(delMes.usd)}</small></b></div>
+    <div class="kpi"><span class="sub">Paso más pesado</span><b>${caro && caro[1] ? nombre(caro[0]) + ' · ' + pct(caro[1], totPros) : '—'}</b></div>`;
+  $('#chipsCostos').innerHTML = [['demo', 'Por demo'], ['paso', 'Por paso'], ['tareas', 'Relevar y auditar']].map(([k, t]) => `<button class="chip ${vistaCostos === k ? 'on' : ''}" data-chip="${k}">${t}</button>`).join('');
+  let cab, filas;
+  if (vistaCostos === 'demo') {
+    cab = ['Alojamiento', ...pasos.map(nombre), 'Total tokens', '≈ US$ API', 'Corridas'];
+    filas = [...porSlug.entries()].sort((a, b) => sumar(b[1]).tok - sumar(a[1]).tok).map(([slug, xs]) => {
+      const c = cands.find(x => x.slug === slug), t = sumar(xs), fallas = xs.filter(r => r.estado === 'error').length;
+      return `<tr class="fila" data-slug="${esc(slug)}"><td><b>${esc(c?.alojamiento || xs[0].titulo || slug)}</b></td>${pasos.map(p => { const s = sumar(xs.filter(r => r.paso === p)); return `<td>${s.conTok ? fmtTok(s.tok) : xs.some(r => r.paso === p) ? '<span class="sub">sin dato</span>' : '<span class="sub">—</span>'}</td>`; }).join('')}
+        <td><b>${t.conTok ? fmtTok(t.tok) : '—'}</b></td><td>${fmtUSD(t.usd)}</td><td>${xs.length}${fallas ? ` <span class="sub">(${fallas} con error)</span>` : ''}</td></tr>`;
+    });
+  } else if (vistaCostos === 'paso') {
+    cab = ['Paso', 'Corridas', 'Promedio por corrida', 'Total tokens', '≈ US$ API', '% del total'];
+    filas = porPaso.map(([p, xs]) => { const s = sumar(xs), con = xs.filter(r => r.tokens).length;
+      return `<tr><td><b>${esc(nombre(p))}</b></td><td>${xs.length}</td><td>${con ? fmtTok(s.tok / con) : '—'}</td><td>${s.conTok ? fmtTok(s.tok) : '—'}</td><td>${fmtUSD(s.usd)}</td><td>${pct(s.tok, totPros)}</td></tr>`; });
+  } else {
+    cab = ['Tarea', 'Fecha', 'Estado', 'Tokens', '≈ US$ API'];
+    filas = rs.filter(r => r.tipo !== 'prospecto').reverse().map(r => `<tr><td><b>${esc(r.titulo)}</b></td><td>${fecha(r.inicio)}</td><td><span class="pill ${r.estado}">${ESTADOS_PASO[r.estado] || r.estado}</span></td><td>${fmtTok(r.tokens?.total)}</td><td>${fmtUSD(r.usd)}</td></tr>`);
+  }
+  $('#tablaCostos').innerHTML = `<thead><tr>${cab.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>${filas.join('') || `<tr><td colspan="${cab.length}" class="vacio">Todavía no hay corridas con datos.</td></tr>`}</tbody>`;
+  $('#costosNota').textContent = (costos.simulado ? 'Modo simulación: los números son de mentira. ' : '') + (sinTok ? `${sinTok} corrida${sinTok === 1 ? '' : 's'} de antes de este cambio no guardaron tokens (solo US$). ` : '') + 'Los pasos con error también cuentan: igual gastaron.';
+}
+$('#chipsCostos').onclick = e => { const b = e.target.closest('[data-chip]'); if (b) { vistaCostos = b.dataset.chip; pintarCostos(); } };
+
+// ---------- Clics comunes (data-act) ----------
+document.addEventListener('click', accion(async ev => {
+  const t = ev.target.closest('[data-act]');
+  if (!t) {
+    // Clic en una fila de tabla (fuera de botones, links y checkboxes) → abre la ficha.
+    const tr = ev.target.closest('tr.fila[data-slug]');
+    if (tr && !ev.target.closest('a, button, input, select, label')) abrirFicha(tr.dataset.slug);
+    return;
+  }
+  if (t.tagName === 'A') ev.preventDefault();
+  const { act, slug, id } = t.dataset;
+  if (act === 'ficha') return abrirFicha(slug, t.dataset.foco);
+  if (act === 'foco-resp') return $('#ficha [data-foco="respuesta"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (act === 'ej') { if (fichaSlug) cerrarFicha(); return abrirEjecucion(id); }
+  if (act === 'mail') return abrirMail(slug);
+  if (act === 'wa') return abrirWhatsApp(slug);
+  if (act === 'seg') { await accionSeg(slug, { accion: t.dataset.accion }); return; }
+  if (act === 'ir') { if (t.dataset.chip) { if (t.dataset.vista === 'candidatos') filtroCand = t.dataset.chip; else filtroSeg = t.dataset.chip; pintarCandidatos(); pintarSeguimiento(); } return irA(t.dataset.vista); }
+  t.disabled = true;
+  try {
+    if (act === 'lanzar') await lanzar(slug, t.dataset.desde);
+    if (act === 'aprobar') { const r = await api(`/api/ejecuciones/${id}/aprobar`, {}); ejecs.set(r.id, r); toast('Aprobada: arranca la publicación.'); pintarLista(); pintarHoy(); }
+    if (act === 'reintentar') { const r = await api(`/api/ejecuciones/${id}/reintentar`, t.dataset.desde ? { desde: t.dataset.desde } : {}); ejecs.set(r.id, r); toast('Reintentando.'); pintarLista(); pintarHoy(); }
+  } finally { if (document.contains(t)) t.disabled = false; }
+}));
 
 // ---------- Mail: ver/editar mail.md y crear el borrador en Gmail (no envía nada) ----------
 let mailActual = null;
@@ -298,7 +590,7 @@ function pintarLista() {
 $('#listaEjec').onclick = e => { const b = e.target.closest('.item-ejec'); if (b) abrirEjecucion(b.dataset.id); };
 
 async function abrirEjecucion(id) {
-  actual = id; irA('ejecuciones');
+  actual = id; irA('actividad');
   const e = await api('/api/ejecuciones/' + id).catch(() => null);
   if (!e) { $('#detalleEjec').innerHTML = '<div class="vacio">Esa ejecución ya no existe.</div>'; return; }
   detalleLog = e;
@@ -388,7 +680,12 @@ function conectar() {
       if (corriendo && antes?.pasos.find(x => x.id === corriendo.id)?.estado !== corriendo.estado) pasoSel = corriendo.id;
       pintarDetalle();
     }
-    if (!antes || antes.estado !== e.estado) cargarCandidatos();
+    pintarHoy();
+    const cambioPasos = !antes || antes.estado !== e.estado || antes.pasos.map(p => p.estado).join() !== e.pasos.map(p => p.estado).join();
+    if (cambioPasos) {
+      cargarCandidatos();
+      if (costos && e.pasos.some(p => p.costo)) cargarCostos();
+    }
   });
   es.addEventListener('log', ev => {
     const { id, paso, linea } = JSON.parse(ev.data);
@@ -401,7 +698,7 @@ function conectar() {
       l.insertAdjacentHTML('beforeend', lineaHTML(linea)); if (abajo) l.scrollTop = l.scrollHeight;
     }
   });
-  es.addEventListener('borrada', ev => { ejecs.delete(JSON.parse(ev.data)); pintarLista(); });
+  es.addEventListener('borrada', ev => { ejecs.delete(JSON.parse(ev.data)); pintarLista(); pintarHoy(); });
   es.addEventListener('candidatos', () => { cargarCandidatos(); cargarSeguimiento(); });
   es.addEventListener('seguimiento', () => cargarSeguimiento());
 }
@@ -411,8 +708,9 @@ setInterval(() => { const e = ejecs.get(actual); if (e?.estado === 'corriendo' &
   info = await api('/api/estado');
   $('#simulado').hidden = !info.simulado;
   $('#desde').innerHTML = '<option value="auto">Según su estado</option>' + info.pasos.filter(p => p.tipo !== 'aprobacion').map(p => `<option value="${p.id}">${p.icono} ${p.nombre}</option>`).join('');
-  await Promise.all([cargarCandidatos(), cargarEjecuciones(), cargarSeguimiento()]);
+  await Promise.all([cargarEjecuciones(), cargarSeguimiento()]);
+  await cargarCandidatos();
   conectar();
   const h = location.hash.slice(1);
-  if (h.startsWith('ej=')) abrirEjecucion(h.slice(3)); else if (h === 'ejecuciones' || h === 'seguimiento') irA(h);
+  if (h.startsWith('ej=')) abrirEjecucion(h.slice(3)); else irA(h || 'hoy');
 })().catch(e => toast('No pude conectar con el visor: ' + e.message, true));

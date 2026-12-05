@@ -92,3 +92,6 @@ Marian pidió (2026-12-04) borrar la auditoría hecha con el auditor viejo (solo
 
 ## [2026-12-05] outreach | Mail más corto y chequeo de afirmaciones que avisa sin bloquear
 Marian (2026-12-05) no quiere que el chequeo de afirmaciones frene el borrador en Gmail ni tanta fricción en el mail. Ahora las afirmaciones sin respaldo son avisos en amarillo en Seguimiento (y advertencias del verificador); solo frenan la falta de destinatario, asunto o link. El mail baja a menos de 120 palabras: problema y mejora en dos frases, sin lista. Mail de Entremares reescrito así. Ver [[mail-diagnostico]].
+
+## [2026-12-05] herramienta | Visor rediseñado: Para hacer hoy, Seguimiento en tabla, respuestas y costos
+Menú lateral, ficha por alojamiento, Candidatos con avance y próximo paso, Seguimiento en tabla con respuesta/motivo y métricas, y sección Costos (tokens por demo y por paso). Ver [[visor]]. En la rama claude/project-thread-hw1hy5 hasta que Marian lo apruebe.

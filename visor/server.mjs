@@ -76,7 +76,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === 'GET' && ruta === '/api/seguimiento') {
       const { filas } = M.leerCandidatos();
-      return json(res, { dias: S.DIAS_WHATSAPP, estados: S.ESTADOS, filas: S.listar(filas, M.slugDe) });
+      return json(res, { dias: S.DIAS_WHATSAPP, estados: S.ESTADOS, canales: S.CANALES, interes: S.INTERES, motivos: S.MOTIVOS, filas: S.listar(filas, M.slugDe) });
     }
     if (req.method === 'POST' && (m = ruta.match(/^\/api\/seguimiento\/([\w-]+)$/))) {
       const b = await cuerpo(req), slug = m[1];
@@ -141,6 +141,7 @@ const server = createServer(async (req, res) => {
       return json(res, { ok: true, reemplazado: !!borrador.reemplazado, link: G.linkBorrador(borrador.message?.id) });
     }
     if (req.method === 'GET' && (m = ruta.match(/^\/captura\/([\w-]+)$/))) return servir(res, ROOT, Mail.rutaCaptura(m[1]));
+    if (req.method === 'GET' && ruta === '/api/costos') return json(res, { simulado: M.esSimulado(), corridas: M.corridas() });
     if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());
     if (req.method === 'GET' && (m = ruta.match(/^\/api\/ejecuciones\/([\w-]+)$/))) return json(res, M.detalle(m[1]));
     if (req.method === 'POST' && ruta === '/api/ejecuciones') {
