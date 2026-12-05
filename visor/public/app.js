@@ -347,23 +347,42 @@ function pintarFicha() {
   if (!c && !f) { $('#fichaCuerpo').innerHTML = '<div class="vacio">Ese alojamiento ya no está en la lista.</div>'; return; }
   const a = c?.archivos || {}, nom = c?.alojamiento || f.alojamiento;
   const demo = c?.demo_publicada || f?.demo;
-  const links = [(c?.web || f?.web) && `<a href="${esc(c?.web || f.web)}" target="_blank" rel="noopener">web vieja</a>`,
-    demo ? `<a href="${esc(demo)}" target="_blank" rel="noopener">demo publicada</a>` : a.demo && `<a href="/demo/${esc(slug)}/" target="_blank">vista local</a>`,
-    a.verificacion && `<a href="/archivo?ruta=data/prospectos/${esc(slug)}/verificacion.md" target="_blank">verificación</a>`,
-    (a.mail || f?.archivos.mail) && `<a href="#" data-act="mail" data-slug="${esc(slug)}">mail</a>`,
-    a.wiki && `<a href="/archivo?ruta=wiki/prospectos/${esc(slug)}.md" target="_blank">ficha wiki</a>`].filter(Boolean).join(' · ');
+  const accesos = fichaAccesos(slug, c, f, a, demo);
+  const extra = a.wiki ? `<a class="sub" href="/archivo?ruta=wiki/prospectos/${esc(slug)}.md" target="_blank">ficha wiki</a>` : '';
   const mias = [...ejecs.values()].filter(e => e.slug === slug).sort((x, y) => y.creada - x.creada);
   const gasto = costos ? costos.corridas.filter(r => r.slug === slug) : [];
   const tok = gasto.reduce((s, r) => s + (r.tokens?.total || 0), 0), usd = gasto.reduce((s, r) => s + (r.usd || 0), 0);
   $('#fichaCuerpo').innerHTML = `
     <h2>${esc(nom)}</h2>
     <div class="sub">${esc(c?.localidad || f?.localidad || '')}${c?.prioridad ? ` · prioridad ${esc(c.prioridad)} (${esc(c.puntaje)})` : ''}</div>
-    <div class="links">${links}</div>
+    ${accesos}${extra ? `<div class="links">${extra}</div>` : ''}
     ${c ? `<div class="bloque"><div class="fila-est">${avance(c)}<span class="sub">${esc(estTxt(c))}</span></div><div class="etapas-txt">${ETAPAS.map(esc).join(' → ')}</div>${f && !ejecDe(c) && c.ultima?.estado !== 'error' ? '' : `<div class="botones">${btnProximo(c)}</div>`}</div>` : ''}
     ${f ? fichaSeguimiento(f) : ''}
     ${c?.problemas ? `<div class="bloque"><h3>Qué le falta a su web</h3><p class="sub">${esc(c.problemas)}</p></div>` : ''}
     <div class="bloque"><h3>Actividad</h3>${mias.length ? mias.slice(0, 6).map(e => `<button class="mini-ej" data-act="ej" data-id="${e.id}"><span>${fecha(e.creada)}</span><span class="mini">${e.pasos.map(p => `<i class="${p.estado}" title="${esc(p.nombre)}"></i>`).join('')}</span><span class="pill ${e.estado}">${ESTADOS_EJ[e.estado] || e.estado}</span></button>`).join('') : '<div class="sub">Todavía no corrió nada.</div>'}
       ${gasto.length ? `<div class="sub" style="margin-top:8px">Costo de esta demo: <b>${fmtTok(tok)} tokens</b> · ≈ ${fmtUSD(usd)} si fuera por API (con tu plan no se paga aparte).</div>` : ''}</div>`;
+}
+// Cuatro accesos grandes arriba de la ficha: web vieja, demo, verificación y mail.
+function fichaAccesos(slug, c, f, a, demo) {
+  const web = c?.web || f?.web, v = c?.verif, est = f?.estado || c?.estado || '';
+  const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  const tarjeta = (cls, ico, tit, sub, attrs) => attrs
+    ? `<a class="acceso ${cls}" ${attrs}><span class="ico">${ico}</span><b>${tit}</b><span>${sub}</span></a>`
+    : `<div class="acceso apagado"><span class="ico">${ico}</span><b>${tit}</b><span>${sub}</span></div>`;
+  const ext = u => `href="${esc(u)}" target="_blank" rel="noopener"`;
+  const tieneMail = a.mail || f?.archivos?.mail, F = f?.fechas || {};
+  const mailSub = F.mail_enviado ? `Enviado · ${fechaCorta(F.mail_enviado)}`
+    : F.borrador_creado ? `Borrador en Gmail · ${fechaCorta(F.borrador_creado)}<br><i>Falta marcar enviado</i>`
+    : tieneMail ? 'Escrito: revisalo y creá el borrador' : demo ? 'Sin escribir todavía' : 'Después de publicar';
+  const mailToca = ['Publicada', 'Borrador creado'].includes(est) || (!!demo && !F.mail_enviado);
+  return `<div class="accesos">
+    ${tarjeta('', '🕸️', 'Web vieja', web ? esc(dominio(web)) : 'Sin web', web && ext(web))}
+    ${demo ? tarjeta('demo', '✨', 'Demo publicada', esc(dominio(demo)), ext(demo))
+      : tarjeta('', '✨', 'Demo', a.demo ? 'Vista local (sin publicar)' : 'Todavía no está', a.demo && ext(`/demo/${slug}/`))}
+    ${tarjeta(v ? (v.ok === false ? 'mal' : 'bien') : '', v?.ok === false ? '⚠️' : '✅', 'Verificación', v ? esc(v.texto) : 'Todavía no se hizo',
+      v && ext(`/archivo?ruta=data/prospectos/${slug}/verificacion.md`))}
+    ${tarjeta('mail' + (mailToca ? ' toca' : ''), '✉️', 'Mail', mailSub, (tieneMail || demo) && `href="#" data-act="mail" data-slug="${esc(slug)}"`)}
+  </div>`;
 }
 function fichaSeguimiento(f) {
   const F = f.fechas, w = f.wa, r = f.respuesta || {};
@@ -555,7 +574,12 @@ function pintarMail() {
     : !g.conectado ? `<div class="aviso-mail">Gmail no está conectado. <a href="/api/gmail/conectar"><button class="pri">Conectar Gmail (${esc(g.esperada)})</button></a></div>`
     : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b> · salen desde <b>${esc(g.desde)}</b>${g.replyTo && g.replyTo !== g.desde ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
   if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}${avisoRedactor(m.slug)}<div class="vacio">Todavía no hay mail para este alojamiento.<br><br>${redactando(m.slug) ? '' : '<button class="pri" data-m="rehacer">✍️ Escribirlo con IA</button>'}</div>`; return; }
-  const yaCreado = m.borrador ? `<div class="ya-creado">✓ Ya creaste el borrador el ${fecha(m.borrador.fecha)} para ${esc(m.borrador.para || '')}. <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir en Gmail</a><br><span class="sub">Si lo querés rehacer, tocá "Crear de nuevo": saca el anterior de Borradores y deja uno nuevo (si ya lo mandaste o lo borraste, solo crea el nuevo).</span></div>` : '';
+  const fs = segDe(m.slug), enviado = fs?.fechas?.mail_enviado;
+  const yaCreado = enviado ? `<div class="mail-estado hecho"><span>✓ <b>Mail enviado</b> el ${fechaCorta(enviado)}</span>${m.borrador ? `<a href="${esc(m.borrador.link)}" target="_blank" rel="noopener"><button>Abrir en Gmail</button></a>` : ''}</div>`
+    : m.borrador ? `<div class="mail-estado"><span>📝 <b>Borrador en Gmail</b> desde el ${fecha(m.borrador.fecha)}, para ${esc(m.borrador.para || '')}.<br><span class="sub">Revisalo en Gmail, mandalo vos y después marcalo acá.</span></span>
+        <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener"><button>Abrir en Gmail</button></a>
+        ${fs?.estado === 'Borrador creado' ? '<button class="pri" data-m="enviado">✓ Marqué mail enviado</button>' : ''}</div>`
+    : `<div class="mail-estado"><span>✍️ <b>Todavía no está en Gmail.</b> <span class="sub">Revisá el texto y tocá "Crear borrador en Gmail" abajo.</span></span></div>`;
   const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : a.revisar ? 'revisar' : ''}">${esc(a.t)}</li>`).join('');
   $('#dlgMailCuerpo').innerHTML = `${gm}${avisoRedactor(m.slug)}${yaCreado}
     <div class="mail-grid">
@@ -601,6 +625,7 @@ $('#dlgMailCuerpo').addEventListener('click', accion(async ev => {
       r.creadas.forEach(e => ejecs.set(e.id, e)); pintarMail(); pintarLista();
       toast('El redactor está escribiendo el mail de nuevo. Tarda uno o dos minutos; podés cerrar esta ventana.');
     }
+    if (acc === 'enviado') { await accionSeg(slug, { accion: 'mail' }); pintarMail(); repintarFicha(); toast('Marcado como enviado.'); }
     if (acc === 'guardar') { const r = await api('/api/mail/' + slug, datosMail()); mailActual = { ...mailActual, ...datosMail(), avisos: r.avisos }; pintarMail(); toast('Guardado en mail.md.'); }
     if (acc === 'captura') { toast('Sacando la captura de la demo en celular…'); await api(`/api/mail/${slug}/captura`, {}); await recargar(); toast('Captura lista.'); }
     if (acc === 'borrador') {

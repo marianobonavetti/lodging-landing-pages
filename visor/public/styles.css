@@ -291,3 +291,22 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tenue); padd
 }
 
 .indicaciones { flex: 1; min-width: 220px; font-size: 13px; }
+
+/* Ficha: accesos grandes (web vieja, demo, verificación, mail) */
+.accesos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 14px; }
+.acceso { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel); color: var(--texto); text-decoration: none; box-shadow: var(--sombra); min-height: 74px; }
+a.acceso:hover { border-color: var(--suave); }
+.acceso .ico { font-size: 18px; line-height: 1; }
+.acceso b { font-size: 14px; }
+.acceso > span:last-child { font-size: 12px; color: var(--suave); overflow: hidden; text-overflow: ellipsis; }
+.acceso.demo { background: var(--run-bg); border-color: var(--pri); }
+.acceso.bien { background: var(--ok-bg); border-color: var(--ok); }
+.acceso.mal { background: var(--err-bg); border-color: var(--err); }
+.acceso.mail { border-width: 2px; border-color: var(--pri); }
+.acceso.mail.toca { background: var(--pri); color: var(--pri-t); }
+.acceso.mail.toca > span:last-child { color: var(--pri-t); opacity: .9; }
+.acceso.apagado { opacity: .55; box-shadow: none; }
+/* Dialog del mail: estado arriba con las acciones */
+.mail-estado { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--run-bg); border: 1px solid var(--pri); border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px; }
+.mail-estado > span { flex: 1 1 260px; }
+.mail-estado.hecho { background: var(--ok-bg); border-color: var(--ok); }

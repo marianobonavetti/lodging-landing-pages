@@ -33,6 +33,15 @@ function servir(res, base, rel) {
   createReadStream(p).pipe(res);
 }
 const existe = r => existsSync(join(ROOT, r));
+// Resumen de una línea de verificacion.md: "Lista para publicar: 0 errores, 1 avisos".
+function resumenVerif(slug) {
+  const r = `data/prospectos/${slug}/verificacion.md`;
+  if (!existe(r)) return null;
+  const l = readFileSync(join(ROOT, r), 'utf8').split('\n').find(x => /\d+ errores/.test(x));
+  if (!l) return { ok: null, texto: 'Ver informe' };
+  const err = +(l.match(/(\d+) errores/) || [])[1] || 0, av = +(l.match(/(\d+) avisos?/) || [])[1] || 0;
+  return { ok: err === 0, errores: err, avisos: av, texto: `${err ? 'Con errores' : 'Lista'}: ${err} ${err === 1 ? 'error' : 'errores'}, ${av} ${av === 1 ? 'aviso' : 'avisos'}` };
+}
 
 function candidatos() {
   const { fuente, filas } = M.leerCandidatos();
@@ -46,6 +55,7 @@ function candidatos() {
       demo_publicada: S.demoPublicada(r, slug),
       archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
         mail: existe(`data/prospectos/${slug}/mail.md`), wiki: existe(`wiki/prospectos/${slug}.md`) },
+      verif: resumenVerif(slug),
       auditoria: aud ? { error: aud.error || aud.metricas?.error || null } : null,
       ejecucion: activas.get(slug)?.id || null,
       ultima: u ? { id: u.id, estado: u.estado } : null };
