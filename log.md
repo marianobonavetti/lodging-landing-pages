@@ -95,3 +95,6 @@ Marian (2026-12-05) no quiere que el chequeo de afirmaciones frene el borrador e
 
 ## [2026-12-05] herramienta | Visor rediseñado: Para hacer hoy, Seguimiento en tabla, respuestas y costos
 Menú lateral, ficha por alojamiento, Candidatos con avance y próximo paso, Seguimiento en tabla con respuesta/motivo y métricas, y sección Costos (tokens por demo y por paso). Ver [[visor]]. En la rama claude/project-thread-hw1hy5 hasta que Marian lo apruebe.
+
+## [2026-12-05] herramienta | Auditoría más rápida: 4 sitios a la vez, topes y sin videos ni mapas
+6 sitios se colgaban 4 min cada uno leyendo iframes (mapas, YouTube) sin límite. Ahora: 5 s por lectura de página o frame, 90 s por sitio, 4 sitios a la vez (`--paralelo`), `--solo` con varios slugs, no se descargan videos y se saltean frames de video y mapa. Se anota si tiene video (columna `video`) y la ubicación del mapa (columna `ubicacion`) para usar Google Maps en la landing. Incluye el arreglo de `\bhbook` que hizo el auditor en la Mac.

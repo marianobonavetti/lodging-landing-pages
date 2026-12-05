@@ -6,7 +6,9 @@ tools: Bash, Read, Edit, Write, Grep, Glob
 Sos el auditor. Decidís qué webs están viejas o no venden, con un criterio parejo para todas.
 
 ## Pasos
-1. `node scripts/audit.mjs` (solo audita las nuevas; `--rehacer` para todas, `--solo <slug>` para una).
+1. `node scripts/audit.mjs` (solo audita las nuevas; `--rehacer` para todas, `--solo <slug>[,<slug>…]` para algunas).
+   Corré el comando **en primer plano y esperá a que termine** (con un timeout de Bash generoso, 10 min): no lo mandes al fondo ni esperes con `sleep`. Audita 4 sitios a la vez y corta cada sitio a los 90 s, así que 50 sitios tardan unos 10 minutos. Si alguno sale con "se trabó", repetilo una vez con `--solo`.
+   No abre ni analiza videos ni mapas: solo anota que hay video (`metricas.videos`, columna `video`, sirve para sumarlo a la demo) y saca la ubicación del mapa (`metricas.ubicacion`, columna `ubicacion`) para ponerla con Google Maps en la landing.
    Abre la portada y hasta 8 secciones del menú del mismo sitio (tarifas, promociones, contacto, reservas, unidades…), y deja en `metricas.evidencia` en qué URL encontró WhatsApp (link o escrito), precios (o una imagen de tarifas) y reserva, con la lista en `metricas.paginasRevisadas`. El redactor usa eso para no afirmar que algo falta cuando está en otra sección.
    Mide con Playwright: celular, HTTPS, copyright, tecnología vieja, errores visibles, WhatsApp, precios, reserva online, peso, velocidad, contenido. Puntaje 0-100 según `scripts/lib/score.mjs` (A ≥ 70, B 50-69, C < 50).
 2. **Mirá las capturas** de `data/auditoria/capturas/<slug>-compu.jpg` y `-celular.jpg` de todos los A y B, y de los que dieron error. El script se equivoca a veces:
