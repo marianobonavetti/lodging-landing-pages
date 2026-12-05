@@ -107,3 +107,6 @@ Marian: el relevamiento termina con la medición sin IA (audit.mjs, estado Medid
 
 ## [2026-12-05] construir | Demo de Abuelo Berto armada
 `source.json` de `extract.mjs` más la galería FooGallery (49 fotos con carga diferida), que se bajó a mano y lleva nota. 77 fotos WebP y 4 fichas `#apartamento-N` agrupadas según los carruseles de la web. Tono usted formal-cordial y colores de su web (#47425d, #d65050). La web no publica WhatsApp ni tarifas: van a `pendientes_con_cliente`. Sin WhatsApp, la plantilla no muestra el formulario y los botones verdes llevan a #contacto. `verify.mjs` 0 errores, 0 avisos. Revisado en 1280 y 390 con Playwright. Sigue `/verificar abuelo-berto`. Ver [[abuelo-berto]].
+
+## [2026-12-05] verificar | Abuelo Berto verificada: lista para publicar
+`verify.mjs` 0 errores, 0 avisos. Revisión a mano de `source.json` contra la landing: 4 apartamentos, camas, capacidades, comodidades, servicios, distancias, 3 teléfonos y email coinciden; trato de usted. 4 advertencias de redacción que no frenan ("Relax en cada rincón del bosque", estar "amplio" del Apto 2, "vista a la pileta" del Apto 4 —se ve en la foto de la original—, "le responderemos a la brevedad"). Sigue `/publicar abuelo-berto`. Ver [[abuelo-berto]].
