@@ -1,0 +1,76 @@
+{
+  "slug": "ayres-de-mar",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Ayres de Mar",
+  "web": "https://ayresdemar.com/",
+  "email": "ventas@ayresdemar.co",
+  "telefono": "",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://ayresdemar.com/",
+    "finalUrl": "https://www.ayresdemar.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 4066051,
+    "loadMs": 1533,
+    "words": 1248,
+    "images": 15,
+    "tablesLayout": 0,
+    "emails": [
+      "ventas@ayresdemar.co"
+    ],
+    "phones": [
+      "011 15-4414-4470"
+    ],
+    "title": "Ayres de Mar · Cabañas en Las Gaviotas, Villa Gesell",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.ayresdemar.com/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.ayresdemar.com/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491144144470?text=Hola%2C%20vi%20Ayres%20de%2"
+        },
+        {
+          "url": "https://www.ayresdemar.com/",
+          "tipo": "texto",
+          "muestra": "WhatsApp 011 15-4414-4470"
+        }
+      ],
+      "precios": [
+        {
+          "url": "https://www.ayresdemar.com/",
+          "muestra": "arrilla Diciembre 1 al 25 dic $250.000 Enero 26"
+        }
+      ],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 20,
+  "prioridad": "C",
+  "problemas": [
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
+  ],
+  "mejoras": [
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
+  ],
+  "reglas": [
+    "sin_reserva"
+  ]
+}

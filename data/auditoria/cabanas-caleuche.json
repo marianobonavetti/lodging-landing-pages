@@ -1,0 +1,78 @@
+{
+  "slug": "cabanas-caleuche",
+  "localidad": "Mar Azul",
+  "alojamiento": "Cabañas Caleuche",
+  "web": "https://cabañascaleuche.com.ar/",
+  "email": "",
+  "telefono": "+54 9 11 5247 7935",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://cabañascaleuche.com.ar/",
+    "finalUrl": "https://xn--cabaascaleuche-tnb.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 4081800,
+    "loadMs": 2425,
+    "words": 1036,
+    "images": 4,
+    "tablesLayout": 0,
+    "emails": [
+      "cabaniascaleuche@gmail.com"
+    ],
+    "phones": [
+      "2255 456400",
+      "+54 9 1152477935"
+    ],
+    "title": "Cabañas Caleuche | Cabañas en Mar Azul",
+    "error": null,
+    "paginasRevisadas": [
+      "https://xn--cabaascaleuche-tnb.com.ar/",
+      "https://xn--cabaascaleuche-tnb.com.ar/contacto/",
+      "https://xn--cabaascaleuche-tnb.com.ar/contacto/",
+      "https://xn--cabaascaleuche-tnb.com.ar/cabanas/",
+      "https://xn--cabaascaleuche-tnb.com.ar/loft-pino/",
+      "https://xn--cabaascaleuche-tnb.com.ar/loft-pinocha/",
+      "https://xn--cabaascaleuche-tnb.com.ar/cabana-arena/",
+      "https://xn--cabaascaleuche-tnb.com.ar/cabana-mar/",
+      "https://xn--cabaascaleuche-tnb.com.ar/cabana-bosque/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://xn--cabaascaleuche-tnb.com.ar/",
+          "tipo": "link",
+          "muestra": "http://wa.me/5491152477935%20"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva"
+  ]
+}

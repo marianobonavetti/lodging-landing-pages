@@ -1,0 +1,76 @@
+{
+  "slug": "pillmayken",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Pillmayken",
+  "web": "https://www.pillmayken.com.ar/",
+  "email": "info@pillmayken.com.ar",
+  "telefono": "+54 9 2255 60 3730",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.pillmayken.com.ar/",
+    "finalUrl": "https://www.pillmayken.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 12673542,
+    "loadMs": 3708,
+    "words": 509,
+    "images": 41,
+    "tablesLayout": 0,
+    "emails": [
+      "info@pillmayken.com.ar"
+    ],
+    "phones": [
+      "+549 2255 60 3730",
+      "+54 9 11 35800307"
+    ],
+    "title": "Pillmayken | Cabañas Andino-Patagónicas con sistema Apart",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.pillmayken.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.pillmayken.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491135800307"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.pillmayken.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (12.7 MB, 3.7 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

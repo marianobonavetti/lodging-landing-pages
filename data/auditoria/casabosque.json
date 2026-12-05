@@ -1,0 +1,83 @@
+{
+  "slug": "casabosque",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Casabosque",
+  "web": "http://casabosque.com.ar/",
+  "email": "info@casabosque.com.ar",
+  "telefono": "54911 5888 6285",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "http://casabosque.com.ar/",
+    "finalUrl": "https://casabosque.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 6204919,
+    "loadMs": 1035,
+    "words": 205,
+    "images": 12,
+    "tablesLayout": 0,
+    "emails": [
+      "info@casabosque.com.ar"
+    ],
+    "phones": [
+      "54911 5888 6285"
+    ],
+    "title": "casabosque apartamentos",
+    "error": null,
+    "paginasRevisadas": [
+      "https://casabosque.com.ar/",
+      "https://casabosque.com.ar/fotosapartamentos.html"
+    ],
+    "evidencia": {
+      "whatsapp": [],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    },
+    "videos": [],
+    "mapas": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.1805080186246!2d-57.0313302155734!3d-37.3382350298165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b5c35c9cffaa7%3A0x933549c6cc7ffb6e!2sCalle%2033%20%26%20Punta%20del%20Este%2C%20Mar%20Azul%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1601522089587!5m2!1ses-419!2sar"
+    ],
+    "ubicacion": {
+      "lat": -37.338235,
+      "lng": -57.03133,
+      "url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.1805080186246!2d-57.0313302155734!3d-37.3382350298165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b5c35c9cffaa7%3A0x933549c6cc7ffb6e!2sCalle%2033%20%26%20Punta%20del%20Este%2C%20Mar%20Azul%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1601522089587!5m2!1ses-419!2sar",
+      "lugar": "Calle 33 & Punta del Este, Mar Azul, Provincia de Buenos Aires"
+    }
+  },
+  "puntaje": 50,
+  "prioridad": "B",
+  "problemas": [
+    "No tiene WhatsApp en ninguna sección",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (6.2 MB, 1.0 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

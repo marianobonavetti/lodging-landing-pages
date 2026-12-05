@@ -2,7 +2,7 @@
 titulo: Abuelo Berto
 tipo: prospecto
 fuentes: [raw/diagnosticos/2026-12-03-tanda-1.md, raw/relevamiento/2026-12-03-mar-de-las-pampas.md]
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Abuelo Berto (Mar de las Pampas)
 
@@ -40,3 +40,16 @@ Mejoras: aparecer en Google, página liviana (menos de 2 s), WhatsApp fijo con m
 
 Contacto: reservasabueloberto@gmail.com · (2255) 475970.
 Capturas nuevas: `data/auditoria/capturas/abuelo-berto-compu.jpg` y `abuelo-berto-celular.jpg`.
+
+## Re-auditoría (2026-12-05)
+**70/100 · Prioridad A · puesto 2 de 49.** Es una web de una sola página (el menú son anclas), así que la portada es toda la web.
+
+Lo que vería el dueño:
+- "Si me busco en Google no aparezco": la home tiene noindex.
+- "Tarda mucho en abrir": 28,4 MB y 7,3 s.
+- "No hay WhatsApp ni precios": confirmado, el único llamado es "CONTACTANOS..." (formulario) y el mail.
+- WordPress desactualizado.
+
+Corrige lo de arriba: en la captura de celular de hoy el título **no** se corta, la web se adapta bien al teléfono. No usar ese argumento.
+
+Reserva: No (formulario y mail). Contacto: reservasabueloberto@gmail.com · (2255) 475970.

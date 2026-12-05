@@ -1,0 +1,83 @@
+{
+  "slug": "montyamar",
+  "localidad": "Mar Azul",
+  "alojamiento": "Montyamar",
+  "web": "https://www.montyamar.com.ar/",
+  "email": "info@montyamar.com.ar",
+  "telefono": "+54 11 3980 5855",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.montyamar.com.ar/",
+    "finalUrl": "https://www.montyamar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "Joomla viejo"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 10160398,
+    "loadMs": 4884,
+    "words": 456,
+    "images": 11,
+    "tablesLayout": 0,
+    "emails": [
+      "info@montyamar.com.ar"
+    ],
+    "phones": [
+      "+54113980 5855",
+      "1541706814",
+      "+542255479654",
+      "1996\n1997\n1998",
+      "1999\n2000\n2001",
+      "2002\n2003\n2004"
+    ],
+    "title": "INICIO",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.montyamar.com.ar/",
+      "https://www.montyamar.com.ar/index.php/contactenos"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.montyamar.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=5491141706814"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 45,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: Joomla viejo",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (10.2 MB, 4.9 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

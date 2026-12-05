@@ -1,0 +1,86 @@
+{
+  "slug": "murmullo-de-agua",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Murmullo de Agua",
+  "web": "https://www.murmullodeagua.com.ar/",
+  "email": "administracion@murmullodeagua.com.ar",
+  "telefono": "+54 11 5570 1153",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.murmullodeagua.com.ar/",
+    "finalUrl": "https://www.murmullodeagua.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 8012434,
+    "loadMs": 930,
+    "words": 679,
+    "images": 20,
+    "tablesLayout": 0,
+    "emails": [
+      "administracion@murmullodeagua.com.ar"
+    ],
+    "phones": [
+      "+54  11 5570 1153",
+      "11 5570-1153"
+    ],
+    "title": "Cabañas murmullo de agua | cabaña mar de las pampas | Los Andes 39, Mar de las Pampas, Buenos Aires Province, Argentina",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.murmullodeagua.com.ar/",
+      "https://www.murmullodeagua.com.ar/promociones"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.murmullodeagua.com.ar/",
+          "tipo": "link",
+          "muestra": "https://web.whatsapp.com/send?phone=5491155701153"
+        },
+        {
+          "url": "https://www.murmullodeagua.com.ar/promociones",
+          "tipo": "texto",
+          "muestra": "Wapp 11 5570-1153"
+        }
+      ],
+      "precios": [
+        {
+          "url": "https://www.murmullodeagua.com.ar/promociones",
+          "muestra": "e agosto 3 noches 4 huéspedes $ 600.000 total. (5"
+        }
+      ],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 40,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: jQuery 1.x",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (8.0 MB, 0.9 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "altos-medanos",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Altos Médanos",
+  "web": "https://altosmedanos.com.ar/",
+  "email": "",
+  "telefono": "+54 9 11 7345-0866",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://altosmedanos.com.ar/",
+    "finalUrl": "https://altosmedanos.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "reservadirecto",
+    "bookingHints": [
+      "check-in"
+    ],
+    "bytes": 2664190,
+    "loadMs": 458,
+    "words": 768,
+    "images": 37,
+    "tablesLayout": 0,
+    "emails": [
+      "info@altosmedanos.com.ar",
+      "info@altosmedanos.com.ar."
+    ],
+    "phones": [
+      "+54 9 11 7345-0866",
+      "02255-45-3180",
+      "(02255) 45-3280"
+    ],
+    "title": "Altos Médanos - Cabañas en Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://altosmedanos.com.ar/",
+      "https://altosmedanos.com.ar/normas-de-reservas-y-cancelaciones",
+      "https://altosmedanos.com.ar/cabanas/2-ambientes-1-planta",
+      "https://altosmedanos.com.ar/cabanas/2-ambientes-2-plantas",
+      "https://altosmedanos.com.ar/cabanas/3-ambientes-1-planta",
+      "https://altosmedanos.com.ar/cabanas/3-ambientes-2-plantas",
+      "https://altosmedanos.com.ar/galeria",
+      "https://altosmedanos.com.ar/preguntas-frecuentes"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://altosmedanos.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491173450866"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://altosmedanos.com.ar/",
+          "muestra": "reservadirecto"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online"
+  ]
+}

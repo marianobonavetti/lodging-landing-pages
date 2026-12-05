@@ -1,0 +1,93 @@
+{
+  "slug": "punta-28",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Punta 28",
+  "web": "http://www.punta28.com.ar/",
+  "email": "",
+  "telefono": "+54 911 3876 0753",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "http://www.punta28.com.ar/",
+    "finalUrl": "https://www.punta28.com.ar/",
+    "https": true,
+    "mobileFriendly": false,
+    "copyrightYear": null,
+    "oldTech": [
+      "jQuery 1.x",
+      "Mobirise"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 13057904,
+    "loadMs": 5003,
+    "words": 339,
+    "images": 18,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "+54 911 3876 0753"
+    ],
+    "title": "INICIO",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.punta28.com.ar/",
+      "https://www.punta28.com.ar/index.php/unidades",
+      "https://www.punta28.com.ar/index.php/unidades/unidades-de-un-ambiente",
+      "https://www.punta28.com.ar/index.php/unidades/unidades-de-dos-ambientes",
+      "https://www.punta28.com.ar/index.php/unidades/unidades-de-tres-ambientes",
+      "https://www.punta28.com.ar/index.php/el-complejo",
+      "https://www.punta28.com.ar/index.php/amenities"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.punta28.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=5491138760753"
+        },
+        {
+          "url": "https://www.punta28.com.ar/",
+          "tipo": "texto",
+          "muestra": "WhatsApp +54 911 3876 0753"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.punta28.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    }
+  },
+  "puntaje": 30,
+  "prioridad": "C",
+  "problemas": [
+    "No se adapta al celular",
+    "Tecnología vieja: jQuery 1.x, Mobirise",
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (13.1 MB, 5.0 s)"
+  ],
+  "mejoras": [
+    "Diseño pensado primero para el teléfono",
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_celular",
+    "tecnologia_vieja",
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

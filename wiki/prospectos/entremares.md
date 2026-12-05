@@ -2,7 +2,7 @@
 titulo: Entremares
 tipo: prospecto
 fuentes: [raw/relevamiento/2026-12-03-las-gaviotas.md, raw/diagnosticos/2026-12-03-tanda-1.md, raw/prospectos/entremares/textos-web-2026-12-03.md]
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Entremares (Las Gaviotas)
 
@@ -50,3 +50,10 @@ Mejoras de la landing nueva: diseño para el teléfono primero, HTTPS, WhatsApp 
 
 Contacto: entremares@gesell.com.ar · 02477 15565869.
 Capturas: `data/auditoria/capturas/entremares-compu.jpg` y `entremares-celular.jpg`.
+
+## Re-auditoría (2026-12-05, portada + 4 secciones)
+**80/100 · Prioridad A · puesto 1 de 49.** Ya en curso (demo publicada, borrador creado).
+
+Corrige lo de arriba: **sí tiene WhatsApp y precios**, los dos en Promociones (`promociones.php`): "wapp +54 9 2477 565869" escrito sin link y "LOFT (monoambiente) 2/3 pax $240.000.- las 3 noches". No decir "no hay WhatsApp ni precios".
+
+Lo que vería el dueño: en el celular sale la página de compu achicada (se lee con zoom); Chrome dice "No seguro"; © 2011; el WhatsApp está escrito pero no se puede tocar; reservan por mail o WhatsApp, sin ver disponibilidad.

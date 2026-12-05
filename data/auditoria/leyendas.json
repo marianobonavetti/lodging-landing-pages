@@ -1,0 +1,80 @@
+{
+  "slug": "leyendas",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Leyendas",
+  "web": "https://www.leyendas.com.ar/",
+  "email": "info@leyendas.com.ar",
+  "telefono": "(02255) 47 9605",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.leyendas.com.ar/",
+    "finalUrl": "https://www.leyendas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [
+      "HTML de los 90/2000"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "todoalojamiento",
+    "bookingHints": [],
+    "bytes": 4708004,
+    "loadMs": 1853,
+    "words": 404,
+    "images": 10,
+    "tablesLayout": 0,
+    "emails": [
+      "info@leyendas.com.ar"
+    ],
+    "phones": [],
+    "title": "LEYENDAS - Cabañas y Aparts del Bosque, Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.leyendas.com.ar/",
+      "https://www.leyendas.com.ar/cabana-sol.html",
+      "https://www.leyendas.com.ar/cabana-medanos.html",
+      "https://www.leyendas.com.ar/cabana-fermina.html",
+      "https://www.leyendas.com.ar/servicios.html",
+      "https://www.leyendas.com.ar/complejo.html"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.leyendas.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491131830927?text=%C2%A1Hola%21+Quiero+hacer+"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.leyendas.com.ar/",
+          "muestra": "todoalojamiento"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: HTML de los 90/2000",
+    "No muestra tarifas en ninguna sección"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "con_reserva_online"
+  ]
+}

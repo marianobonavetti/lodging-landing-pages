@@ -1,0 +1,91 @@
+{
+  "slug": "posta-cangrejo",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Posta Cangrejo",
+  "web": "https://www.postacangrejoapart.com.ar/",
+  "email": "consultas@postacangrejoapart.com.ar",
+  "telefono": "+54 11 6931-3729",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.postacangrejoapart.com.ar/",
+    "finalUrl": "https://postacangrejoapart.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 2306979,
+    "loadMs": 867,
+    "words": 656,
+    "images": 20,
+    "tablesLayout": 0,
+    "emails": [
+      "consultas@postacangrejoapart.com.ar"
+    ],
+    "phones": [
+      "+54 11 6931-3729"
+    ],
+    "title": "Posta Cangrejo Apart — Departamentos en Las Gaviotas, Villa Gesell",
+    "error": null,
+    "paginasRevisadas": [
+      "https://postacangrejoapart.com.ar/",
+      "https://postacangrejoapart.com.ar/cotizar",
+      "https://postacangrejoapart.com.ar/unidades/terrazas",
+      "https://postacangrejoapart.com.ar/unidades/mirador",
+      "https://postacangrejoapart.com.ar/unidades/sosiego",
+      "https://postacangrejoapart.com.ar/unidades/remanso",
+      "https://postacangrejoapart.com.ar/unidades/medano",
+      "https://postacangrejoapart.com.ar/unidades/arena"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://postacangrejoapart.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491169313729?text=Hola%2C%20quiero%20consulta"
+        },
+        {
+          "url": "https://postacangrejoapart.com.ar/",
+          "tipo": "texto",
+          "muestra": "WhatsApp +54 11 6931-3729"
+        }
+      ],
+      "precios": [
+        {
+          "url": "https://postacangrejoapart.com.ar/",
+          "muestra": "f. 3 noches, desde 2 personas $ 392.000 4 persona"
+        },
+        {
+          "url": "https://postacangrejoapart.com.ar/unidades/terrazas",
+          "muestra": "parrilla Hogar a leña Desde $ 120.000 por noche"
+        },
+        {
+          "url": "https://postacangrejoapart.com.ar/unidades/mirador",
+          "muestra": "parrilla Hogar a leña Desde $ 105.000 por noche"
+        }
+      ],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 20,
+  "prioridad": "C",
+  "problemas": [
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
+  ],
+  "mejoras": [
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
+  ],
+  "reglas": [
+    "sin_reserva"
+  ]
+}

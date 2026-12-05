@@ -1,0 +1,92 @@
+{
+  "slug": "arrullos-del-mar",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Arrullos del Mar",
+  "web": "https://www.arrullosdelmar.com.ar/",
+  "email": "info@arrullosdelmar.com.ar",
+  "telefono": "",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.arrullosdelmar.com.ar/",
+    "finalUrl": "https://arrullosdelmar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 7551863,
+    "loadMs": 6742,
+    "words": 82,
+    "images": 8,
+    "tablesLayout": 0,
+    "emails": [
+      "info@arrullosdelmar.com.ar"
+    ],
+    "phones": [
+      "(02255) 456264",
+      "+541126686692"
+    ],
+    "title": "Arrullos del Mar - Apart & Spa",
+    "error": null,
+    "paginasRevisadas": [
+      "https://arrullosdelmar.com.ar/",
+      "https://arrullosdelmar.com.ar/contacto/",
+      "https://arrullosdelmar.com.ar/servicios/",
+      "https://arrullosdelmar.com.ar/apartamentos/",
+      "https://arrullosdelmar.com.ar/sello-de-calidad-sanitaria/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://arrullosdelmar.com.ar/contacto/",
+          "tipo": "texto",
+          "muestra": "WhatsApp: +541126686692"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    },
+    "videos": [],
+    "mapas": [
+      "https://maps.google.com/maps?q=Apart%20%26%20Spa%20Arrullos%20del%20Mar&t=m&z=17&output=embed&iwloc=near",
+      "https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1sApart+%26+Spa+Arrullos+del+Mar!5e0!6i17"
+    ],
+    "ubicacion": {
+      "busqueda": "Apart & Spa Arrullos del Mar",
+      "url": "https://maps.google.com/maps?q=Apart%20%26%20Spa%20Arrullos%20del%20Mar&t=m&z=17&output=embed&iwloc=near"
+    }
+  },
+  "puntaje": 45,
+  "prioridad": "C",
+  "problemas": [
+    "El WhatsApp está escrito pero no se puede tocar para abrir el chat",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (7.6 MB, 6.7 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "whatsapp_sin_boton",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

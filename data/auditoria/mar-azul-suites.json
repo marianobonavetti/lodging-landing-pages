@@ -1,0 +1,78 @@
+{
+  "slug": "mar-azul-suites",
+  "localidad": "Mar Azul",
+  "alojamiento": "Mar Azul Suites",
+  "web": "https://marazulsuites.com/",
+  "email": "info@marazulsuites.com",
+  "telefono": "+54 9 2255 403056",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://marazulsuites.com/",
+    "finalUrl": "https://marazulsuites.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "reservadirecto",
+    "bookingHints": [
+      "check-in"
+    ],
+    "bytes": 10077722,
+    "loadMs": 5913,
+    "words": 911,
+    "images": 104,
+    "tablesLayout": 0,
+    "emails": [
+      "info@marazulsuites.com"
+    ],
+    "phones": [
+      "+5492255403056"
+    ],
+    "title": "HOTEL MAR AZUL - Mar azul apart boutique",
+    "error": null,
+    "paginasRevisadas": [
+      "https://marazulsuites.com/",
+      "https://marazulsuites.com/servicios/",
+      "https://marazulsuites.com/1suite/",
+      "https://marazulsuites.com/espacios2/",
+      "https://marazulsuites.com/nuestro-refugio-en-la-patagonia/"
+    ],
+    "evidencia": {
+      "whatsapp": [],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://marazulsuites.com/",
+          "muestra": "reservadirecto"
+        }
+      ]
+    }
+  },
+  "puntaje": 10,
+  "prioridad": "C",
+  "problemas": [
+    "No tiene WhatsApp en ninguna sección",
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (10.1 MB, 5.9 s)"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_whatsapp",
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

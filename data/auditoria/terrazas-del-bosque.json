@@ -1,0 +1,100 @@
+{
+  "slug": "terrazas-del-bosque",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Terrazas del Bosque",
+  "web": "https://www.terrazasdelbosque.com/",
+  "email": "consultas@terrazasdelbosque.com.ar",
+  "telefono": "02255 47-2947",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.terrazasdelbosque.com/",
+    "finalUrl": "https://terrazasdelbosque.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "HTML de los 90/2000"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [
+      "consultar disponibilidad",
+      "reservar ahora",
+      "check-in"
+    ],
+    "bytes": 6950259,
+    "loadMs": 4389,
+    "words": 155,
+    "images": 5,
+    "tablesLayout": 0,
+    "emails": [
+      "consultas@terrazasdelbosque.com.ar"
+    ],
+    "phones": [
+      "+54 9 11 5641 0907",
+      "02255 47-2947",
+      "+54 9 1156410907",
+      "02255 47 2947"
+    ],
+    "title": "terrazas del bosque – Departamentos en Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://terrazasdelbosque.com/",
+      "https://terrazasdelbosque.com/contacto/",
+      "https://terrazasdelbosque.com/servicios/",
+      "https://terrazasdelbosque.com/mar/",
+      "https://terrazasdelbosque.com/acacia/",
+      "https://terrazasdelbosque.com/moro/",
+      "https://terrazasdelbosque.com/cedro/",
+      "https://terrazasdelbosque.com/pinar/",
+      "https://terrazasdelbosque.com/real/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://terrazasdelbosque.com/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491156410907"
+        },
+        {
+          "url": "https://terrazasdelbosque.com/",
+          "tipo": "texto",
+          "muestra": "WhatsApp: +54 9 1156410907"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 50,
+  "prioridad": "B",
+  "problemas": [
+    "Tecnología vieja: HTML de los 90/2000",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (7.0 MB, 4.4 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

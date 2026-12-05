@@ -1,0 +1,91 @@
+{
+  "slug": "poetas-del-bosque",
+  "localidad": "Mar Azul",
+  "alojamiento": "Poetas del Bosque",
+  "web": "https://poetasdelbosque.com.ar/",
+  "email": "poetasdelbosque@gmail.com",
+  "telefono": "11 6410 0812",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://poetasdelbosque.com.ar/",
+    "finalUrl": "https://poetasdelbosque.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [
+      "check-in"
+    ],
+    "bytes": 15823238,
+    "loadMs": 4053,
+    "words": 1523,
+    "images": 86,
+    "tablesLayout": 0,
+    "emails": [
+      "poetasdelbosque@gmail.com"
+    ],
+    "phones": [
+      "1918-1980",
+      "1648-1695",
+      "1892-1938",
+      "1898-1936",
+      "1875-1939",
+      "1904-1973"
+    ],
+    "title": "Poetas del Bosque :: Mar Azul",
+    "error": null,
+    "paginasRevisadas": [
+      "https://poetasdelbosque.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://poetasdelbosque.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=5491164100812&text=Hola,"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    },
+    "videos": [],
+    "mapas": [
+      "http://www.openstreetmap.org/copyright"
+    ],
+    "ubicacion": {
+      "url": "http://www.openstreetmap.org/copyright"
+    }
+  },
+  "puntaje": 45,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: jQuery 1.x",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (15.8 MB, 4.1 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

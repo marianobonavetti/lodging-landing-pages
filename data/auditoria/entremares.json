@@ -1,0 +1,103 @@
+{
+  "slug": "entremares",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Entremares",
+  "web": "http://www.entremares.com.ar",
+  "email": "entremares@gesell.com.ar",
+  "telefono": "02477 15565869",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "http://www.entremares.com.ar",
+    "finalUrl": "http://www.entremares.com.ar/",
+    "https": false,
+    "mobileFriendly": false,
+    "copyrightYear": 2011,
+    "oldTech": [
+      "maquetado con tablas",
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": false,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 1649031,
+    "loadMs": 3368,
+    "words": 163,
+    "images": 17,
+    "tablesLayout": 3,
+    "emails": [
+      "entremares@gesell.com.ar",
+      "entremareslg@gmail.com"
+    ],
+    "phones": [
+      "02477 15565869",
+      "+54 9 2477 565869"
+    ],
+    "title": "ENTREMARES / CABAï¿½AS Y LOFTS",
+    "error": null,
+    "paginasRevisadas": [
+      "http://www.entremares.com.ar/",
+      "http://www.entremares.com.ar/promociones.php",
+      "http://www.entremares.com.ar/contactenos.htm",
+      "http://www.entremares.com.ar/servicios.htm",
+      "http://www.entremares.com.ar/ubicacion.htm"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "http://www.entremares.com.ar/promociones.php",
+          "tipo": "texto",
+          "muestra": "wapp +54 9 2477 565869"
+        }
+      ],
+      "precios": [
+        {
+          "url": "http://www.entremares.com.ar/promociones.php",
+          "muestra": "s LOFT (monoambiente) 2/3 pax $240.000.- las 3 n"
+        }
+      ],
+      "preciosImagen": [
+        {
+          "url": "http://www.entremares.com.ar/",
+          "muestra": "http://www.entremares.com.ar/imagenes/botonera/promociones.g"
+        }
+      ],
+      "reserva": []
+    }
+  },
+  "puntaje": 80,
+  "prioridad": "A",
+  "problemas": [
+    "No se adapta al celular",
+    "Sin HTTPS (el navegador la marca \"No segura\")",
+    "Copyright © 2011: se ve abandonada",
+    "Tecnología vieja: maquetado con tablas, jQuery 1.x",
+    "El WhatsApp está escrito pero no se puede tocar para abrir el chat",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Diseño pensado primero para el teléfono",
+    "HTTPS incluido",
+    "Contenido y fechas al día",
+    "Página liviana y actual, sin dependencias",
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_celular",
+    "sin_https",
+    "copyright_viejo",
+    "tecnologia_vieja",
+    "whatsapp_sin_boton",
+    "sin_reserva",
+    "poco_contenido"
+  ]
+}

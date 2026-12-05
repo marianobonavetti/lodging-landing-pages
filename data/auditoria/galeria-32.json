@@ -1,0 +1,78 @@
+{
+  "slug": "galeria-32",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Galería 32",
+  "web": "http://www.galeria32.com.ar/",
+  "email": "",
+  "telefono": "(11) 6397 6167",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "http://www.galeria32.com.ar/",
+    "finalUrl": "https://www.galeria32.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 4539477,
+    "loadMs": 1694,
+    "words": 236,
+    "images": 6,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "(11) 6397 6167",
+      "(2255) 41 6949",
+      "2267452124",
+      "5491163976167"
+    ],
+    "title": "Galería 32 - Casas - Las Gaviotas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.galeria32.com.ar/",
+      "https://www.galeria32.com.ar/contacto",
+      "https://www.galeria32.com.ar/servicios",
+      "https://www.galeria32.com.ar/2ambientes",
+      "https://www.galeria32.com.ar/3ambientes",
+      "https://www.galeria32.com.ar/galeria"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.galeria32.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491163976167?text=Mensaje%20desde%20https://w"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 30,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "poco_contenido"
+  ]
+}

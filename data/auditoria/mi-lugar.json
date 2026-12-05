@@ -1,0 +1,83 @@
+{
+  "slug": "mi-lugar",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Mi Lugar",
+  "web": "https://cabaniasmilugar.com.ar",
+  "email": "milugar.lasgaviotas@gmail.com",
+  "telefono": "+54 9 11 3156-4350",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://cabaniasmilugar.com.ar",
+    "finalUrl": "https://cabaniasmilugar.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 48925540,
+    "loadMs": 3702,
+    "words": 4120,
+    "images": 3,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "22-10-2020",
+      "20261204",
+      "5473283965",
+      "1796479938",
+      "39276293",
+      "42975008"
+    ],
+    "title": "Cabañas Mi lugar | Descubrí Mi lugar y hacelo tuyo",
+    "error": null,
+    "paginasRevisadas": [
+      "https://cabaniasmilugar.com.ar/",
+      "https://cabaniasmilugar.com.ar/contacto/",
+      "https://cabaniasmilugar.com.ar/sol-y-luna/",
+      "https://cabaniasmilugar.com.ar/brisa-y-rocio/",
+      "https://cabaniasmilugar.com.ar/estrella/",
+      "https://cabaniasmilugar.com.ar/amatista/",
+      "https://cabaniasmilugar.com.ar/zafiro/",
+      "https://cabaniasmilugar.com.ar/rubi/",
+      "https://cabaniasmilugar.com.ar/esmeralda/"
+    ],
+    "evidencia": {
+      "whatsapp": [],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 50,
+  "prioridad": "B",
+  "problemas": [
+    "No tiene WhatsApp en ninguna sección",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (48.9 MB, 3.7 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

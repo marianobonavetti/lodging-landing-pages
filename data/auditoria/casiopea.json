@@ -1,0 +1,92 @@
+{
+  "slug": "casiopea",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Casiopea",
+  "web": "https://casiopeamdpampas.com/",
+  "email": "reservas@casiopeamdpampas.com",
+  "telefono": "02255-478577",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://casiopeamdpampas.com/",
+    "finalUrl": "https://casiopeamdpampas.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "wubook",
+    "bookingHints": [
+      "consultar disponibilidad",
+      "check-in",
+      "reservar ahora"
+    ],
+    "bytes": 3902918,
+    "loadMs": 1746,
+    "words": 670,
+    "images": 2,
+    "tablesLayout": 0,
+    "emails": [
+      "reservas@casiopeamdpampas.com",
+      "info@casiopeamdpampas.com"
+    ],
+    "phones": [
+      "5492255604840",
+      "5492255508641",
+      "02255-478577",
+      "02255-462289",
+      "+54 9 2255 508641",
+      "+54 9 2255 60-4840"
+    ],
+    "title": "Casiopea Apart Hotel & Spa en Mar de las Pampas | Alojamiento en el bosque",
+    "error": null,
+    "paginasRevisadas": [
+      "https://casiopeamdpampas.com/",
+      "https://casiopeamdpampas.com/servicios.php",
+      "https://casiopeamdpampas.com/aparts.php",
+      "https://casiopeamdpampas.com/spa.php",
+      "https://casiopeamdpampas.com/espacios.php",
+      "https://casiopeamdpampas.com/terrazas.php",
+      "https://casiopeamdpampas.com/preguntas.php",
+      "https://casiopeamdpampas.com/sustentabilidad.php"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://casiopeamdpampas.com/",
+          "tipo": "link",
+          "muestra": "https://wa.link/s9mxw5"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://casiopeamdpampas.com/",
+          "muestra": "wubook"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online",
+    "poco_contenido"
+  ]
+}

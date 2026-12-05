@@ -1,0 +1,79 @@
+{
+  "slug": "alborada",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Alborada",
+  "web": "https://apartalborada.com.ar/",
+  "email": "reservas.apartalborada@gmail.com",
+  "telefono": "(011) 4005 5188",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://apartalborada.com.ar/",
+    "finalUrl": "https://apartalborada.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 9168652,
+    "loadMs": 6454,
+    "words": 734,
+    "images": 16,
+    "tablesLayout": 0,
+    "emails": [
+      "Reservas.apartalborada@gmail.com",
+      "reservas.apartalborada@gmail.com"
+    ],
+    "phones": [
+      "+54 9 11 5813-6153",
+      "(011) 4005 5188"
+    ],
+    "title": "Home - Apart Alborada",
+    "error": null,
+    "paginasRevisadas": [
+      "https://apartalborada.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://apartalborada.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5491158136153"
+        },
+        {
+          "url": "https://apartalborada.com.ar/",
+          "tipo": "texto",
+          "muestra": "Whatsapp (011) 4005 5188"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 35,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (9.2 MB, 6.5 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

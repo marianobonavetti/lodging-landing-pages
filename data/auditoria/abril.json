@@ -1,0 +1,81 @@
+{
+  "slug": "abril",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Abril",
+  "web": "https://abrilmardelaspampas.com.ar/",
+  "email": "info@abrilmardelaspampas.com.ar",
+  "telefono": "+54 9 11 3954 2731",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://abrilmardelaspampas.com.ar/",
+    "finalUrl": "https://abrilmardelaspampas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "Mobirise"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 32184265,
+    "loadMs": 6099,
+    "words": 85,
+    "images": 92,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [],
+    "title": "ABRIL MAS DE LAS PAMPAS",
+    "error": null,
+    "paginasRevisadas": [
+      "https://abrilmardelaspampas.com.ar/",
+      "https://abrilmardelaspampas.com.ar/cabanas-dos-ambientes.html",
+      "https://abrilmardelaspampas.com.ar/cabanas-tres-ambientes.html"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://abrilmardelaspampas.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send/?phone=5491139542731&text&app_"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://abrilmardelaspampas.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    }
+  },
+  "puntaje": 15,
+  "prioridad": "C",
+  "problemas": [
+    "Tecnología vieja: Mobirise",
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (32.2 MB, 6.1 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

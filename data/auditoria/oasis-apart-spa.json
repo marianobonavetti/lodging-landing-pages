@@ -1,0 +1,87 @@
+{
+  "slug": "oasis-apart-spa",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Oasis Apart Spa",
+  "web": "https://www.apartoasis.com.ar/site/",
+  "email": "info@apartoasis.com.ar",
+  "telefono": "011 5263-0346",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.apartoasis.com.ar/site/",
+    "finalUrl": "https://www.apartoasis.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 1038050,
+    "loadMs": 389,
+    "words": 638,
+    "images": 27,
+    "tablesLayout": 0,
+    "emails": [
+      "info@apartoasis.com.ar"
+    ],
+    "phones": [],
+    "title": "Oasis Apart Spa | Pileta climatizada y spa a 100 m del mar en Las Gaviotas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.apartoasis.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.apartoasis.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5492255628729?text=Hola%20Oasis!%20Quiero%20co"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.apartoasis.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    },
+    "videos": [
+      {
+        "url": "<video> en la página",
+        "en": "https://www.apartoasis.com.ar/"
+      }
+    ],
+    "mapas": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.2820822373005!2d-57.025513!3d-37.33583000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b5c33b1a59737%3A0xa73fd2f296a8a31e!2sOasis+Apart-Spa!5e0!3m2!1ses-419!2sar!4v1556047385683!5m2!1ses-419!2sar",
+      "https://www.google.com/maps/search/?api=1&query=Oasis+Apart+Spa+Las+Gaviotas",
+      "https://www.google.com/maps/dir/?api=1&destination=-37.33583,-57.025513"
+    ],
+    "ubicacion": {
+      "lat": -37.33583,
+      "lng": -57.025513,
+      "url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3172.2820822373005!2d-57.025513!3d-37.33583000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959b5c33b1a59737%3A0xa73fd2f296a8a31e!2sOasis+Apart-Spa!5e0!3m2!1ses-419!2sar!4v1556047385683!5m2!1ses-419!2sar",
+      "lugar": "Oasis Apart-Spa"
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online"
+  ]
+}

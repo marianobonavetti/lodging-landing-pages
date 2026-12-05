@@ -1,0 +1,82 @@
+{
+  "slug": "colina-blanca",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Colina Blanca",
+  "web": "https://www.colinablanca.com.ar/",
+  "email": "info@colinablanca.com.ar",
+  "telefono": "(011) 5263-3986",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.colinablanca.com.ar/",
+    "finalUrl": "https://www.colinablanca.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 5150302,
+    "loadMs": 959,
+    "words": 97,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "INFO@COLINABLANCA.COM.AR",
+      "info@colinablanca.com.ar"
+    ],
+    "phones": [
+      "(011) 5263-3986"
+    ],
+    "title": "Colina Blanca - Apart Hotel - Mar De Las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.colinablanca.com.ar/",
+      "https://www.colinablanca.com.ar/contacto.php",
+      "https://www.colinablanca.com.ar/aparts.php",
+      "https://www.colinablanca.com.ar/fotos.php"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.colinablanca.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=542255435595&text=Mensaj"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.colinablanca.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    }
+  },
+  "puntaje": 5,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (5.2 MB, 1.0 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

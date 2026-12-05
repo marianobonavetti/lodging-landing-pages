@@ -1,0 +1,92 @@
+{
+  "slug": "365-playa",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "365 Playa",
+  "web": "https://www.365playa.com.ar/",
+  "email": "info@365playa.com.ar",
+  "telefono": "+54 911 5923-1008",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.365playa.com.ar/",
+    "finalUrl": "https://www.365playa.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": true,
+    "bookingEngine": true,
+    "bookingVia": "todoalojamiento",
+    "bookingHints": [
+      "check-in"
+    ],
+    "bytes": 18165160,
+    "loadMs": 3474,
+    "words": 590,
+    "images": 136,
+    "tablesLayout": 0,
+    "emails": [
+      "info@365playa.com.ar"
+    ],
+    "phones": [
+      "+54 911 5923-1008"
+    ],
+    "title": "Home - 365 Playa",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.365playa.com.ar/",
+      "https://www.365playa.com.ar/promociones/",
+      "https://www.365playa.com.ar/contacto/",
+      "https://www.365playa.com.ar/contacto/",
+      "https://www.365playa.com.ar/servicios/",
+      "https://www.365playa.com.ar/servicios/",
+      "https://www.365playa.com.ar/suites/",
+      "https://www.365playa.com.ar/galeria/",
+      "https://www.365playa.com.ar/que-hacer-en-las-gaviotas/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.365playa.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/+5491159231008"
+        },
+        {
+          "url": "https://www.365playa.com.ar/contacto/",
+          "tipo": "texto",
+          "muestra": "Whatsapp +54 911 5923-1008"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [
+        {
+          "url": "https://www.365playa.com.ar/promociones/",
+          "muestra": "https://www.365playa.com.ar/wp-content/uploads/2025/10/promo"
+        }
+      ],
+      "reserva": [
+        {
+          "url": "https://www.365playa.com.ar/",
+          "muestra": "todoalojamiento"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "Pesada o lenta (18.2 MB, 3.5 s)"
+  ],
+  "mejoras": [
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

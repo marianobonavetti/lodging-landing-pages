@@ -1,0 +1,82 @@
+{
+  "slug": "abuelo-berto",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Abuelo Berto",
+  "web": "https://www.abueloberto.com.ar/",
+  "email": "reservasabueloberto@gmail.com",
+  "telefono": "(2255) 475970",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.abueloberto.com.ar/",
+    "finalUrl": "https://abueloberto.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "WordPress desactualizado"
+    ],
+    "visibleErrors": [
+      "tiene \"noindex\": no aparece en Google"
+    ],
+    "whatsapp": false,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 28363301,
+    "loadMs": 7350,
+    "words": 598,
+    "images": 225,
+    "tablesLayout": 0,
+    "emails": [
+      "reservasabueloberto@gmail.com"
+    ],
+    "phones": [
+      "2255) 475970",
+      "221) 459-6239",
+      "221) 459-6220"
+    ],
+    "title": "ABUELO BERTO",
+    "error": null,
+    "paginasRevisadas": [
+      "https://abueloberto.com.ar/",
+      "https://abueloberto.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 70,
+  "prioridad": "A",
+  "problemas": [
+    "Tecnología vieja: WordPress desactualizado",
+    "Errores visibles: tiene \"noindex\": no aparece en Google",
+    "No tiene WhatsApp en ninguna sección",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (28.4 MB, 7.3 s)"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Textos revisados, sin errores",
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "errores_visibles",
+    "sin_whatsapp",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

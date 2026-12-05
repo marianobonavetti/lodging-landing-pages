@@ -1,0 +1,88 @@
+{
+  "slug": "alamos-hosteria",
+  "localidad": "Mar Azul",
+  "alojamiento": "Álamos Hostería",
+  "web": "https://www.alamoshosteria.com.ar/",
+  "email": "alamoshosteria@yahoo.com.ar",
+  "telefono": "02255-479630",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.alamoshosteria.com.ar/",
+    "finalUrl": "https://alamoshosteria.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2026,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "motordereservas",
+    "bookingHints": [],
+    "bytes": 8639529,
+    "loadMs": 6668,
+    "words": 497,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "alamoshosteria@yahoo.com.ar"
+    ],
+    "phones": [
+      "02255-479630",
+      "+54 2255531164",
+      "54 02255-531164",
+      "2255-531164"
+    ],
+    "title": "Bienvenidos a Alamos Hostería – Bienvenidos a Alamos Hostería",
+    "error": null,
+    "paginasRevisadas": [
+      "https://alamoshosteria.com.ar/",
+      "https://alamoshosteria.com.ar/contacto/",
+      "https://alamoshosteria.com.ar/habitaciones-y-departamentos/",
+      "https://alamoshosteria.com.ar/servicios/",
+      "https://alamoshosteria.com.ar/cafeteria-el-viejo-lasker/",
+      "https://alamoshosteria.com.ar/preguntas-frecuentes/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://alamoshosteria.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send/?phone=5492255531164"
+        },
+        {
+          "url": "https://alamoshosteria.com.ar/",
+          "tipo": "texto",
+          "muestra": "WhatsApp +54 2255531164"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://alamoshosteria.com.ar/",
+          "muestra": "motordereservas"
+        }
+      ]
+    }
+  },
+  "puntaje": 0,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "Pesada o lenta (8.6 MB, 6.7 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

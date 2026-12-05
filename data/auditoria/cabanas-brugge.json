@@ -1,0 +1,94 @@
+{
+  "slug": "cabanas-brugge",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Cabañas Brugge",
+  "web": "https://www.cabanasbrugge.com/",
+  "email": "info@cabanasbrugge.com",
+  "telefono": "(02255) 45-5685",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.cabanasbrugge.com/",
+    "finalUrl": "https://www.cabanasbrugge.com/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [
+      "reservar ahora",
+      "consultar disponibilidad"
+    ],
+    "bytes": 5300373,
+    "loadMs": 485,
+    "words": 192,
+    "images": 6,
+    "tablesLayout": 0,
+    "emails": [
+      "cabanasbrugge@gmail.com",
+      "asbrugge@gmail.com",
+      "info@cabanasbrugge.com"
+    ],
+    "phones": [
+      "(02255) 45-5685",
+      "54 9 22 5552-9251"
+    ],
+    "title": "Cabañas Brugge | Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.cabanasbrugge.com/",
+      "https://www.cabanasbrugge.com/tarifas-y-promociones",
+      "https://www.cabanasbrugge.com/contact-us",
+      "https://www.cabanasbrugge.com/cabaa-1",
+      "https://www.cabanasbrugge.com/caba-a-2",
+      "https://www.cabanasbrugge.com/grid-c1wb8",
+      "https://www.cabanasbrugge.com/cabaa-4",
+      "https://www.cabanasbrugge.com/grid-chr1",
+      "https://www.cabanasbrugge.com/cabanasbrugge"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.cabanasbrugge.com/",
+          "tipo": "link",
+          "muestra": "https://wa.me/542255529251"
+        },
+        {
+          "url": "https://www.cabanasbrugge.com/tarifas-y-promociones",
+          "tipo": "texto",
+          "muestra": "Whatsapp (54 9 22 5552-9251"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 40,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (5.3 MB, 0.5 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

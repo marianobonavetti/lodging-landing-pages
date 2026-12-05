@@ -1,0 +1,96 @@
+{
+  "slug": "puerto-de-palos",
+  "localidad": "Mar Azul",
+  "alojamiento": "Puerto de Palos",
+  "web": "https://puertodepalosmarazul.info/",
+  "email": "puertodepalosmarazul@hotmail.com",
+  "telefono": "+54 341 215-3491",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://puertodepalosmarazul.info/",
+    "finalUrl": "https://www.puertodepalosmarazul.info/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": false,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 6995367,
+    "loadMs": 1407,
+    "words": 167,
+    "images": 5,
+    "tablesLayout": 0,
+    "emails": [
+      "puertodepalosmarazul@hotmail.com"
+    ],
+    "phones": [
+      "+5493412153491",
+      "+54 3412153491",
+      "0341 152153491",
+      "3412153491"
+    ],
+    "title": "Cabañas | Puerto de Palos alojamiento en Mar Azul cerca de la playa en el bosque con desayuno limpieza ropa blanca carpa en el balneario",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.puertodepalosmarazul.info/",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-102/caba%C3%B1as",
+      "https://www.puertodepalosmarazul.info/contacto",
+      "https://www.puertodepalosmarazul.info/viajesbaratos",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-101",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-102",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-103",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-104",
+      "https://www.puertodepalosmarazul.info/caba%C3%B1a-105"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.puertodepalosmarazul.info/contacto",
+          "tipo": "texto",
+          "muestra": "Whatsapp: 3412153491"
+        }
+      ],
+      "precios": [
+        {
+          "url": "https://www.puertodepalosmarazul.info/caba%C3%B1a-102/caba%C3%B1as",
+          "muestra": "L 26/12 TARIFAS 2 PERSONAS: $180.000 3 PERSON"
+        }
+      ],
+      "preciosImagen": [
+        {
+          "url": "https://www.puertodepalosmarazul.info/viajesbaratos",
+          "muestra": "Promociones de viajes en Mar Azul. Alquiler de Cabañas con s"
+        }
+      ],
+      "reserva": []
+    }
+  },
+  "puntaje": 40,
+  "prioridad": "C",
+  "problemas": [
+    "El WhatsApp está escrito pero no se puede tocar para abrir el chat",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (7.0 MB, 1.4 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "whatsapp_sin_boton",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

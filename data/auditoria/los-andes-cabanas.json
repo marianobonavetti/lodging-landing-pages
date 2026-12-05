@@ -1,0 +1,77 @@
+{
+  "slug": "los-andes-cabanas",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Los Andes Cabañas",
+  "web": "https://www.losandescabanas.com.ar/",
+  "email": "informes@losandescabanas.com.ar",
+  "telefono": "11 6877-4995",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.losandescabanas.com.ar/",
+    "finalUrl": "https://losandescabanas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "vikbooking",
+    "bookingHints": [],
+    "bytes": 13309137,
+    "loadMs": 7303,
+    "words": 728,
+    "images": 51,
+    "tablesLayout": 0,
+    "emails": [
+      "informes@losandescabanas.com.ar"
+    ],
+    "phones": [
+      "11 6877-4995"
+    ],
+    "title": "Home - Cabañas Los Andes Cabañas Los Andes / Alquiler en Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://losandescabanas.com.ar/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://losandescabanas.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send/?phone=5491168774995"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://losandescabanas.com.ar/",
+          "muestra": "vikbooking"
+        }
+      ]
+    }
+  },
+  "puntaje": 35,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (13.3 MB, 7.3 s)"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta"
+  ]
+}

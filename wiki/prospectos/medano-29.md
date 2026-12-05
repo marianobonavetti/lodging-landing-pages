@@ -2,7 +2,7 @@
 titulo: Médano 29
 tipo: prospecto
 fuentes: [raw/diagnosticos/2026-12-03-tanda-1.md, raw/relevamiento/2026-12-03-las-gaviotas.md]
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 # Médano 29 (Las Gaviotas)
 
@@ -40,3 +40,17 @@ Mejoras: diseño para el teléfono, HTTPS, unidades y servicios explicados, tari
 
 Contacto: info@medano29.com.ar · WhatsApp en la web · Calle 29 nº 560 entre Punta del Indio y Viña del Mar.
 Capturas nuevas: `data/auditoria/capturas/medano-29-compu.jpg` y `medano-29-celular.jpg`.
+
+## Re-auditoría (2026-12-05, portada + 2 secciones)
+**70/100 · Prioridad A · puesto 3 de 49.**
+
+Lo que vería el dueño:
+- "En el celular se ve chiquito": la versión aparte (index-mov.html) entra en la pantalla pero con letra muy chica.
+- "Chrome dice 'No seguro'."
+- "Casi no hay texto": 55 palabras en la portada.
+- "No figuran precios": ni en la portada ni en Servicios ni en Ubicación.
+- Se reserva solo por WhatsApp o mail, sin ver disponibilidad.
+
+A favor (no decir que falta): **WhatsApp con link** en la portada (api.whatsapp.com, +54 9 11 4064-2745), mail y un video del frente.
+
+Contacto: info@medano29.com.ar · WhatsApp +54 9 11 4064-2745 · Calle 29 nº 560 entre Punta del Indio y Viña del Mar.

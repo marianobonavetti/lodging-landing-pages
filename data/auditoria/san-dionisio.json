@@ -1,0 +1,78 @@
+{
+  "slug": "san-dionisio",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "San Dionisio",
+  "web": "https://www.sandionisioweb.com.ar/",
+  "email": "",
+  "telefono": "(02255) 458952",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.sandionisioweb.com.ar/",
+    "finalUrl": "https://sandionisioweb.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 7196375,
+    "loadMs": 8436,
+    "words": 168,
+    "images": 9,
+    "tablesLayout": 0,
+    "emails": [],
+    "phones": [
+      "(02255) 458952"
+    ],
+    "title": "Cabañas San Dionisio – Cabañas en Mar de las Pampas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://sandionisioweb.com.ar/",
+      "https://sandionisioweb.com.ar/contacto/",
+      "https://sandionisioweb.com.ar/cabana/",
+      "https://sandionisioweb.com.ar/cabana",
+      "https://sandionisioweb.com.ar/servicios/",
+      "https://sandionisioweb.com.ar/b68104e2b635e14c/"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://sandionisioweb.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=5491130643583"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 40,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (7.2 MB, 8.4 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

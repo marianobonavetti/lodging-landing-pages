@@ -1,0 +1,88 @@
+{
+  "slug": "viva-zapata",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Viva Zapata",
+  "web": "https://www.complejovivazapata.com.ar/",
+  "email": "info@complejovivazapata.com.ar",
+  "telefono": "+54 9 2255 625975",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.complejovivazapata.com.ar/",
+    "finalUrl": "https://www.complejovivazapata.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [
+      "WebSite X5 (builder de escritorio)"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 20165486,
+    "loadMs": 4682,
+    "words": 96,
+    "images": 13,
+    "tablesLayout": 0,
+    "emails": [
+      "info@complejovivazapata.com.ar"
+    ],
+    "phones": [
+      "+54 9 2255 625975",
+      "(02255) 466495"
+    ],
+    "title": "Complejo Viva Zapata - Mar de las Pampas - Argentina",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.complejovivazapata.com.ar/",
+      "https://www.complejovivazapata.com.ar/cabanas.html",
+      "https://www.complejovivazapata.com.ar/servicios.html",
+      "https://www.complejovivazapata.com.ar/checkin.html",
+      "https://www.complejovivazapata.com.ar/checkin2.html",
+      "https://www.complejovivazapata.com.ar/check-in-ok.html",
+      "https://www.complejovivazapata.com.ar/spa.html",
+      "https://www.complejovivazapata.com.ar/instalaciones.html"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.complejovivazapata.com.ar/",
+          "tipo": "link",
+          "muestra": "https://wa.me/5492255625975?text=Hola%20%F0%9F%91%8B%20vengo"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 50,
+  "prioridad": "B",
+  "problemas": [
+    "Tecnología vieja: WebSite X5 (builder de escritorio)",
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (20.2 MB, 4.7 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Página liviana y actual, sin dependencias",
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "tecnologia_vieja",
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

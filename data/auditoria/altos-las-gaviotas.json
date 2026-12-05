@@ -1,0 +1,84 @@
+{
+  "slug": "altos-las-gaviotas",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Altos las Gaviotas",
+  "web": "https://www.altoslasgaviotas.com.ar/",
+  "email": "info@altoslasgaviotas.com.ar",
+  "telefono": "+54 9 11 6579-3000",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.altoslasgaviotas.com.ar/",
+    "finalUrl": "https://altoslasgaviotas.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": null,
+    "oldTech": [],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": false,
+    "preciosEnImagen": false,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 4966858,
+    "loadMs": 4249,
+    "words": 85,
+    "images": 7,
+    "tablesLayout": 0,
+    "emails": [
+      "info@altoslasgaviotas.com.ar"
+    ],
+    "phones": [
+      "+54 9 11 6579-3000"
+    ],
+    "title": "Home - Altos Las Gaviotas",
+    "error": null,
+    "paginasRevisadas": [
+      "https://altoslasgaviotas.com.ar/",
+      "https://altoslasgaviotas.com.ar/contacto/",
+      "https://altoslasgaviotas.com.ar/servicios/",
+      "https://altoslasgaviotas.com.ar/apartamentos/",
+      "https://altoslasgaviotas.com.ar/imunify-bot-check"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://altoslasgaviotas.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send?phone=5491165793000&text=Hola!"
+        },
+        {
+          "url": "https://altoslasgaviotas.com.ar/",
+          "tipo": "texto",
+          "muestra": "Whatsapp +54 9 11 6579-3000"
+        }
+      ],
+      "precios": [],
+      "preciosImagen": [],
+      "reserva": []
+    }
+  },
+  "puntaje": 40,
+  "prioridad": "C",
+  "problemas": [
+    "No muestra tarifas en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario",
+    "Pesada o lenta (5.0 MB, 4.2 s)",
+    "Muy poco contenido o fotos"
+  ],
+  "mejoras": [
+    "Tarifas o \"desde $\" a la vista",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail",
+    "Carga en menos de 2 s, imágenes optimizadas",
+    "Secciones completas: unidades, servicios, ubicación, galería"
+  ],
+  "reglas": [
+    "sin_precios",
+    "sin_reserva",
+    "pesada_lenta",
+    "poco_contenido"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "cafila",
+  "localidad": "Las Gaviotas",
+  "alojamiento": "Cafila",
+  "web": "http://www.cafila.com.ar/",
+  "email": "info@cafila.com.ar",
+  "telefono": "(+54) 11 5404-4666",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "http://www.cafila.com.ar/",
+    "finalUrl": "https://www.cafila.com.ar/",
+    "https": true,
+    "mobileFriendly": false,
+    "copyrightYear": null,
+    "oldTech": [
+      "jQuery 1.x",
+      "Mobirise"
+    ],
+    "visibleErrors": [],
+    "whatsapp": true,
+    "whatsappLink": true,
+    "prices": true,
+    "preciosEnImagen": false,
+    "bookingEngine": true,
+    "bookingVia": "octorate",
+    "bookingHints": [],
+    "bytes": 24718419,
+    "loadMs": 4377,
+    "words": 7770,
+    "images": 12,
+    "tablesLayout": 0,
+    "emails": [
+      "info@cafila.com.ar"
+    ],
+    "phones": [
+      "+54 11 5404-4666",
+      "54) 11 5404",
+      "54) 11 4945",
+      "22-10-2020",
+      "20261204",
+      "1796477512"
+    ],
+    "title": "INICIO - CAFILA",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.cafila.com.ar/",
+      "https://www.cafila.com.ar/contacto.html",
+      "https://www.cafila.com.ar/unidades.html",
+      "https://www.cafila.com.ar/servicios.html",
+      "https://www.cafila.com.ar/unidades/standard-standard-plus.html",
+      "https://www.cafila.com.ar/unidades/duplex.html",
+      "https://www.cafila.com.ar/unidades/superior.html",
+      "https://www.cafila.com.ar/unidades/premium.html"
+    ],
+    "evidencia": {
+      "whatsapp": [
+        {
+          "url": "https://www.cafila.com.ar/",
+          "tipo": "link",
+          "muestra": "https://api.whatsapp.com/send/?phone=5491149451506&text&app_"
+        },
+        {
+          "url": "https://www.cafila.com.ar/",
+          "tipo": "texto",
+          "muestra": "WhatsApp: (+54) 11 4945-1506"
+        }
+      ],
+      "precios": [
+        {
+          "url": "https://www.cafila.com.ar/unidades/duplex.html",
+          "muestra": "lX1nEtmUcAuhBPo+F+2yAr\\/X0ia\\/aRS38FxaVA0bXH"
+        }
+      ],
+      "preciosImagen": [],
+      "reserva": [
+        {
+          "url": "https://www.cafila.com.ar/",
+          "muestra": "octorate"
+        }
+      ]
+    }
+  },
+  "puntaje": 25,
+  "prioridad": "C",
+  "problemas": [
+    "No se adapta al celular",
+    "Tecnología vieja: jQuery 1.x, Mobirise",
+    "Pesada o lenta (24.7 MB, 4.4 s)"
+  ],
+  "mejoras": [
+    "Diseño pensado primero para el teléfono",
+    "Página liviana y actual, sin dependencias",
+    "Carga en menos de 2 s, imágenes optimizadas"
+  ],
+  "reglas": [
+    "sin_celular",
+    "tecnologia_vieja",
+    "con_reserva_online",
+    "pesada_lenta"
+  ]
+}

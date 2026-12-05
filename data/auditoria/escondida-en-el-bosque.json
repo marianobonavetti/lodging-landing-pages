@@ -1,0 +1,86 @@
+{
+  "slug": "escondida-en-el-bosque",
+  "localidad": "Mar de las Pampas",
+  "alojamiento": "Escondida en el Bosque",
+  "web": "https://www.escondidaenelbosque.com.ar/",
+  "email": "info@escondidaenelbosque.com.ar",
+  "telefono": "(011) 15-5738-5960",
+  "fuente": "relevamiento manual 2026-12-03",
+  "notas": "",
+  "fecha": "2026-12-05",
+  "metricas": {
+    "url": "https://www.escondidaenelbosque.com.ar/",
+    "finalUrl": "https://www.escondidaenelbosque.com.ar/",
+    "https": true,
+    "mobileFriendly": true,
+    "copyrightYear": 2023,
+    "oldTech": [
+      "jQuery 1.x"
+    ],
+    "visibleErrors": [],
+    "whatsapp": false,
+    "whatsappLink": false,
+    "prices": false,
+    "preciosEnImagen": true,
+    "bookingEngine": false,
+    "bookingVia": "",
+    "bookingHints": [],
+    "bytes": 3375374,
+    "loadMs": 922,
+    "words": 316,
+    "images": 13,
+    "tablesLayout": 0,
+    "emails": [
+      "info@escondidaenelbosque.com.ar"
+    ],
+    "phones": [
+      "(011) 15-5738-5960",
+      "(011) 15-5738-5959",
+      "+54 11 3192-8718"
+    ],
+    "title": "Escondida en el bosque | Inicio",
+    "error": null,
+    "paginasRevisadas": [
+      "https://www.escondidaenelbosque.com.ar/",
+      "https://www.escondidaenelbosque.com.ar/promociones.html",
+      "https://www.escondidaenelbosque.com.ar/contacto.html",
+      "https://www.escondidaenelbosque.com.ar/cabanas-planta-baja.html",
+      "https://www.escondidaenelbosque.com.ar/cabanas-planta-alta.html",
+      "https://www.escondidaenelbosque.com.ar/cabanas-parejas.html",
+      "https://www.escondidaenelbosque.com.ar/servicios.html",
+      "https://www.escondidaenelbosque.com.ar/galeria.html",
+      "https://www.escondidaenelbosque.com.ar/tour.html"
+    ],
+    "evidencia": {
+      "whatsapp": [],
+      "precios": [],
+      "preciosImagen": [
+        {
+          "url": "https://www.escondidaenelbosque.com.ar/",
+          "muestra": "2 fines de semana largo en mayo... https://www.escondidaenel"
+        }
+      ],
+      "reserva": []
+    }
+  },
+  "puntaje": 45,
+  "prioridad": "C",
+  "problemas": [
+    "Copyright © 2023: se ve abandonada",
+    "Tecnología vieja: jQuery 1.x",
+    "No tiene WhatsApp en ninguna sección",
+    "No se puede reservar ni ver disponibilidad: todo por mail, WhatsApp o formulario"
+  ],
+  "mejoras": [
+    "Contenido y fechas al día",
+    "Página liviana y actual, sin dependencias",
+    "Botón de WhatsApp fijo con mensaje armado",
+    "Formulario de consulta con fechas y personas que llega armado al WhatsApp o al mail"
+  ],
+  "reglas": [
+    "copyright_viejo",
+    "tecnologia_vieja",
+    "sin_whatsapp",
+    "sin_reserva"
+  ]
+}
