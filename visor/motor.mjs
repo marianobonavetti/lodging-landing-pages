@@ -73,12 +73,12 @@ function armarPaso(def) {
     estado: 'pendiente', inicio: null, fin: null, log: [], resumen: null, error: null, costo: null, resultado: null };
 }
 
-export function crearProspecto(slug, desde = 'construir', nombre = slug) {
+export function crearProspecto(slug, desde = 'construir', nombre = slug, instrucciones = '') {
   const activa = [...ejecuciones.values()].find(e => e.slug === slug && ['corriendo', 'en_cola', 'esperando'].includes(e.estado));
   if (activa) throw new Error(`"${slug}" ya tiene una ejecución en curso.`);
   const i = Math.max(0, PASOS_PROSPECTO.findIndex(p => p.id === desde));
-  const e = { id: nuevaId(), tipo: 'prospecto', slug, titulo: nombre || slug, creada: Date.now(), estado: 'en_cola',
-    pasos: PASOS_PROSPECTO.map(armarPaso) };
+  const e = { id: nuevaId(), tipo: 'prospecto', slug, simulada: simular || undefined, titulo: nombre || slug, creada: Date.now(), estado: 'en_cola',
+    pasos: PASOS_PROSPECTO.map(armarPaso), ...(instrucciones ? { instrucciones: String(instrucciones).slice(0, 3000) } : {}) };
   e.pasos.forEach((p, j) => { if (j < i) p.estado = 'saltado'; });
   return registrar(e);
 }
@@ -86,7 +86,10 @@ export function crearTarea(tipo, arg) {
   const t = TAREAS[tipo]; if (!t) throw new Error('Tarea desconocida: ' + tipo);
   if (tipo === 'relevar' && !arg) throw new Error('Decime qué zona relevar.');
   const defs = t.pasos(arg);
-  const e = { id: nuevaId(), tipo, arg, exclusiva: true, titulo: tipo === 'relevar' ? `Relevar ${arg}` : 'Auditar' + (arg ? ' ' + arg : ''),
+  const n = String(arg || '').split(',').filter(Boolean).length;
+  const titulo = { relevar: `Relevar ${arg}`, medir: arg === '--rehacer' ? 'Volver a medir todas' : 'Medir webs',
+    auditar: n === 1 ? `Auditar ${arg}` : n ? `Auditar ${n} alojamientos` : 'Auditar los medidos' }[tipo];
+  const e = { id: nuevaId(), tipo, arg, exclusiva: true, simulada: simular || undefined, titulo,
     creada: Date.now(), estado: 'en_cola', pasos: defs.map(armarPaso) };
   return registrar(e);
 }
@@ -151,7 +154,8 @@ function correr(e) {
 
   let cmd, args, salidaTexto = '', textoFinal = '', resultadoClaude = null;
   if (def.tipo === 'agente') {
-    const prompt = def.prompt(e.slug);
+    // Indicaciones de Marian para esta corrida (por ejemplo, "Rehacer con IA" del mail con los avisos del análisis).
+    const prompt = def.prompt(e.slug) + (e.instrucciones ? `\n\nIndicaciones para esta versión:\n${e.instrucciones}` : '');
     if (simular) { cmd = process.execPath; args = [join(ROOT, 'visor/simulador.mjs'), def.agente, e.slug || '-', e.arg || '']; }
     else {
       cmd = CONFIG.claude;
@@ -162,7 +166,7 @@ function correr(e) {
     logPaso(e, p, 'info', `▶ Agente ${def.agente}: ${prompt}`);
   } else {
     [cmd, ...args] = def.comando(e.slug);
-    if (simular) args = [join(ROOT, 'visor/simulador.mjs'), 'comando', e.slug, p.id];
+    if (simular) args = [join(ROOT, 'visor/simulador.mjs'), 'comando', e.slug || '-', p.id];
     if (simular) cmd = process.execPath;
     logPaso(e, p, 'info', `▶ ${[cmd.split('/').pop(), ...args.map(a => a.replace(ROOT + '/', ''))].join(' ')}`);
   }
@@ -187,7 +191,7 @@ function correr(e) {
       if (ev.type === 'result') {
         resultadoClaude = ev;
         if (ev.result) textoFinal = ev.result;
-        p.costo = { usd: ev.total_cost_usd, turnos: ev.num_turns, ms: ev.duration_ms };
+        p.costo = { usd: ev.total_cost_usd, turnos: ev.num_turns, ms: ev.duration_ms, tokens: tokensDe(ev.usage) };
         for (const d of ev.permission_denials || []) logPaso(e, p, 'err', `Permiso negado: ${d.tool_name} ${JSON.stringify(d.tool_input || {}).slice(0, 200)}`);
       }
     }
@@ -231,6 +235,10 @@ function correr(e) {
         catch (err) { logPaso(e, p, 'err', 'No pude actualizar candidatos.csv: ' + err.message); }
       }
     }
+    if (p.estado === 'ok' && def.alTerminar && !simular) {
+      try { const n = await def.alTerminar({ leerCandidatos, actualizarCandidato, slugDe }); logPaso(e, p, 'info', `candidatos.csv → ${n} en estado "Auditado"`); }
+      catch (err) { logPaso(e, p, 'err', 'No pude actualizar candidatos.csv: ' + err.message); }
+    }
     if (p.estado === 'ok' && CONFIG.git && !simular && def.sincronizar) {
       const rutas = [...def.sincronizar(e.slug), 'data/candidatos.csv', 'log.md', 'index.md'];
       const msg = e.tipo === 'prospecto' ? `${def.nombre}: ${e.slug} (visor)` : `${e.titulo} (visor)`;
@@ -238,6 +246,14 @@ function correr(e) {
     }
     finalizar(e);
   });
+}
+// Tokens de una corrida de `claude -p` (el evento "result" trae usage). Corre con el plan de Marian: no se paga aparte.
+function tokensDe(u) {
+  if (!u) return null;
+  const t = { entrada: u.input_tokens || 0, salida: u.output_tokens || 0,
+    cache_escritura: u.cache_creation_input_tokens || 0, cache_lectura: u.cache_read_input_tokens || 0 };
+  t.total = t.entrada + t.salida + t.cache_escritura + t.cache_lectura;
+  return t;
 }
 const permisos = r => (r?.permission_denials || []).length > 0;
 const ultimas = log => log.filter(l => l.tipo !== 'info').slice(-6).map(l => l.t).join('\n');
@@ -285,6 +301,17 @@ export function borrar(id) {
   ejecuciones.delete(id);
   rmSync(join(DIR, id + '.json'), { force: true });
   eventos.emit('borrada', id);
+}
+// Para la sección Costos: cada paso corrido (también los que fallaron, porque igual gastaron).
+export function corridas() {
+  const out = [];
+  for (const e of ejecuciones.values()) for (const p of e.pasos) {
+    if (!!e.simulada !== simular) continue; // las de --simular no se mezclan con las reales
+    if (!p.costo || !p.inicio) continue;
+    out.push({ ejecucion: e.id, tipo: e.tipo, slug: e.slug || null, titulo: e.titulo, paso: p.id, nombre: p.nombre,
+      estado: p.estado, inicio: p.inicio, usd: p.costo.usd ?? null, tokens: p.costo.tokens || null, turnos: p.costo.turnos ?? null });
+  }
+  return out.sort((a, b) => a.inicio - b.inicio);
 }
 export const listar = () => [...ejecuciones.values()].sort((a, b) => b.creada - a.creada).map(resumen);
 export const detalle = id => buscar(id);

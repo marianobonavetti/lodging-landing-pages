@@ -5,6 +5,11 @@ const [agente, slug, extra] = process.argv.slice(2);
 const falla = (process.env.VISOR_SIMULAR_FALLA || '').split(',').filter(Boolean);
 const espera = ms => new Promise(r => setTimeout(r, ms * (+process.env.VISOR_SIMULAR_VELOCIDAD || 1)));
 const out = o => process.stdout.write(JSON.stringify(o) + '\n');
+// Tokens de mentira, con el orden de magnitud real (construir es el paso más pesado).
+const PESO = { constructor: 1, verificador: .3, redactor: .08, auditor: 1.6, relevador: .5 }[agente] || .2;
+const r1 = n => Math.round(n * PESO * (0.8 + Math.random() * 0.4));
+const usage = () => ({ input_tokens: r1(9000), output_tokens: r1(28000), cache_creation_input_tokens: r1(160000), cache_read_input_tokens: r1(1300000) });
+const costo = u => +((u.input_tokens * 3 + u.output_tokens * 15 + u.cache_creation_input_tokens * 3.75 + u.cache_read_input_tokens * .3) / 1e6).toFixed(4);
 const texto = t => out({ type: 'assistant', message: { content: [{ type: 'text', text: t }] } });
 const tool = (name, input) => out({ type: 'assistant', message: { content: [{ type: 'tool_use', name, input }] } });
 
@@ -17,6 +22,11 @@ const GUIONES = {
   relevador: [['WebSearch', { query: `cabañas ${extra}` }], ['WebFetch', { url: 'https://www.gesell.gob.ar' }], ['Edit', { file_path: 'data/relevamiento/sitios.csv' }]],
 };
 
+if (agente === 'comando' && extra === 'medir') { // audit.mjs simulado (medición sin IA)
+  console.log('Auditando 9 sitios, 4 a la vez (tope 90 s por sitio)…');
+  for (let i = 1; i <= 9; i++) { await espera(400); console.log(`[${i}] Alojamiento ${i} (http://ejemplo-${i}.com.ar) → ${30 + i * 6} (${i > 6 ? 'A' : i > 3 ? 'B' : 'C'}) · ${8 + i} s`); }
+  console.log('✓ data/candidatos.csv (simulado)'); process.exit(0);
+}
 if (agente === 'comando') { // deploy.mjs simulado
   console.log(`[simulado] node scripts/build.mjs ${slug}`); await espera(600);
   console.log(`[simulado] node scripts/verify.mjs ${slug}\n✓ Lista para publicar: 0 errores`); await espera(800);
@@ -35,9 +45,9 @@ if (falla.includes(paso) || falla.includes(slug) || falla.includes(`${slug}:${pa
     ? 'Encontré 2 diferencias: el teléfono de la landing no coincide con la web original y el precio de enero no aparece en la original.\nRESULTADO: VOLVER AL CONSTRUCTOR\nERROR: La landing tiene un teléfono (0225 541-1234) y un precio ($180.000) que no están en la web original. Hay que volver a construir.'
     : `ERROR: La web original de ${slug} no carga (net::ERR_NAME_NOT_RESOLVED). Puede estar caída.`;
   texto(r);
-  out({ type: 'result', subtype: 'success', is_error: false, result: r, num_turns: 6, total_cost_usd: 0, duration_ms: 5000 });
+  { const u = usage(); out({ type: 'result', subtype: 'success', is_error: false, result: r, num_turns: 6, total_cost_usd: costo(u), usage: u, duration_ms: 5000 }); }
   process.exit(0);
 }
 const r = `Listo. ${{ construir: 'Landing armada en sites/' + slug + '/ con 18 fotos.', verificar: '0 errores, 1 aviso.\nRESULTADO: LISTA PARA PUBLICAR', mail: 'Borrador en data/prospectos/' + slug + '/mail.md.', auditar: '42 sitios auditados: A 12, B 18, C 12.', relevar: '9 alojamientos nuevos.' }[paso] || ''}`;
 texto(r);
-out({ type: 'result', subtype: 'success', is_error: false, result: r, num_turns: 8, total_cost_usd: 0, duration_ms: 6000 });
+{ const u = usage(); out({ type: 'result', subtype: 'success', is_error: false, result: r, num_turns: 8, total_cost_usd: costo(u), usage: u, duration_ms: 6000 }); }

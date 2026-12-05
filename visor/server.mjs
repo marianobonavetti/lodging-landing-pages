@@ -33,6 +33,15 @@ function servir(res, base, rel) {
   createReadStream(p).pipe(res);
 }
 const existe = r => existsSync(join(ROOT, r));
+// Resumen de una línea de verificacion.md: "Lista para publicar: 0 errores, 1 avisos".
+function resumenVerif(slug) {
+  const r = `data/prospectos/${slug}/verificacion.md`;
+  if (!existe(r)) return null;
+  const l = readFileSync(join(ROOT, r), 'utf8').split('\n').find(x => /\d+ errores/.test(x));
+  if (!l) return { ok: null, texto: 'Ver informe' };
+  const err = +(l.match(/(\d+) errores/) || [])[1] || 0, av = +(l.match(/(\d+) avisos?/) || [])[1] || 0;
+  return { ok: err === 0, errores: err, avisos: av, texto: `${err ? 'Con errores' : 'Lista'}: ${err} ${err === 1 ? 'error' : 'errores'}, ${av} ${av === 1 ? 'aviso' : 'avisos'}` };
+}
 
 function candidatos() {
   const { fuente, filas } = M.leerCandidatos();
@@ -46,6 +55,7 @@ function candidatos() {
       demo_publicada: S.demoPublicada(r, slug),
       archivos: { demo: existe(`sites/${slug}/index.html`), verificacion: existe(`data/prospectos/${slug}/verificacion.md`),
         mail: existe(`data/prospectos/${slug}/mail.md`), wiki: existe(`wiki/prospectos/${slug}.md`) },
+      verif: resumenVerif(slug),
       auditoria: aud ? { error: aud.error || aud.metricas?.error || null } : null,
       ejecucion: activas.get(slug)?.id || null,
       ultima: u ? { id: u.id, estado: u.estado } : null };
@@ -76,7 +86,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === 'GET' && ruta === '/api/seguimiento') {
       const { filas } = M.leerCandidatos();
-      return json(res, { dias: S.DIAS_WHATSAPP, estados: S.ESTADOS, filas: S.listar(filas, M.slugDe) });
+      return json(res, { dias: S.DIAS_WHATSAPP, estados: S.ESTADOS, canales: S.CANALES, interes: S.INTERES, motivos: S.MOTIVOS, filas: S.listar(filas, M.slugDe) });
     }
     if (req.method === 'POST' && (m = ruta.match(/^\/api\/seguimiento\/([\w-]+)$/))) {
       const b = await cuerpo(req), slug = m[1];
@@ -141,6 +151,7 @@ const server = createServer(async (req, res) => {
       return json(res, { ok: true, reemplazado: !!borrador.reemplazado, link: G.linkBorrador(borrador.message?.id) });
     }
     if (req.method === 'GET' && (m = ruta.match(/^\/captura\/([\w-]+)$/))) return servir(res, ROOT, Mail.rutaCaptura(m[1]));
+    if (req.method === 'GET' && ruta === '/api/costos') return json(res, { simulado: M.esSimulado(), corridas: M.corridas() });
     if (req.method === 'GET' && ruta === '/api/ejecuciones') return json(res, M.listar());
     if (req.method === 'GET' && (m = ruta.match(/^\/api\/ejecuciones\/([\w-]+)$/))) return json(res, M.detalle(m[1]));
     if (req.method === 'POST' && ruta === '/api/ejecuciones') {
@@ -152,7 +163,7 @@ const server = createServer(async (req, res) => {
           const desde = b.desde === 'auto' || !b.desde ? (b.sugeridos?.[s] || 'construir') : b.desde;
           if (!M.esSimulado() && desde === 'construir') await M.actualizarCandidato(s, { seleccionado: 'sí' });
           const nombre = M.leerCandidatos().filas.find(r => M.slugDe(r) === s)?.alojamiento;
-          creadas.push(M.resumen(M.crearProspecto(s, desde, nombre)));
+          creadas.push(M.resumen(M.crearProspecto(s, desde, nombre, b.instrucciones)));
         } catch (err) { errores.push(`${s}: ${err.message}`); }
       }
       if (!creadas.length && errores.length) return fallo(res, errores.join('\n'));

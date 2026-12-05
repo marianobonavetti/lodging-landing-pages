@@ -3,41 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visor del workflow</title>
+<title>Visor · AuraBit</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏖</text></svg>">
 </head>
 <body>
-<header class="top">
-  <div class="marca"><span class="logo">🏖</span><div><b>Visor del workflow</b><small>Landings para alojamientos</small></div></div>
-  <nav class="tabs" role="tablist">
-    <button data-tab="candidatos" class="activo">Candidatos</button>
-    <button data-tab="seguimiento">Seguimiento <span id="nToca" class="contador wa" hidden title="Prospectos a los que toca escribirles por WhatsApp"></span></button>
-    <button data-tab="ejecuciones">Ejecuciones <span id="nCorriendo" class="contador" hidden></span></button>
-  </nav>
-  <div class="acciones-top">
-    <span id="simulado" class="badge aviso" hidden title="Los agentes son de mentira: no se gasta nada ni se toca ningún archivo">Simulación</span>
-    <form id="formRelevar" class="inline">
-      <input id="zona" placeholder="Zona, ej. Mar Azul" aria-label="Zona a relevar">
-      <button class="sec">🧭 Relevar</button>
-    </form>
-    <button id="btnAuditar" class="sec" title="Mide todas las webs nuevas y ordena data/candidatos.csv">📊 Auditar</button>
-  </div>
-</header>
+<div class="app">
+<nav class="lateral" aria-label="Secciones">
+  <div class="marca"><span class="logo">🏖</span><div><b>AuraBit</b><small>Visor del workflow</small></div></div>
+  <span id="simulado" class="badge aviso" hidden title="Los agentes son de mentira: no se gasta nada ni se toca ningún archivo">Simulación</span>
+  <button class="nav-item activo" data-vista="hoy">🏠 Para hacer hoy <span id="nHoy" class="contador" hidden></span></button>
+  <button class="nav-item" data-vista="candidatos">📋 Candidatos <span id="nCand" class="cuenta"></span></button>
+  <button class="nav-item" data-vista="seguimiento">📬 Seguimiento <span id="nToca" class="contador wa" hidden title="Prospectos a los que toca escribirles por WhatsApp"></span></button>
+  <button class="nav-item" data-vista="actividad">⚙️ Actividad <span id="nCorriendo" class="contador" hidden></span></button>
+  <button class="nav-item" data-vista="costos">🪙 Costos</button>
+  <div class="nav-sep"></div>
+  <div class="nav-tit">Buscar nuevos</div>
+  <form id="formRelevar" class="relevar">
+    <input id="zona" placeholder="Zona, ej. Mar Azul" aria-label="Zona a relevar">
+    <button class="sec" title="Busca alojamientos con web propia en esa zona">🧭 Relevar</button>
+  </form>
+  <button id="btnMedir" class="nav-item" title="Vuelve a medir todas las webs con el navegador (sin IA, no gasta tokens). Relevar ya mide las nuevas solo.">📏 Volver a medir</button>
+  <p class="nav-ayuda">Relevar busca con IA y mide las webs (sin IA). Después elegís en Candidatos cuáles auditar con IA.</p>
+</nav>
 
 <main>
-  <section id="tab-candidatos" class="tab activo">
+  <section id="v-hoy" class="vista activo">
+    <header class="cab"><h1>Para hacer hoy</h1><p class="sub">Lo que espera algo de vos. Lo demás corre solo.</p></header>
+    <div id="hoyCuerpo"></div>
+  </section>
+
+  <section id="v-candidatos" class="vista">
+    <header class="cab"><h1>Candidatos</h1><p class="sub">Webs medidas, ordenadas por puntaje. Tildá las que te interesan y auditalas con IA; después, a construir. Tocá una fila para ver todo.</p></header>
     <div class="filtros">
-      <input id="buscar" type="search" placeholder="Buscar alojamiento, localidad o problema…">
-      <select id="fPrioridad"><option value="">Todas las prioridades</option><option>A</option><option>B</option><option>C</option></select>
-      <select id="fEstado"><option value="">Todos los estados</option></select>
-      <label class="check"><input type="checkbox" id="fDescartados"> Ver descartados</label>
-      <span id="fuenteAviso" class="nota"></span>
+      <div id="chipsCand" class="chips"></div>
+      <select id="fPrioridad" aria-label="Prioridad"><option value="">Prioridad: todas</option><option value="A">Prioridad A</option><option value="B">Prioridad B</option><option value="C">Prioridad C</option></select>
+      <input id="buscar" type="search" placeholder="Buscar…">
     </div>
+    <p id="fuenteAviso" class="nota"></p>
     <div class="tabla-wrap"><table id="tabla">
       <thead><tr>
         <th class="c-sel"><input type="checkbox" id="selTodos" aria-label="Elegir todos"></th>
-        <th>Prio</th><th>Puntaje</th><th>Alojamiento</th><th class="c-wa" title="WhatsApp del alojamiento">WA</th><th class="c-prob">Problemas</th><th>Estado</th><th>Archivos</th><th>Última ejecución</th>
+        <th>Prio</th><th>Alojamiento</th><th class="prob">Por qué</th><th class="c-wa" title="WhatsApp del alojamiento">WA</th><th>Avance</th><th>Próximo paso</th>
       </tr></thead>
       <tbody></tbody>
     </table></div>
@@ -47,25 +54,48 @@
       <label>Empezar desde
         <select id="desde"><option value="auto">Según su estado</option></select>
       </label>
-      <button id="btnLanzar" class="pri">▶ Lanzar workflow</button>
+      <button id="btnAuditarSel">🔎 Auditar con IA</button>
+      <button id="btnLanzar" class="pri">▶ Lanzar</button>
     </div>
   </section>
 
-  <section id="tab-seguimiento" class="tab">
+  <section id="v-seguimiento" class="vista">
+    <header class="cab"><h1>Seguimiento</h1><p class="sub">Demos publicadas, del mail al cierre. Tocá una fila para el mensaje de WhatsApp y para anotar qué respondieron.</p></header>
+    <div id="segMetricas" class="kpis metricas"></div>
     <div class="filtros">
-      <span class="nota" id="segAviso"></span>
-      <label class="check" style="margin-left:auto"><input type="checkbox" id="fCerrados"> Ver cerrados</label>
+      <div id="chipsSeg" class="chips"></div>
+      <input id="buscarSeg" type="search" placeholder="Buscar…">
     </div>
-    <div id="segLista" class="seg-lista"></div>
+    <p class="nota" id="segAviso"></p>
+    <div class="tabla-wrap"><table id="tablaSeg">
+      <thead><tr><th>Alojamiento</th><th>Etapa</th><th>Mail enviado</th><th>WhatsApp</th><th class="c-resp">Respuesta</th><th>Próximo paso</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
   </section>
 
-  <section id="tab-ejecuciones" class="tab">
+  <section id="v-actividad" class="vista">
+    <header class="cab"><h1>Actividad</h1><p class="sub">Cada ejecución con sus pasos y el registro en vivo.</p></header>
     <div class="ejec-layout">
       <aside id="listaEjec" class="lista-ejec"></aside>
       <div id="detalleEjec" class="detalle-ejec"><div class="vacio">Elegí una ejecución de la lista, o lanzá una desde Candidatos.</div></div>
     </div>
   </section>
+
+  <section id="v-costos" class="vista">
+    <header class="cab"><h1>Costos</h1>
+      <p class="sub">Tokens que usa cada demo, por paso. Todo corre con tu plan de Claude Code: <b>no se paga aparte</b>. Los US$ son lo que costaría lo mismo por la API, como referencia para ponerle precio al servicio.</p></header>
+    <div id="costosKpis" class="kpis"></div>
+    <div class="filtros"><div id="chipsCostos" class="chips"></div></div>
+    <div class="tabla-wrap"><table id="tablaCostos"></table></div>
+    <p class="nota" id="costosNota"></p>
+  </section>
 </main>
+</div>
+
+<aside id="ficha" class="ficha" hidden aria-label="Ficha del alojamiento">
+  <button id="fichaCerrar" class="cerrar" aria-label="Cerrar">✕</button>
+  <div id="fichaCuerpo"></div>
+</aside>
 
 <dialog id="dlgMail" class="dlg-mail" aria-labelledby="dlgMailTit">
   <form method="dialog" class="dlg-cab"><h2 id="dlgMailTit">Mail</h2><button aria-label="Cerrar">✕</button></form>

@@ -11,6 +11,11 @@ const RUTA = join(ROOT, ARCHIVO);
 export const DIAS_WHATSAPP = +(process.env.VISOR_DIAS_WHATSAPP || 3);
 // Estados que se guardan. "Toca WhatsApp" no se guarda: se calcula (Mail enviado + DIAS_WHATSAPP días sin respuesta).
 export const ESTADOS = ['Publicada', 'Borrador creado', 'Mail enviado', 'WhatsApp enviado', 'Respondió', 'Cerrado'];
+// Respuesta del prospecto, para medir después (tasa de respuesta, aceptación y por qué no aceptan).
+// Primera versión, a iterar con Marian (2026-12-05).
+export const CANALES = ['Mail', 'WhatsApp', 'Teléfono', 'En persona', 'Otro'];
+export const INTERES = ['Interesado', 'Lo está pensando', 'Pide más info', 'No le interesa'];
+export const MOTIVOS = ['Nunca respondió', 'Precio', 'Está conforme con su web', 'Vende por Booking o redes', 'Ya trabaja con alguien', 'Ahora no, más adelante', 'Desconfía / no conoce', 'Otro'];
 // Estados de candidatos.csv que ya significan "tiene demo publicada".
 const POST_DEMO = ['Publicada', 'Borrador creado', 'Mail enviado', 'Respondió', 'Vendido', 'Descartado'];
 
@@ -97,6 +102,7 @@ function fila(r, slug) {
     mensaje: s.mensaje || sug.texto, mensajeFuente: s.mensaje ? 'editado' : sug.fuente, mensajeSugerido: sug.texto,
     // Lo que el WhatsApp diga de su web tiene que estar respaldado (mismas reglas que el mail).
     avisosMensaje: revisarAfirmaciones(slug, s.mensaje || sug.texto).map(a => a.t.replace(/^El mail/, 'El mensaje')),
+    respuesta: s.respuesta || null, motivo: s.motivo || null,
     notas: s.notas || '', historial: s.historial || [], borrador: s.borrador || null,
     archivos: { mail: !!leerMd(slug, 'mail.md'), whatsapp: !!leerMd(slug, 'whatsapp.md') },
   };
@@ -131,6 +137,24 @@ export function actualizar(slug, b) {
       pasar(b.estado, { 'Borrador creado': 'borrador_creado', 'Mail enviado': 'mail_enviado', 'WhatsApp enviado': 'whatsapp_enviado', 'Respondió': 'respondio' }[b.estado], true);
       csv = { Publicada: 'Publicada', 'Borrador creado': 'Borrador creado', 'Mail enviado': 'Mail enviado', 'WhatsApp enviado': 'Mail enviado', 'Respondió': 'Respondió', Cerrado: s.resultado || null }[b.estado];
       break;
+    case 'respuesta': { // registrar qué pasó: respondió / aceptó / no aceptó / nunca respondió, con canal, resumen y motivo
+      const r = { ...(s.respuesta || {}) };
+      for (const k of ['canal', 'resumen', 'interes']) if (b[k] !== undefined) r[k] = String(b[k] || '').trim();
+      if (r.canal && !CANALES.includes(r.canal)) throw new Error('Canal desconocido: ' + r.canal);
+      if (r.interes && !INTERES.includes(r.interes)) throw new Error('Interés desconocido: ' + r.interes);
+      if (b.motivo !== undefined) { if (b.motivo && !MOTIVOS.includes(b.motivo)) throw new Error('Motivo desconocido: ' + b.motivo); if (b.motivo) s.motivo = b.motivo; else delete s.motivo; }
+      if (b.tipo === 'respondio') { if (s.estado !== 'Respondió') pasar('Respondió', 'respondio', true); csv = 'Respondió'; }
+      if (b.tipo === 'acepto' || b.tipo === 'rechazo' || b.tipo === 'sin_respuesta') {
+        if (b.tipo === 'rechazo' && !(b.motivo || s.motivo)) throw new Error('Elegí el motivo por el que no aceptó: sirve para medir después.');
+        const res = b.tipo === 'acepto' ? 'Vendido' : 'Descartado';
+        if (b.tipo !== 'sin_respuesta' && !s.respondio) s.respondio = fecha;
+        if (b.tipo === 'sin_respuesta') { s.motivo = 'Nunca respondió'; delete s.respondio; }
+        if (b.tipo === 'acepto') delete s.motivo;
+        s.resultado = res; pasar('Cerrado', 'cerrado'); csv = res;
+      }
+      if (Object.values(r).some(Boolean)) s.respuesta = { ...r, fecha: r.fecha || hoy() }; else delete s.respuesta;
+      break;
+    }
     case 'fecha_mail': s.mail_enviado = fecha; break;
     case 'mensaje': if (b.mensaje && b.mensaje.trim()) s.mensaje = b.mensaje.trim(); else delete s.mensaje; break;
     case 'notas': s.notas = String(b.notas || '').trim(); break;
