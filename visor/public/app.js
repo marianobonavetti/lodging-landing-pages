@@ -101,7 +101,7 @@ function proximo(c) {
     case 'Demo armada': return lanzar('🔎 Verificar', 'verificar');
     case 'Verificada': return lanzar('✋ Revisar y aprobar', 'aprobar');
     case 'Publicada': return c.archivos?.mail ? { txt: '✉️ Ver mail', attrs: `data-act="mail" data-slug="${esc(c.slug)}"`, cls: 'pri' } : lanzar('✉️ Escribir mail', 'mail');
-    case 'Borrador creado': case 'Mail enviado': case 'Respondió': return { txt: 'Seguimiento →', attrs: `data-act="ficha" data-slug="${esc(c.slug)}"` };
+    case 'Borrador creado': case 'Mail enviado': case 'Respondió': return { txt: 'Seguimiento →', attrs: `data-act="seguir" data-slug="${esc(c.slug)}"` };
     case 'Vendido': case 'Descartado': return null;
     case 'Medido': return { txt: '🔎 Auditar', attrs: `data-act="auditar" data-slug="${esc(c.slug)}"`, cls: 'pri' };
     default: return lanzar('🛠 Construir', 'construir', '');
@@ -515,6 +515,15 @@ document.addEventListener('click', accion(async ev => {
   if (t.tagName === 'A') ev.preventDefault();
   const { act, slug, id } = t.dataset;
   if (act === 'ficha') return abrirFicha(slug, t.dataset.foco);
+  // Desde Candidatos: ir a la solapa Seguimiento con la ficha de ese alojamiento abierta y su fila a la vista.
+  if (act === 'seguir') {
+    const f = segDe(slug);
+    if (f && !(filtroSeg === 'todos' || (filtroSeg === 'abiertos' ? f.estado !== 'Cerrado' : GRUPO_SEG[f.estado] === filtroSeg))) filtroSeg = f.estado === 'Cerrado' ? 'todos' : 'abiertos';
+    $('#buscarSeg').value = '';
+    irA('seguimiento'); abrirFicha(slug);
+    $(`#tablaSeg tr.fila[data-slug="${CSS.escape(slug)}"]`)?.scrollIntoView({ block: 'center' });
+    return;
+  }
   if (act === 'foco-resp') return $('#ficha [data-foco="respuesta"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (act === 'ej') { if (fichaSlug) cerrarFicha(); return abrirEjecucion(id); }
   if (act === 'mail') return abrirMail(slug);
