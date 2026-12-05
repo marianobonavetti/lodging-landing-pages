@@ -110,3 +110,12 @@ Marian: el relevamiento termina con la medición sin IA (audit.mjs, estado Medid
 
 ## [2026-12-05] verificar | Abuelo Berto verificada: lista para publicar
 `verify.mjs` 0 errores, 0 avisos. Revisión a mano de `source.json` contra la landing: 4 apartamentos, camas, capacidades, comodidades, servicios, distancias, 3 teléfonos y email coinciden; trato de usted. 4 advertencias de redacción que no frenan ("Relax en cada rincón del bosque", estar "amplio" del Apto 2, "vista a la pileta" del Apto 4 —se ve en la foto de la original—, "le responderemos a la brevedad"). Sigue `/publicar abuelo-berto`. Ver [[abuelo-berto]].
+
+## [2026-12-05] verificar | medano-29
+Verificador: build + verify sin errores (1 aviso: Facebook no enlazado). Revisión a mano: contactos, dirección, GPS y servicios OK; no hay precios ni capacidades inventados. Dos errores chicos: "Estacionamiento privado — Dentro del complejo" (la web no lo dice) y estacionamiento listado como "por unidad". Volver al constructor. Detalle en data/prospectos/medano-29/verificacion.md.
+
+## [2026-12-05] verificar | medano-29 (segunda pasada): volver al constructor
+`verify.mjs` 0 errores, 1 aviso (Facebook no enlazado). Revisión a mano: email, WhatsApp, dirección, GPS, servicios, tono (tuteo) y fotos OK; sin precios ni capacidades inventados. Siguen los 2 errores de la pasada anterior: "Estacionamiento privado — Dentro del complejo" y estacionamiento listado bajo "Cada unidad cuenta con". Advertencias: el texto de contacto promete responder "con tarifa"; selector de hasta 6 personas. Detalle en data/prospectos/medano-29/verificacion.md.
+
+## [2026-12-05] construir | medano-29 (correcciones del verificador)
+Se corrigieron los 2 errores de la verificación: el estacionamiento ya no dice "Dentro del complejo" (queda "Estacionamiento — Privado.", como en la web) y salió de "Cada unidad cuenta con"; en la ficha se agregó "En el complejo" (piscina, solárium, estacionamiento, cámaras). El texto de contacto ya no promete "tarifa" y vuelve a su saludo de WhatsApp. Build + `verify.mjs` 0 errores, 1 aviso (Facebook). Revisado en 1280 y 390 con Playwright: sin scroll horizontal, WhatsApp, formulario, mapa y ficha `#apart` OK. Sigue `/verificar medano-29`. Ver [[medano-29]].

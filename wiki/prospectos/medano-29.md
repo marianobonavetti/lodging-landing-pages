@@ -64,3 +64,10 @@ Contacto: info@medano29.com.ar · WhatsApp +54 9 11 4064-2745 · Calle 29 nº 56
 - Pendientes con el cliente: tarifas, cantidad/capacidad de unidades, distancias, fotos en alta, si atienden llamadas, video de 25 s, enlace a Facebook.
 - `verify.mjs`: 0 errores, 1 aviso (Facebook no enlazado: la plantilla no tiene lugar para redes).
 - Sigue: `/verificar medano-29`.
+
+## Correcciones tras la verificación (2026-12-05, constructor)
+- Servicios: "Estacionamiento privado — Dentro del complejo" pasó a "Estacionamiento — Privado." (la web solo dice "Estacionamiento Privado").
+- Se sacó "Estacionamiento privado" de "Cada unidad cuenta con". En la ficha, "Afuera" queda solo con la parrilla privada y se sumó "En el complejo" (piscina con deck, reposeras y ducha exterior, solárium panorámico, estacionamiento privado, cámaras): todo sale de Comodidades y Servicios.
+- Contacto: ya no promete responder "con tarifa"; vuelve a su saludo de WhatsApp ("Gracias por comunicarte con Medano29. Por favor, haznos saber cómo podemos ayudarte…").
+- Build + `verify.mjs`: 0 errores, 1 aviso (Facebook). Playwright 1280 y 390: sin scroll horizontal, 7 links de WhatsApp, formulario, mapa, ficha `#apart` abre, desliza (3/20) y cierra con atrás.
+- `verify.mjs` reescribió `verificacion.md`: la revisión a mano anterior se perdió (su resumen está en `log.md`). Sigue: `/verificar medano-29`.

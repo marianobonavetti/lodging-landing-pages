@@ -32,19 +32,54 @@
     "titulo": "Diseño y confort,",
     "titulo_destacado": "un lugar ideal para el descanso y el relax",
     "bajada": "Apart con piscina con deck y solárium, hidromasaje en cada unidad, parrilla cubierta individual y aire acondicionado. Con médanos y amplias playas a tu alrededor.",
-    "chips": ["Hidromasaje en cada unidad", "Piscina con solárium", "Parrilla individual", "Wi-Fi gratuito", "Estacionamiento privado"],
+    "chips": [
+      "Hidromasaje en cada unidad",
+      "Piscina con solárium",
+      "Parrilla individual",
+      "Wi-Fi gratuito",
+      "Estacionamiento privado"
+    ],
     "fotos": [
-      { "src": "img/frente-1.webp", "alt": "Frente del apart Médano 29 con balcones" },
-      { "src": "img/edificio-pileta.webp", "alt": "Edificio y piscina con deck" },
-      { "src": "img/hidromasaje-1.webp", "alt": "Baño con hidromasaje" }
+      {
+        "src": "img/frente-1.webp",
+        "alt": "Frente del apart Médano 29 con balcones"
+      },
+      {
+        "src": "img/edificio-pileta.webp",
+        "alt": "Edificio y piscina con deck"
+      },
+      {
+        "src": "img/hidromasaje-1.webp",
+        "alt": "Baño con hidromasaje"
+      }
     ]
   },
   "datos": [
-    { "icono": "piscina", "titulo": "Piscina con solárium", "texto": "Deck, reposeras y ducha exterior" },
-    { "icono": "spa", "titulo": "Hidromasaje", "texto": "En cada unidad" },
-    { "icono": "parrilla", "titulo": "Parrilla individual", "texto": "Cubierta, con juego de jardín" },
-    { "icono": "aire", "titulo": "Aire acondicionado", "texto": "En las habitaciones" },
-    { "icono": "seguridad", "titulo": "Seguridad monitoreada", "texto": "Alarma en cada unidad y cámaras" }
+    {
+      "icono": "piscina",
+      "titulo": "Piscina con solárium",
+      "texto": "Deck, reposeras y ducha exterior"
+    },
+    {
+      "icono": "spa",
+      "titulo": "Hidromasaje",
+      "texto": "En cada unidad"
+    },
+    {
+      "icono": "parrilla",
+      "titulo": "Parrilla individual",
+      "texto": "Cubierta, con juego de jardín"
+    },
+    {
+      "icono": "aire",
+      "titulo": "Aire acondicionado",
+      "texto": "En las habitaciones"
+    },
+    {
+      "icono": "seguridad",
+      "titulo": "Seguridad monitoreada",
+      "texto": "Alarma en cada unidad y cámaras"
+    }
   ],
   "alojamientos": {
     "intro": "Cada apart tiene cocina totalmente equipada, amplio living con pantalla LED, habitaciones con aire acondicionado y TV, y baño con hidromasaje y antebaño. Afuera, tu propia parrilla cubierta.",
@@ -65,32 +100,123 @@
         ],
         "descripcion": "Diseño y confort en cada detalle: habitaciones con aire acondicionado, baño con hidromasaje, living amplio y cocina completa, más tu parrilla privada cubierta para disfrutar afuera.",
         "detalle": [
-          { "titulo": "Habitaciones", "items": ["Aire acondicionado y TV"] },
-          { "titulo": "Baño", "items": ["Hidromasaje", "Antebaño con secador de cabello"] },
-          { "titulo": "Living y cocina", "items": ["Amplio living con TV LED", "Cocina totalmente equipada"] },
-          { "titulo": "Afuera", "items": ["Parrilla privada cubierta con juego de jardín", "Solárium panorámico", "Estacionamiento privado"] }
+          {
+            "titulo": "Habitaciones",
+            "items": [
+              "Aire acondicionado y TV"
+            ]
+          },
+          {
+            "titulo": "Baño",
+            "items": [
+              "Hidromasaje",
+              "Antebaño con secador de cabello"
+            ]
+          },
+          {
+            "titulo": "Living y cocina",
+            "items": [
+              "Amplio living con TV LED",
+              "Cocina totalmente equipada"
+            ]
+          },
+          {
+            "titulo": "Afuera",
+            "items": [
+              "Parrilla privada cubierta con juego de jardín"
+            ]
+          },
+          {
+            "titulo": "En el complejo",
+            "items": [
+              "Piscina con deck, reposeras y ducha exterior",
+              "Solárium panorámico",
+              "Estacionamiento privado",
+              "Cámaras de seguridad en todo el complejo"
+            ]
+          }
         ],
         "fotos": [
-          { "src": "img/frente-2.webp", "alt": "Frente del apart con la parrilla cubierta" },
-          { "src": "img/dormitorio-2.webp", "alt": "Habitación con cama matrimonial y salida al balcón" },
-          { "src": "img/dormitorio-1.webp", "alt": "Habitación, detalle de la cama" },
-          { "src": "img/dormitorio-3.webp", "alt": "Habitación matrimonial" },
-          { "src": "img/dormitorio-4.webp", "alt": "Habitación matrimonial con mesas de luz" },
-          { "src": "img/dormitorio-placard.webp", "alt": "Habitación, placard con blanquería" },
-          { "src": "img/hidromasaje-1.webp", "alt": "Baño con hidromasaje" },
-          { "src": "img/hidromasaje-2.webp", "alt": "Hidromasaje con revestimiento de piedra" },
-          { "src": "img/bano-1.webp", "alt": "Antebaño con bacha de apoyo" },
-          { "src": "img/antebano.webp", "alt": "Antebaño con secador de cabello y vista al hidromasaje" },
-          { "src": "img/living-comedor.webp", "alt": "Living comedor" },
-          { "src": "img/living-1.webp", "alt": "Living con TV LED" },
-          { "src": "img/living-2.webp", "alt": "Living, TV LED" },
-          { "src": "img/living-3.webp", "alt": "Living con sillones" },
-          { "src": "img/cocina-1.webp", "alt": "Cocina equipada con horno y heladera" },
-          { "src": "img/cocina-2.webp", "alt": "Cocina y comedor" },
-          { "src": "img/cocina-3.webp", "alt": "Cocina con mesa comedor" },
-          { "src": "img/cocina-4.webp", "alt": "Cocina con salida a la piscina" },
-          { "src": "img/parrilla.webp", "alt": "Parrilla cubierta individual con juego de jardín" },
-          { "src": "img/parrilla-noche.webp", "alt": "Parrilla cubierta de noche, frente a la piscina" }
+          {
+            "src": "img/frente-2.webp",
+            "alt": "Frente del apart con la parrilla cubierta"
+          },
+          {
+            "src": "img/dormitorio-2.webp",
+            "alt": "Habitación con cama matrimonial y salida al balcón"
+          },
+          {
+            "src": "img/dormitorio-1.webp",
+            "alt": "Habitación, detalle de la cama"
+          },
+          {
+            "src": "img/dormitorio-3.webp",
+            "alt": "Habitación matrimonial"
+          },
+          {
+            "src": "img/dormitorio-4.webp",
+            "alt": "Habitación matrimonial con mesas de luz"
+          },
+          {
+            "src": "img/dormitorio-placard.webp",
+            "alt": "Habitación, placard con blanquería"
+          },
+          {
+            "src": "img/hidromasaje-1.webp",
+            "alt": "Baño con hidromasaje"
+          },
+          {
+            "src": "img/hidromasaje-2.webp",
+            "alt": "Hidromasaje con revestimiento de piedra"
+          },
+          {
+            "src": "img/bano-1.webp",
+            "alt": "Antebaño con bacha de apoyo"
+          },
+          {
+            "src": "img/antebano.webp",
+            "alt": "Antebaño con secador de cabello y vista al hidromasaje"
+          },
+          {
+            "src": "img/living-comedor.webp",
+            "alt": "Living comedor"
+          },
+          {
+            "src": "img/living-1.webp",
+            "alt": "Living con TV LED"
+          },
+          {
+            "src": "img/living-2.webp",
+            "alt": "Living, TV LED"
+          },
+          {
+            "src": "img/living-3.webp",
+            "alt": "Living con sillones"
+          },
+          {
+            "src": "img/cocina-1.webp",
+            "alt": "Cocina equipada con horno y heladera"
+          },
+          {
+            "src": "img/cocina-2.webp",
+            "alt": "Cocina y comedor"
+          },
+          {
+            "src": "img/cocina-3.webp",
+            "alt": "Cocina con mesa comedor"
+          },
+          {
+            "src": "img/cocina-4.webp",
+            "alt": "Cocina con salida a la piscina"
+          },
+          {
+            "src": "img/parrilla.webp",
+            "alt": "Parrilla cubierta individual con juego de jardín"
+          },
+          {
+            "src": "img/parrilla-noche.webp",
+            "alt": "Parrilla cubierta de noche, frente a la piscina"
+          }
         ]
       }
     ],
@@ -103,36 +229,119 @@
       "Panel de alarma monitoreada",
       "Caja de seguridad",
       "Secador de cabello",
-      "Parrilla privada cubierta",
-      "Estacionamiento privado"
+      "Parrilla privada cubierta"
     ]
   },
   "servicios": {
     "titulo": "Todo para tu descanso",
     "items": [
-      { "icono": "piscina", "titulo": "Piscina con deck y solárium", "texto": "Con reposeras y ducha exterior, y un solárium panorámico." },
-      { "icono": "spa", "titulo": "Hidromasaje", "texto": "En cada unidad, con antebaño y secador de cabello." },
-      { "icono": "parrilla", "titulo": "Parrilla cubierta individual", "texto": "Privada, con juego de jardín." },
-      { "icono": "aire", "titulo": "Aire acondicionado", "texto": "En las habitaciones." },
-      { "icono": "wifi", "titulo": "Wi-Fi", "texto": "Internet segura y gratuita." },
-      { "icono": "tv", "titulo": "TV LED", "texto": "En cada ambiente." },
-      { "icono": "cocina", "titulo": "Cocina completa", "texto": "Totalmente equipada." },
-      { "icono": "seguridad", "titulo": "Seguridad monitoreada", "texto": "Cada unidad cuenta con su panel de alarma y caja de seguridad. Cámaras en todo el complejo." },
-      { "icono": "cochera", "titulo": "Estacionamiento privado", "texto": "Dentro del complejo." }
+      {
+        "icono": "piscina",
+        "titulo": "Piscina con deck y solárium",
+        "texto": "Con reposeras y ducha exterior, y un solárium panorámico."
+      },
+      {
+        "icono": "spa",
+        "titulo": "Hidromasaje",
+        "texto": "En cada unidad, con antebaño y secador de cabello."
+      },
+      {
+        "icono": "parrilla",
+        "titulo": "Parrilla cubierta individual",
+        "texto": "Privada, con juego de jardín."
+      },
+      {
+        "icono": "aire",
+        "titulo": "Aire acondicionado",
+        "texto": "En las habitaciones."
+      },
+      {
+        "icono": "wifi",
+        "titulo": "Wi-Fi",
+        "texto": "Internet segura y gratuita."
+      },
+      {
+        "icono": "tv",
+        "titulo": "TV LED",
+        "texto": "En cada ambiente."
+      },
+      {
+        "icono": "cocina",
+        "titulo": "Cocina completa",
+        "texto": "Totalmente equipada."
+      },
+      {
+        "icono": "seguridad",
+        "titulo": "Seguridad monitoreada",
+        "texto": "Cada unidad cuenta con su panel de alarma y caja de seguridad. Cámaras en todo el complejo."
+      },
+      {
+        "icono": "cochera",
+        "titulo": "Estacionamiento",
+        "texto": "Privado."
+      }
     ]
   },
   "galeria_titulo": "El apart y su entorno",
   "galeria": [
-    { "src": "img/edificio-pileta.webp", "alt": "Edificio y piscina con deck", "cap": "Piscina con deck y solárium", "tam": "w t", "etiqueta": "El complejo" },
-    { "src": "img/pileta-noche.webp", "alt": "Piscina iluminada de noche", "cap": "Piscina de noche" },
-    { "src": "img/pileta.webp", "alt": "Piscina con deck frente a los balcones", "cap": "Piscina con deck" },
-    { "src": "img/frente-1.webp", "alt": "Frente con balcones", "cap": "Frente del apart", "tam": "w", "etiqueta": "Diseño y confort" },
-    { "src": "img/parrilla-noche.webp", "alt": "Parrilla cubierta de noche", "cap": "Parrilla cubierta individual" },
-    { "src": "img/hidromasaje-2.webp", "alt": "Hidromasaje", "cap": "Hidromasaje en cada unidad" },
-    { "src": "img/living-comedor.webp", "alt": "Living comedor", "cap": "Amplio living", "tam": "w", "etiqueta": "Living" },
-    { "src": "img/cocina-3.webp", "alt": "Cocina", "cap": "Cocina totalmente equipada" },
-    { "src": "img/faro.webp", "alt": "Faro entre los médanos", "cap": "Faro entre los médanos" },
-    { "src": "img/medanos.webp", "alt": "Médanos frente al mar", "cap": "Médanos y amplias playas", "tam": "w", "etiqueta": "Las Gaviotas" }
+    {
+      "src": "img/edificio-pileta.webp",
+      "alt": "Edificio y piscina con deck",
+      "cap": "Piscina con deck y solárium",
+      "tam": "w t",
+      "etiqueta": "El complejo"
+    },
+    {
+      "src": "img/pileta-noche.webp",
+      "alt": "Piscina iluminada de noche",
+      "cap": "Piscina de noche"
+    },
+    {
+      "src": "img/pileta.webp",
+      "alt": "Piscina con deck frente a los balcones",
+      "cap": "Piscina con deck"
+    },
+    {
+      "src": "img/frente-1.webp",
+      "alt": "Frente con balcones",
+      "cap": "Frente del apart",
+      "tam": "w",
+      "etiqueta": "Diseño y confort"
+    },
+    {
+      "src": "img/parrilla-noche.webp",
+      "alt": "Parrilla cubierta de noche",
+      "cap": "Parrilla cubierta individual"
+    },
+    {
+      "src": "img/hidromasaje-2.webp",
+      "alt": "Hidromasaje",
+      "cap": "Hidromasaje en cada unidad"
+    },
+    {
+      "src": "img/living-comedor.webp",
+      "alt": "Living comedor",
+      "cap": "Amplio living",
+      "tam": "w",
+      "etiqueta": "Living"
+    },
+    {
+      "src": "img/cocina-3.webp",
+      "alt": "Cocina",
+      "cap": "Cocina totalmente equipada"
+    },
+    {
+      "src": "img/faro.webp",
+      "alt": "Faro entre los médanos",
+      "cap": "Faro entre los médanos"
+    },
+    {
+      "src": "img/medanos.webp",
+      "alt": "Médanos frente al mar",
+      "cap": "Médanos y amplias playas",
+      "tam": "w",
+      "etiqueta": "Las Gaviotas"
+    }
   ],
   "ubicacion": {
     "titulo": "Calle 29 n.º 560, Las Gaviotas",
@@ -140,24 +349,51 @@
     "direccion_mapa": "-37.3343779,-57.0324711",
     "texto": "En Las Gaviotas, Balneario Mar Azul. Disfruta de las ventajas de la ubicación: médanos y amplias playas.",
     "distancias": [
-      { "valor": "Calle 29 n.º 560", "texto": "entre Punta del Indio y Viña del Mar" },
-      { "valor": "GPS", "texto": "-37.3343779, -57.0324711" }
+      {
+        "valor": "Calle 29 n.º 560",
+        "texto": "entre Punta del Indio y Viña del Mar"
+      },
+      {
+        "valor": "GPS",
+        "texto": "-37.3343779, -57.0324711"
+      }
     ]
   },
   "actividades": {
     "titulo": "Disfruta de Las Gaviotas",
     "texto": "Disfruta de las ventajas de la ubicación del Balneario Las Gaviotas: médanos, amplias playas y mucho más.",
     "items": [
-      { "foto": { "src": "img/medanos.webp", "alt": "Médanos y mar" }, "titulo": "Médanos y amplias playas", "texto": "A tu alrededor, médanos y playas amplias para caminar y descansar." },
-      { "foto": { "src": "img/cabalgata-2.webp", "alt": "Caballos ensillados entre los pinos" }, "titulo": "Cabalgatas", "texto": "Caballos ensillados entre los pinos, listos para salir." },
-      { "foto": { "src": "img/cuatriciclos-1.webp", "alt": "Cuatriciclos en la calle de arena" }, "titulo": "Cuatriciclos", "texto": "Para recorrer las calles de arena." }
+      {
+        "foto": {
+          "src": "img/medanos.webp",
+          "alt": "Médanos y mar"
+        },
+        "titulo": "Médanos y amplias playas",
+        "texto": "A tu alrededor, médanos y playas amplias para caminar y descansar."
+      },
+      {
+        "foto": {
+          "src": "img/cabalgata-2.webp",
+          "alt": "Caballos ensillados entre los pinos"
+        },
+        "titulo": "Cabalgatas",
+        "texto": "Caballos ensillados entre los pinos, listos para salir."
+      },
+      {
+        "foto": {
+          "src": "img/cuatriciclos-1.webp",
+          "alt": "Cuatriciclos en la calle de arena"
+        },
+        "titulo": "Cuatriciclos",
+        "texto": "Para recorrer las calles de arena."
+      }
     ]
   },
   "contacto": {
     "whatsapp": "5491140642745",
     "whatsapp_visible": "+54 9 11 4064-2745",
     "email": "info@medano29.com.ar",
-    "texto": "Gracias por comunicarte con Medano29. Haznos saber tus fechas y cuántas personas viajan, y te responderemos con disponibilidad y tarifa.",
+    "texto": "Gracias por comunicarte con Medano29. Por favor, haznos saber cómo podemos ayudarte: tus fechas y cuántas personas viajan.",
     "aviso_destacado": "Atención directa de Médano 29.",
     "aviso": "Escríbenos por WhatsApp o a info@medano29.com.ar."
   },
