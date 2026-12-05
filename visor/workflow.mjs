@@ -66,7 +66,7 @@ export const PASOS_PROSPECTO = [
   {
     id: 'mail', nombre: 'Mail', icono: '✉️', tipo: 'agente', agente: 'redactor',
     descripcion: 'Borrador del mail de diagnóstico + demo. No se envía: lo mandás vos.',
-    prompt: slug => `Redactá el mail de diagnóstico + demo para el prospecto ${slug} (borrador, no se envía). No afirmes que a su web le falta algo que tiene (mirá data/auditoria/${slug}.json → metricas.evidencia y source.json): el visor se lo marca a Marian.`,
+    prompt: slug => `Redactá el mail de diagnóstico + demo para el prospecto ${slug} (borrador, no se envía). Si ya hay un mail.md, escribilo de nuevo con la plantilla y las reglas actuales y reemplazalo; si abajo hay indicaciones o avisos del análisis, corregí eso. No afirmes que a su web le falta algo que tiene (mirá data/auditoria/${slug}.json → metricas.evidencia y source.json): el visor se lo marca a Marian.`,
     chequear(slug, inicio) {
       if (!nuevo(prosp(slug, 'mail.md'), inicio)) return { titulo: 'El redactor no dejó el borrador', detalle: `Falta data/prospectos/${slug}/mail.md`, solucion: 'Reintentá el paso. Si la demo no está publicada, el mail no tiene link: publicala primero.' };
     },

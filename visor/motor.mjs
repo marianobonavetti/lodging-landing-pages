@@ -73,12 +73,12 @@ function armarPaso(def) {
     estado: 'pendiente', inicio: null, fin: null, log: [], resumen: null, error: null, costo: null, resultado: null };
 }
 
-export function crearProspecto(slug, desde = 'construir', nombre = slug) {
+export function crearProspecto(slug, desde = 'construir', nombre = slug, instrucciones = '') {
   const activa = [...ejecuciones.values()].find(e => e.slug === slug && ['corriendo', 'en_cola', 'esperando'].includes(e.estado));
   if (activa) throw new Error(`"${slug}" ya tiene una ejecución en curso.`);
   const i = Math.max(0, PASOS_PROSPECTO.findIndex(p => p.id === desde));
   const e = { id: nuevaId(), tipo: 'prospecto', slug, simulada: simular || undefined, titulo: nombre || slug, creada: Date.now(), estado: 'en_cola',
-    pasos: PASOS_PROSPECTO.map(armarPaso) };
+    pasos: PASOS_PROSPECTO.map(armarPaso), ...(instrucciones ? { instrucciones: String(instrucciones).slice(0, 3000) } : {}) };
   e.pasos.forEach((p, j) => { if (j < i) p.estado = 'saltado'; });
   return registrar(e);
 }
@@ -154,7 +154,8 @@ function correr(e) {
 
   let cmd, args, salidaTexto = '', textoFinal = '', resultadoClaude = null;
   if (def.tipo === 'agente') {
-    const prompt = def.prompt(e.slug);
+    // Indicaciones de Marian para esta corrida (por ejemplo, "Rehacer con IA" del mail con los avisos del análisis).
+    const prompt = def.prompt(e.slug) + (e.instrucciones ? `\n\nIndicaciones para esta versión:\n${e.instrucciones}` : '');
     if (simular) { cmd = process.execPath; args = [join(ROOT, 'visor/simulador.mjs'), def.agente, e.slug || '-', e.arg || '']; }
     else {
       cmd = CONFIG.claude;

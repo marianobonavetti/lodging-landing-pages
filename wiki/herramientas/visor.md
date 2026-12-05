@@ -72,6 +72,8 @@ En **Candidatos** hay una columna chica **WA** con el ícono de WhatsApp (link `
 ## Mail y borrador en Gmail (desde 2026-12-04)
 En Seguimiento (y en Para hacer hoy), **"✉️ Ver mail y crear borrador"** abre el `mail.md` editable (para, asunto, texto), los avisos anti-spam y la captura de la demo en celular. **"Crear borrador en Gmail"** lo deja en Borradores de aurabit.ia@gmail.com (con Reply-To hola@aurabit.com.ar) y pasa el estado a **Borrador creado**; no se envía nada. Configuración y paso a paso de Google en [[gmail]].
 
+**"↻ Rehacer con IA"** (en el mismo diálogo, desde 2026-12-05): vuelve a correr el agente redactor para ese alojamiento y reemplaza el texto. Le pasa los avisos del análisis del mail actual y, si Marian escribe una, su indicación (campo al lado del botón). Si el diálogo está abierto, el texto nuevo aparece solo al terminar. Por dentro es una ejecución del paso Mail con `instrucciones`.
+
 ## Pendiente / ideas
 - Ver `verificacion.md` dentro del visor con formato (hoy se abre como texto).
 - Botón "Enviar" directo y envío escalonado: preparados en `visor/gmail.mjs`, apagados.

@@ -251,7 +251,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tenue); padd
 .dlg-mail { width: min(980px, calc(100% - 32px)); max-height: calc(100vh - 40px); border: 1px solid var(--borde); border-radius: 14px; padding: 16px 20px; background: var(--panel); color: var(--texto); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
 .dlg-mail::backdrop { background: rgba(10,15,20,.45); }
 .dlg-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.dlg-cab h2 { margin: 0; font-size: 18px; }
+.dlg-cab h2 { margin: 0; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--texto); }
 .mail-grid { display: grid; grid-template-columns: 1fr 280px; gap: 18px; margin: 12px 0; }
 .mail-form label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 8px; }
 .mail-form input, .mail-form textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
@@ -289,3 +289,5 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tenue); padd
   .barra { left: 50%; }
   .item { grid-template-columns: 36px 1fr; } .item .bt { grid-column: 1 / -1; justify-content: flex-start; }
 }
+
+.indicaciones { flex: 1; min-width: 220px; font-size: 13px; }

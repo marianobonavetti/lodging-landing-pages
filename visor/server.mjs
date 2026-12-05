@@ -153,7 +153,7 @@ const server = createServer(async (req, res) => {
           const desde = b.desde === 'auto' || !b.desde ? (b.sugeridos?.[s] || 'construir') : b.desde;
           if (!M.esSimulado() && desde === 'construir') await M.actualizarCandidato(s, { seleccionado: 'sí' });
           const nombre = M.leerCandidatos().filas.find(r => M.slugDe(r) === s)?.alojamiento;
-          creadas.push(M.resumen(M.crearProspecto(s, desde, nombre)));
+          creadas.push(M.resumen(M.crearProspecto(s, desde, nombre, b.instrucciones)));
         } catch (err) { errores.push(`${s}: ${err.message}`); }
       }
       if (!creadas.length && errores.length) return fallo(res, errores.join('\n'));

@@ -532,6 +532,9 @@ document.addEventListener('click', accion(async ev => {
 
 // ---------- Mail: ver/editar mail.md y crear el borrador en Gmail (no envía nada) ----------
 let mailActual = null;
+// Ejecución del redactor en curso para este alojamiento (botón "Rehacer con IA").
+const redactando = slug => [...ejecs.values()].find(e => e.slug === slug && ['corriendo', 'en_cola'].includes(e.estado) && e.pasos.some(p => p.id === 'mail' && ['corriendo', 'en_cola'].includes(p.estado)));
+const avisoRedactor = slug => redactando(slug) ? `<div class="aviso-mail">✍️ El agente redactor está escribiendo el mail de nuevo… Cuando termine, el texto se actualiza solo acá.</div>` : '';
 async function abrirMail(slug) {
   mailActual = await api('/api/mail/' + slug);
   pintarMail(); const d = $('#dlgMail'); if (!d.open) d.showModal();
@@ -542,10 +545,10 @@ function pintarMail() {
   const gm = !g.cliente ? `<div class="aviso-mail">Gmail no está configurado todavía: seguí la guía <a href="/archivo?ruta=wiki/herramientas/gmail.md" target="_blank">wiki/herramientas/gmail.md</a> (5 minutos, gratis).</div>`
     : !g.conectado ? `<div class="aviso-mail">Gmail no está conectado. <a href="/api/gmail/conectar"><button class="pri">Conectar Gmail (${esc(g.esperada)})</button></a></div>`
     : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b> · salen desde <b>${esc(g.desde)}</b>${g.replyTo && g.replyTo !== g.desde ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
-  if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}<div class="vacio">Todavía no hay borrador para este prospecto. Lanzá el paso <b>✉️ Mail</b> desde Candidatos (el agente redactor lo escribe).</div>`; return; }
+  if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}${avisoRedactor(m.slug)}<div class="vacio">Todavía no hay mail para este alojamiento.<br><br>${redactando(m.slug) ? '' : '<button class="pri" data-m="rehacer">✍️ Escribirlo con IA</button>'}</div>`; return; }
   const yaCreado = m.borrador ? `<div class="ya-creado">✓ Ya creaste el borrador el ${fecha(m.borrador.fecha)} para ${esc(m.borrador.para || '')}. <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir en Gmail</a><br><span class="sub">Si lo querés rehacer, tocá "Crear de nuevo": saca el anterior de Borradores y deja uno nuevo (si ya lo mandaste o lo borraste, solo crea el nuevo).</span></div>` : '';
   const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : a.revisar ? 'revisar' : ''}">${esc(a.t)}</li>`).join('');
-  $('#dlgMailCuerpo').innerHTML = `${gm}${yaCreado}
+  $('#dlgMailCuerpo').innerHTML = `${gm}${avisoRedactor(m.slug)}${yaCreado}
     <div class="mail-grid">
       <div class="mail-form">
         <label>Para <input data-m="para" list="mailOpciones" value="${esc(m.para)}" placeholder="email del alojamiento"></label>
@@ -563,6 +566,8 @@ function pintarMail() {
     </div>
     <div class="botones">
       <button data-m="guardar">Guardar cambios</button>
+      <button data-m="rehacer" ${redactando(m.slug) ? 'disabled' : ''} title="El agente redactor lo escribe de nuevo teniendo en cuenta los avisos de arriba y tu indicación. Reemplaza el texto de acá.">↻ Rehacer con IA</button>
+      <input data-m="indicaciones" class="indicaciones" placeholder="Indicación para rehacerlo (opcional), ej.: más cálido, mencioná las fotos">
       <button class="pri" data-m="borrador" ${g.conectado ? '' : 'disabled title="Primero conectá Gmail"'} ${m.borrador ? 'title="Saca el borrador anterior de Gmail y crea uno nuevo con lo que ves acá"' : ''}>${m.borrador ? '↻ Crear de nuevo en Gmail' : '📝 Crear borrador en Gmail'}</button>
       <button disabled title="Más adelante: por ahora lo mandás vos desde Gmail">Enviar (pronto)</button>
     </div>
@@ -572,11 +577,21 @@ const datosMail = () => Object.fromEntries(['para', 'asunto', 'cuerpo'].map(k =>
 $('#dlgMailCuerpo').addEventListener('click', accion(async ev => {
   const b = ev.target.closest('[data-m]'); if (!b || b.tagName === 'INPUT' || b.tagName === 'TEXTAREA') return;
   ev.preventDefault();
-  const slug = mailActual.slug, acc = b.dataset.m;
+  const slug = mailActual.slug, acc = b.dataset.m, m0 = mailActual;
   const recargar = async () => { const d = datosMail(); mailActual = await api('/api/mail/' + slug); if (mailActual.existe) Object.assign(mailActual, d); pintarMail(); };
   b.disabled = true;
   try {
     if (acc === 'desconectar') { await api('/api/gmail/desconectar', {}); await recargar(); }
+    if (acc === 'rehacer') {
+      if (m0.existe && !confirm('El agente redactor va a escribir el mail de nuevo y reemplaza este texto (los cambios que no guardaste se pierden). ¿Sigo?')) return;
+      const ind = $('#dlgMailCuerpo [data-m="indicaciones"]')?.value.trim() || '';
+      const avisos = (m0.avisos || []).map(a => '- ' + a.t);
+      const instrucciones = [ind && 'Pedido de Marian: ' + ind, avisos.length && 'Avisos del análisis del mail anterior, corregilos:\n' + avisos.join('\n')].filter(Boolean).join('\n\n');
+      const r = await api('/api/ejecuciones', { slugs: [slug], desde: 'mail', instrucciones });
+      if (r.errores.length) throw new Error(r.errores.join('\n'));
+      r.creadas.forEach(e => ejecs.set(e.id, e)); pintarMail(); pintarLista();
+      toast('El redactor está escribiendo el mail de nuevo. Tarda uno o dos minutos; podés cerrar esta ventana.');
+    }
     if (acc === 'guardar') { const r = await api('/api/mail/' + slug, datosMail()); mailActual = { ...mailActual, ...datosMail(), avisos: r.avisos }; pintarMail(); toast('Guardado en mail.md.'); }
     if (acc === 'captura') { toast('Sacando la captura de la demo en celular…'); await api(`/api/mail/${slug}/captura`, {}); await recargar(); toast('Captura lista.'); }
     if (acc === 'borrador') {
@@ -701,6 +716,13 @@ function conectar() {
       pintarDetalle();
     }
     pintarHoy(); if (!e.slug) pintarCandidatos();
+    // Si el mail de este alojamiento está abierto y el redactor terminó (o falló), se actualiza el diálogo.
+    const pm = e.pasos.find(p => p.id === 'mail'), pmAntes = antes?.pasos.find(p => p.id === 'mail');
+    if (mailActual && e.slug === mailActual.slug && pm && pmAntes && pm.estado !== pmAntes.estado && $('#dlgMail').open) {
+      if (pm.estado === 'ok') { abrirMail(e.slug); toast('El mail nuevo está listo: revisalo antes de crear el borrador.'); }
+      else if (pm.estado === 'error') { pintarMail(); toast('El redactor no pudo rehacer el mail: ' + (pm.error?.titulo || 'mirá Actividad'), true); }
+      else pintarMail();
+    }
     const cambioPasos = !antes || antes.estado !== e.estado || antes.pasos.map(p => p.estado).join() !== e.pasos.map(p => p.estado).join();
     if (cambioPasos) {
       cargarCandidatos();
