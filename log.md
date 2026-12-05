@@ -98,3 +98,6 @@ Menú lateral, ficha por alojamiento, Candidatos con avance y próximo paso, Seg
 
 ## [2026-12-05] herramienta | Auditoría más rápida: 4 sitios a la vez, topes y sin videos ni mapas
 6 sitios se colgaban 4 min cada uno leyendo iframes (mapas, YouTube) sin límite. Ahora: 5 s por lectura de página o frame, 90 s por sitio, 4 sitios a la vez (`--paralelo`), `--solo` con varios slugs, no se descargan videos y se saltean frames de video y mapa. Se anota si tiene video (columna `video`) y la ubicación del mapa (columna `ubicacion`) para usar Google Maps en la landing. Incluye el arreglo de `\bhbook` que hizo el auditor en la Mac.
+
+## [2026-12-05] herramienta | Relevar mide solo; Auditar = revisión con IA de los elegidos
+Marian: el relevamiento termina con la medición sin IA (audit.mjs, estado Medido) y la auditoría con IA corre solo sobre los que elige en Candidatos (estado Auditado). Visor: filtro Sin auditar, botón Auditar con IA, Volver a medir. Agentes auditor y relevador actualizados.

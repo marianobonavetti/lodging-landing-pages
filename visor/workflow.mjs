@@ -75,23 +75,46 @@ export const PASOS_PROSPECTO = [
   },
 ];
 
+// Paso de medición: scripts/audit.mjs con Playwright, sin IA (no gasta tokens). Mide las webs nuevas y pone puntaje.
+const pasoMedir = (rehacer = false) => ({ id: 'medir', nombre: rehacer ? 'Volver a medir todas' : 'Medir webs', icono: '📏', tipo: 'comando',
+  descripcion: 'Abre cada web con un navegador y la puntúa (celular, WhatsApp, precios, reserva, tecnología…). Sin IA: no gasta tokens. 4 a la vez, máximo 90 s por sitio.',
+  comando: () => [process.execPath, join(ROOT, 'scripts/audit.mjs'), ...(rehacer ? ['--rehacer'] : [])],
+  sincronizar: () => ['data/auditoria', 'data/candidatos.csv'] });
+const slugsDe = arg => String(arg || '').split(',').map(x => x.trim()).filter(x => /^[\w-]+$/.test(x));
+
 // Tareas generales (no son de un prospecto): corren solas, sin otras en paralelo, porque reescriben las listas.
+// Relevar = buscar con IA + medir sin IA. Auditar = revisión con IA solo de los que elige Marian (2026-12-05).
 export const TAREAS = {
   relevar: {
     nombre: 'Relevar zona', icono: '🧭',
     pasos: zona => [{ id: 'relevar', nombre: `Relevar ${zona}`, icono: '🧭', tipo: 'agente', agente: 'relevador',
       descripcion: 'Busca alojamientos con web propia y los agrega a sitios.csv.',
-      prompt: () => `Relevá alojamientos con web propia en la zona: ${zona}.`, archivos: () => ['data/relevamiento/sitios.csv'],
-      sincronizar: () => ['data/relevamiento', 'wiki/zonas'] }],
+      prompt: () => `Relevá alojamientos con web propia en la zona: ${zona}. No corras la medición (scripts/audit.mjs): el visor la corre sola cuando terminás.`, archivos: () => ['data/relevamiento/sitios.csv'],
+      sincronizar: () => ['data/relevamiento', 'wiki/zonas'] }, pasoMedir()],
+  },
+  medir: {
+    nombre: 'Medir webs', icono: '📏',
+    pasos: arg => [pasoMedir(arg === '--rehacer')],
   },
   auditar: {
-    nombre: 'Auditar', icono: '📊',
-    pasos: arg => [{ id: 'auditar', nombre: 'Auditar y ordenar', icono: '📊', tipo: 'agente', agente: 'auditor',
-      descripcion: 'Mide cada web con Playwright, revisa capturas y ordena candidatos.csv.',
-      prompt: () => `Auditá las webs relevadas y ordená data/candidatos.csv. Argumentos: ${arg || '(ninguno)'}. En este caso sí podés escribir data/candidatos.csv (lo genera audit.mjs), respetando seleccionado, estado y notas.`,
-      archivos: () => ['data/candidatos.csv'],
-      sincronizar: () => ['data/auditoria', 'data/candidatos.csv', 'wiki/prospectos'],
-      chequear(_, inicio) { if (!nuevo(join(ROOT, 'data/candidatos.csv'), inicio)) return { titulo: 'No se actualizó data/candidatos.csv', solucion: 'Mirá el registro: si las webs no cargan, ¿hay internet? El auditor tiene que correr en la Mac.' }; } }],
+    nombre: 'Auditar con IA', icono: '🔎',
+    pasos: arg => {
+      const slugs = slugsDe(arg);
+      return [{ id: 'auditar', nombre: slugs.length ? `Auditar ${slugs.length === 1 ? slugs[0] : slugs.length + ' alojamientos'}` : 'Auditar los medidos', icono: '🔎', tipo: 'agente', agente: 'auditor',
+        descripcion: 'El agente auditor mira capturas y métricas, confirma la reserva online y escribe el diagnóstico. Solo de los elegidos.',
+        prompt: () => `Auditá con IA ${slugs.length ? 'solo estos alojamientos (ya están medidos): ' + slugs.join(', ') : 'los alojamientos en estado "Medido" de data/candidatos.csv'}. La medición ya está hecha: no corras scripts/audit.mjs completo (si una medición salió mal, repetila con --solo <slug>). Podés escribir notas y reserva_revisada en data/candidatos.csv y correr --repuntuar; respetá seleccionado y estado (el visor pasa el estado a "Auditado").`,
+        archivos: () => ['data/candidatos.csv'],
+        sincronizar: () => ['data/auditoria', 'data/candidatos.csv', 'wiki/prospectos'],
+        // Al terminar bien, los revisados pasan de "Medido" a "Auditado".
+        async alTerminar({ leerCandidatos, actualizarCandidato, slugDe }) {
+          const filas = leerCandidatos().filas, objetivo = slugs.length ? slugs : filas.filter(r => r.estado === 'Medido').map(slugDe);
+          for (const sl of objetivo) {
+            const r = filas.find(x => slugDe(x) === sl);
+            if (r && (!r.estado || r.estado === 'Medido')) await actualizarCandidato(sl, { estado: 'Auditado' });
+          }
+          return objetivo.length;
+        } }];
+    },
   },
 };
 

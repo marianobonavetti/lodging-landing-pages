@@ -12,6 +12,9 @@
 //   solo se anota que el sitio tiene video (metricas.videos) y de los mapas se saca la ubicación (metricas.ubicacion)
 //   para ponerla después con Google Maps en la landing.
 // Conserva las columnas que se completan a mano en candidatos.csv: seleccionado, estado, notas, reserva_revisada.
+// Es la MEDICIÓN (sin IA, no gasta tokens): corre sola al final de Relevar y deja las filas nuevas en estado "Medido".
+// La auditoría con IA (agente auditor: capturas, reserva, diagnóstico) se hace después solo sobre los que elige Marian
+// y pasa el estado a "Auditado" (2026-12-05).
 // playwright se carga solo si hay que abrir webs (--repuntuar no lo necesita)
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -318,7 +321,7 @@ const filas = sitios.map(s => {
   const p = previo[s.slug] || {};
   // Sin auditoría (todavía no se corrió o se borró para rehacerla): si ya avanzó en el workflow, la fila se
   // conserva tal cual para no perder su estado (el visor la necesita); si no, aparece cuando se audite.
-  if (!a) return p.estado && p.estado !== 'Auditado' ? { ...p, slug: s.slug } : null;
+  if (!a) return p.estado && !['Auditado', 'Medido'].includes(p.estado) ? { ...p, slug: s.slug } : null;
   const m = a.metricas;
   // Se repuntúa siempre con las reglas actuales y con lo que el auditor confirmó a mano en reserva_revisada.
   m.reservaRevisada = SI(p.reserva_revisada) ? true : NO(p.reserva_revisada) ? false : undefined;
@@ -344,7 +347,7 @@ const filas = sitios.map(s => {
     video: m.error || !m.videos ? '' : m.videos.length ? 'Sí' : 'No', // vacío = auditado antes de medir videos
     ubicacion: !m.ubicacion ? '' : m.ubicacion.lat != null ? `${m.ubicacion.lat},${m.ubicacion.lng}${m.ubicacion.lugar ? ' (' + m.ubicacion.lugar + ')' : ''}` : m.ubicacion.busqueda || m.ubicacion.url,
     email: s.email || m.emails[0] || '', telefono: s.telefono || m.phones[0] || '',
-    seleccionado: p.seleccionado || '', estado: p.estado || 'Auditado', notas: p.notas || '', auditado: a.fecha,
+    seleccionado: p.seleccionado || '', estado: p.estado || 'Medido', notas: p.notas || '', auditado: a.fecha,
   };
 }).filter(Boolean);
 // Orden: prioridad, puntaje desc; a igual puntaje primero las SIN reserva online (Marian: todavía no hay backend de reservas)

@@ -23,7 +23,8 @@
     <input id="zona" placeholder="Zona, ej. Mar Azul" aria-label="Zona a relevar">
     <button class="sec" title="Busca alojamientos con web propia en esa zona">🧭 Relevar</button>
   </form>
-  <button id="btnAuditar" class="nav-item" title="Mide todas las webs nuevas y ordena data/candidatos.csv">📊 Auditar webs</button>
+  <button id="btnMedir" class="nav-item" title="Vuelve a medir todas las webs con el navegador (sin IA, no gasta tokens). Relevar ya mide las nuevas solo.">📏 Volver a medir</button>
+  <p class="nav-ayuda">Relevar busca con IA y mide las webs (sin IA). Después elegís en Candidatos cuáles auditar con IA.</p>
 </nav>
 
 <main>
@@ -33,7 +34,7 @@
   </section>
 
   <section id="v-candidatos" class="vista">
-    <header class="cab"><h1>Candidatos</h1><p class="sub">Webs auditadas, ordenadas por puntaje. Tocá una fila para ver todo; tildá varias para lanzarlas juntas.</p></header>
+    <header class="cab"><h1>Candidatos</h1><p class="sub">Webs medidas, ordenadas por puntaje. Tildá las que te interesan y auditalas con IA; después, a construir. Tocá una fila para ver todo.</p></header>
     <div class="filtros">
       <div id="chipsCand" class="chips"></div>
       <select id="fPrioridad" aria-label="Prioridad"><option value="">Prioridad: todas</option><option value="A">Prioridad A</option><option value="B">Prioridad B</option><option value="C">Prioridad C</option></select>
@@ -53,6 +54,7 @@
       <label>Empezar desde
         <select id="desde"><option value="auto">Según su estado</option></select>
       </label>
+      <button id="btnAuditarSel">🔎 Auditar con IA</button>
       <button id="btnLanzar" class="pri">▶ Lanzar</button>
     </div>
   </section>

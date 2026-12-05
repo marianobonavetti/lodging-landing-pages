@@ -8,8 +8,8 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 
 | Paso | Comando | Agente | Entra | Sale |
 |---|---|---|---|---|
-| 1. Relevar | `/relevar <zona>` | `relevador` | una zona | filas nuevas en `data/relevamiento/sitios.csv` |
-| 2. Auditar y ordenar | `/auditar` | `auditor` | `sitios.csv` | `data/candidatos.csv` ordenado por puntaje + capturas en `data/auditoria/` |
+| 1. Relevar y medir | `/relevar <zona>`, después `node scripts/audit.mjs` | `relevador` + script (sin IA) | una zona | filas nuevas en `sitios.csv` y medidas en `data/candidatos.csv` (estado `Medido`, con puntaje) + capturas en `data/auditoria/` |
+| 2. Auditar con IA | `/auditar <slug,slug…>` | `auditor` | los que elige Marian en Candidatos | capturas revisadas, reserva confirmada, diagnóstico; estado `Auditado` |
 | 3. Elegir | `/candidatos` | (vos + Marian) | `candidatos.csv` | `seleccionado = sí` en los que se construyen |
 | 4. Construir | `/construir <slug>` | `constructor` | web vieja | `data/prospectos/<slug>/{source.json, content.json}`, `sites/<slug>/` |
 | 5. Verificar | `/verificar <slug>` | `verificador` | `source.json` vs landing | `data/prospectos/<slug>/verificacion.md` |
@@ -19,7 +19,7 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 
 **Visor:** `npm run visor` abre una web local (http://localhost:4321) para elegir candidatos, lanzar estos pasos en paralelo, aprobar publicaciones y ver errores por paso. Cada paso que sale bien se commitea y se sube solo a la rama actual (`visor/git.mjs`, `VISOR_GIT=0` lo apaga). Ver [[visor]] (`wiki/herramientas/visor.md`).
 
-La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Borrador creado → Mail enviado → Respondió / Vendido / Descartado`. Después de publicar, el detalle (fechas de mail y WhatsApp, "Toca WhatsApp") vive en `data/seguimiento.json` y se maneja desde la pestaña Seguimiento del visor ([[whatsapp-seguimiento]]).
+La columna `estado` de `candidatos.csv` sigue el recorrido: `Medido → Auditado → Demo armada → Verificada → Publicada → Borrador creado → Mail enviado → Respondió / Vendido / Descartado`. Después de publicar, el detalle (fechas de mail y WhatsApp, "Toca WhatsApp") vive en `data/seguimiento.json` y se maneja desde la pestaña Seguimiento del visor ([[whatsapp-seguimiento]]).
 
 ## Reglas que no se rompen
 - **El mail solo dice cosas verídicas de su web.** El auditor recorre la portada y las secciones del menú; nada de "no tiene X" sin evidencia en `data/auditoria/<slug>.json` y `source.json`. El visor lo avisa, no bloquea: Marian decide.
@@ -29,7 +29,7 @@ La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo a
 - El verificador es otro agente que el constructor, para que la revisión sea independiente.
 
 ## Scripts (Node 20+, `npm install` una vez; `fotos.py` usa Pillow)
-- `node scripts/audit.mjs [--rehacer|--solo <slug>|--repuntuar]` — mide cada web con Playwright y puntúa (reglas en `scripts/lib/score.mjs`, explicadas en `wiki/criterios/puntaje.md`).
+- `node scripts/audit.mjs [--rehacer|--solo <slug,…>|--repuntuar|--paralelo N]` — **medición sin IA**: mide cada web con Playwright (4 a la vez, tope 90 s por sitio; videos y mapas no se abren: anota `video` y `ubicacion`) y puntúa (reglas en `scripts/lib/score.mjs`, explicadas en `wiki/criterios/puntaje.md`).
 - `node scripts/extract.mjs <slug> [url]` — recorre la web vieja: textos, contactos, precios, fotos.
 - `python3 scripts/fotos.py <slug> [--recorte-arriba N --recorte-abajo M]` — limpia y pasa fotos a WebP.
 - `node scripts/build.mjs <slug> [--final]` — `content.json` + `templates/lodging/` → `sites/<slug>/index.html`.

@@ -60,14 +60,16 @@ document.querySelectorAll('.nav-item[data-vista]').forEach(b => b.onclick = () =
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h.startsWith('ej=')) abrirEjecucion(h.slice(3)); else irA(h, { hash: false }); });
 
 // ---------- Etapas y próximo paso ----------
-const ETAPAS = ['Demo', 'Verificada', 'Publicada', 'Borrador', 'Mail enviado', 'Respuesta'];
-const NIVEL = { 'Demo armada': 1, Verificada: 2, Publicada: 3, 'Borrador creado': 4, 'Mail enviado': 5, 'Toca WhatsApp': 5, 'WhatsApp enviado': 5, 'Respondió': 6, Vendido: 6, Cerrado: 6 };
+const ETAPAS = ['Auditada', 'Demo', 'Verificada', 'Publicada', 'Borrador', 'Mail enviado', 'Respuesta'];
+const NIVEL = { Auditado: 1, 'Demo armada': 2, Verificada: 3, Publicada: 4, 'Borrador creado': 5, 'Mail enviado': 6, 'Toca WhatsApp': 6, 'WhatsApp enviado': 6, 'Respondió': 7, Vendido: 7, Cerrado: 7 };
 const POST_DEMO = ['Publicada', 'Borrador creado', 'Mail enviado', 'Respondió', 'Vendido', 'Descartado'];
 const segDe = slug => seg.filas.find(f => f.slug === slug);
 const ejecDe = c => c.ejecucion ? ejecs.get(c.ejecucion) : null;
+// Auditoría con IA en curso que incluye a este alojamiento (es una tarea general, no del prospecto).
+const auditandoDe = c => [...ejecs.values()].find(e => e.tipo === 'auditar' && ['corriendo', 'en_cola'].includes(e.estado) && (!e.arg ? c.estado === 'Medido' : e.arg.split(',').includes(c.slug)));
 function nivelDe(c) {
   const f = segDe(c.slug);
-  if (f) return f.estado === 'Cerrado' ? (f.fechas.respondio ? 6 : f.fechas.mail_enviado ? 5 : 3) : NIVEL[f.estado] ?? 3;
+  if (f) return f.estado === 'Cerrado' ? (f.fechas.respondio ? 7 : f.fechas.mail_enviado ? 6 : 4) : NIVEL[f.estado] ?? 4;
   return NIVEL[c.estado] || 0;
 }
 // Grupo de un candidato para los filtros.
@@ -75,6 +77,7 @@ function grupoCand(c) {
   const ex = ejecDe(c);
   if (ex?.estado === 'esperando' || (!ex && c.ultima?.estado === 'error')) return 'tuok';
   if (c.estado === 'Descartado') return 'descartados';
+  if (c.estado === 'Medido' || c.estado === 'Sin auditar') return auditandoDe(c) ? 'proceso' : 'medidos';
   if (ex || ['Demo armada', 'Verificada'].includes(c.estado)) return 'proceso';
   if (POST_DEMO.includes(c.estado)) return 'publicadas';
   return 'sin';
@@ -91,6 +94,8 @@ function proximo(c) {
   if (ex) return { txt: 'Ver en curso…', attrs: `data-act="ej" data-id="${ex.id}"` };
   if (c.ultima?.estado === 'error') return { txt: 'Ver error', attrs: `data-act="ej" data-id="${c.ultima.id}"`, cls: 'peligro' };
   if (fuente === 'sitios') return null;
+  const au = auditandoDe(c);
+  if (au) return { txt: 'Auditando…', attrs: `data-act="ej" data-id="${au.id}"` };
   const lanzar = (txt, desde, cls = 'pri') => ({ txt, attrs: `data-act="lanzar" data-slug="${esc(c.slug)}" data-desde="${desde}"`, cls });
   switch (c.estado) {
     case 'Demo armada': return lanzar('🔎 Verificar', 'verificar');
@@ -98,20 +103,21 @@ function proximo(c) {
     case 'Publicada': return c.archivos?.mail ? { txt: '✉️ Ver mail', attrs: `data-act="mail" data-slug="${esc(c.slug)}"`, cls: 'pri' } : lanzar('✉️ Escribir mail', 'mail');
     case 'Borrador creado': case 'Mail enviado': case 'Respondió': return { txt: 'Seguimiento →', attrs: `data-act="ficha" data-slug="${esc(c.slug)}"` };
     case 'Vendido': case 'Descartado': return null;
+    case 'Medido': return { txt: '🔎 Auditar', attrs: `data-act="auditar" data-slug="${esc(c.slug)}"`, cls: 'pri' };
     default: return lanzar('🛠 Construir', 'construir', '');
   }
 }
-const estTxt = c => { const ex = ejecDe(c); return ex ? (ex.estado === 'esperando' ? 'Esperando tu OK' : (ex.pasos.find(p => p.estado === 'corriendo')?.nombre || 'En cola') + '…') : !ex && c.ultima?.estado === 'error' ? 'Con error' : c.estado || ''; };
+const estTxt = c => { const ex = ejecDe(c); if (!ex && auditandoDe(c)) return 'Auditando con IA…'; if (!ex && c.estado === 'Medido') return 'Medido, sin auditar'; return ex ? (ex.estado === 'esperando' ? 'Esperando tu OK' : (ex.pasos.find(p => p.estado === 'corriendo')?.nombre || 'En cola') + '…') : !ex && c.ultima?.estado === 'error' ? 'Con error' : c.estado || ''; };
 const btnProximo = c => { const p = proximo(c); return p ? boton(p.txt, p.attrs, p.cls) : ''; };
 
 // ---------- Candidatos ----------
 async function cargarCandidatos() {
   const d = await api('/api/candidatos'); cands = d.filas; fuente = d.fuente;
   $('#nCand').textContent = cands.filter(c => c.estado !== 'Descartado').length || '';
-  $('#fuenteAviso').textContent = fuente === 'sitios' ? 'Todavía no hay ranking: muestro data/relevamiento/sitios.csv. Tocá "Auditar" (abajo a la izquierda) para armar candidatos.csv.' : '';
+  $('#fuenteAviso').textContent = fuente === 'sitios' ? 'Todavía no hay puntajes: muestro data/relevamiento/sitios.csv. Tocá "📏 Medir webs" (abajo a la izquierda) para medirlas.' : '';
   pintarCandidatos(); pintarHoy(); repintarFicha();
 }
-const CHIPS_CAND = [['todos', 'Todos'], ['sin', 'Sin empezar'], ['proceso', 'En proceso'], ['tuok', 'Necesitan tu OK'], ['publicadas', 'Publicadas'], ['descartados', 'Descartados']];
+const CHIPS_CAND = [['todos', 'Todos'], ['medidos', 'Sin auditar'], ['sin', 'Auditados'], ['proceso', 'En proceso'], ['tuok', 'Necesitan tu OK'], ['publicadas', 'Publicadas'], ['descartados', 'Descartados']];
 function filtrados() {
   const q = $('#buscar').value.toLowerCase(), pr = $('#fPrioridad').value;
   return cands.filter(c => (filtroCand === 'todos' ? grupoCand(c) !== 'descartados' : grupoCand(c) === filtroCand) && (!pr || c.prioridad === pr)
@@ -147,8 +153,19 @@ $('#selTodos').onchange = e => { for (const c of filtrados()) if (!c.ejecucion) 
 ['#buscar', '#fPrioridad'].forEach(s => $(s).addEventListener('input', pintarCandidatos));
 function pintarBarra() {
   $('#barraLanzar').hidden = elegidos.size === 0 || vista !== 'candidatos';
+  const medidos = cands.filter(c => elegidos.has(c.slug) && c.estado === 'Medido').length;
+  $('#btnAuditarSel').textContent = `🔎 Auditar con IA${medidos && medidos !== elegidos.size ? ` (${medidos} sin auditar)` : ''}`;
+  $('#btnAuditarSel').className = medidos === elegidos.size ? 'pri' : '';
+  $('#btnLanzar').className = medidos === elegidos.size ? '' : 'pri';
   $('#nElegidos').innerHTML = `<b>${elegidos.size}</b> elegido${elegidos.size === 1 ? '' : 's'}`;
 }
+$('#btnAuditarSel').onclick = accion(async () => {
+  const slugs = [...elegidos];
+  const [e] = await api('/api/ejecuciones', { tarea: 'auditar', arg: slugs.join(',') });
+  ejecs.set(e.id, e); elegidos.clear();
+  toast(`Auditando con IA ${slugs.length === 1 ? '1 alojamiento' : slugs.length + ' alojamientos'}. Lo ves en Actividad.`);
+  pintarCandidatos(); pintarLista(); pintarHoy();
+});
 $('#btnLanzar').onclick = accion(async () => {
   const slugs = [...elegidos], desde = $('#desde').value;
   const sugeridos = Object.fromEntries(cands.filter(c => elegidos.has(c.slug)).map(c => [c.slug, c.sugerido]));
@@ -175,7 +192,7 @@ $('#formRelevar').onsubmit = accion(async ev => {
   const [e] = await api('/api/ejecuciones', { tarea: 'relevar', arg: zona }); $('#zona').value = '';
   ejecs.set(e.id, e); abrirEjecucion(e.id);
 });
-$('#btnAuditar').onclick = accion(async () => { const [e] = await api('/api/ejecuciones', { tarea: 'auditar' }); ejecs.set(e.id, e); abrirEjecucion(e.id); });
+$('#btnMedir').onclick = accion(async () => { const [e] = await api('/api/ejecuciones', { tarea: 'medir', arg: fuente === 'candidatos' ? '--rehacer' : '' }); ejecs.set(e.id, e); abrirEjecucion(e.id); });
 
 // ---------- Para hacer hoy ----------
 // Lo que espera algo de Marian. Cada ítem trae el botón para resolverlo ahí mismo.
@@ -212,6 +229,7 @@ function pintarHoy() {
   $('#nHoy').hidden = !total; $('#nHoy').textContent = total;
   if (vista !== 'hoy') return;
   const sinEmpezarA = cands.filter(c => grupoCand(c) === 'sin' && c.prioridad === 'A').length;
+  const sinAuditarAB = cands.filter(c => grupoCand(c) === 'medidos' && ['A', 'B'].includes(c.prioridad)).length;
   const corriendo = [...ejecs.values()].filter(e => ['corriendo', 'en_cola'].includes(e.estado));
   const esperando = seg.filas.filter(f => ['Mail enviado', 'WhatsApp enviado', 'Toca WhatsApp'].includes(f.estado)).length;
   const kpi = (t, n, act) => `<button class="kpi" ${act}><span class="sub">${t}</span><b>${n}</b></button>`;
@@ -219,13 +237,14 @@ function pintarHoy() {
   const bloque = (t, xs) => xs.length ? `<h2>${t}</h2><div class="items">${xs.map(item).join('')}</div>` : '';
   $('#hoyCuerpo').innerHTML = `
     <div class="kpis">
-      ${kpi('Candidatos A sin empezar', sinEmpezarA, 'data-act="ir" data-vista="candidatos" data-chip="sin"')}
+      ${kpi('A y B sin auditar', sinAuditarAB, 'data-act="ir" data-vista="candidatos" data-chip="medidos"')}
+      ${kpi('Auditados A sin empezar', sinEmpezarA, 'data-act="ir" data-vista="candidatos" data-chip="sin"')}
       ${kpi('Corriendo ahora', corriendo.length, 'data-act="ir" data-vista="actividad"')}
       ${kpi('Demos publicadas', seg.filas.length, 'data-act="ir" data-vista="seguimiento" data-chip="todos"')}
       ${kpi('Esperando respuesta', esperando, 'data-act="ir" data-vista="seguimiento" data-chip="esperando"')}
     </div>
     ${total ? bloque('Tu decisión', decision) + bloque('Mensajes para mandar', mensajes) + bloque('Respuestas para cerrar', cierres)
-      : `<div class="vacio grande">✓ No hay nada esperándote.${sinEmpezarA ? `<br><button class="pri" data-act="ir" data-vista="candidatos" data-chip="sin">Ver los ${sinEmpezarA} candidatos A sin empezar</button>` : ''}</div>`}
+      : `<div class="vacio grande">✓ No hay nada esperándote.${sinAuditarAB ? `<br><button class="pri" data-act="ir" data-vista="candidatos" data-chip="medidos">Elegir cuáles auditar (${sinAuditarAB} A y B sin auditar)</button>` : sinEmpezarA ? `<br><button class="pri" data-act="ir" data-vista="candidatos" data-chip="sin">Ver los ${sinEmpezarA} auditados A sin empezar</button>` : ''}</div>`}
     ${corriendo.length ? `<h2>Corriendo ahora</h2><div class="items">${corriendo.map(e => { const p = e.pasos.find(p => p.estado === 'corriendo');
       return `<div class="item run"><div class="ic">${p?.icono || '⏳'}</div><div class="txt"><b>${esc(e.titulo)}</b> · ${p ? esc(p.nombre) + ' · ' + dur(p.inicio) : 'en cola'}<div class="sub">${esc(p?.ultima || '')}</div></div><div class="bt">${boton('Ver', `data-act="ej" data-id="${e.id}"`)}</div></div>`; }).join('')}</div>` : ''}`;
 }
@@ -505,6 +524,7 @@ document.addEventListener('click', accion(async ev => {
   t.disabled = true;
   try {
     if (act === 'lanzar') await lanzar(slug, t.dataset.desde);
+    if (act === 'auditar') { const [e] = await api('/api/ejecuciones', { tarea: 'auditar', arg: slug }); ejecs.set(e.id, e); toast(`${cands.find(c => c.slug === slug)?.alojamiento || slug}: auditando con IA.`); pintarCandidatos(); pintarLista(); pintarHoy(); }
     if (act === 'aprobar') { const r = await api(`/api/ejecuciones/${id}/aprobar`, {}); ejecs.set(r.id, r); toast('Aprobada: arranca la publicación.'); pintarLista(); pintarHoy(); }
     if (act === 'reintentar') { const r = await api(`/api/ejecuciones/${id}/reintentar`, t.dataset.desde ? { desde: t.dataset.desde } : {}); ejecs.set(r.id, r); toast('Reintentando.'); pintarLista(); pintarHoy(); }
   } finally { if (document.contains(t)) t.disabled = false; }
@@ -680,7 +700,7 @@ function conectar() {
       if (corriendo && antes?.pasos.find(x => x.id === corriendo.id)?.estado !== corriendo.estado) pasoSel = corriendo.id;
       pintarDetalle();
     }
-    pintarHoy();
+    pintarHoy(); if (!e.slug) pintarCandidatos();
     const cambioPasos = !antes || antes.estado !== e.estado || antes.pasos.map(p => p.estado).join() !== e.pasos.map(p => p.estado).join();
     if (cambioPasos) {
       cargarCandidatos();

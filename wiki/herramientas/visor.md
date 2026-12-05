@@ -15,7 +15,9 @@ Menú a la izquierda y una **ficha lateral** por alojamiento: tocar cualquier fi
 - **Seguimiento**: tabla (una fila por demo publicada) con filtros, métricas arriba y el registro de la respuesta en la ficha. Ver "Respuestas y métricas".
 - **Actividad**: las ejecuciones (lo que antes era la pestaña Ejecuciones).
 - **Costos**: tokens por demo y por paso. Ver "Costos".
-- Relevar y Auditar quedaron abajo en el menú ("Buscar nuevos").
+- **Relevar = buscar con IA + medir sin IA** (Marian, 2026-12-05): al terminar el relevador corre solo `scripts/audit.mjs` (paso "Medir webs", no gasta tokens) y los nuevos aparecen en Candidatos con puntaje, en estado `Medido` (filtro **Sin auditar**).
+- **Auditar = revisión con IA solo de los elegidos**: se tildan en Candidatos y "🔎 Auditar con IA" (o el botón de la fila) corre el agente auditor con esos slugs; al terminar pasan a `Auditado`. Es la parte que gasta tokens.
+- "📏 Volver a medir" (menú) mide de nuevo todas las webs, sin IA.
 
 ## Respuestas y métricas (desde 2026-12-05)
 En la ficha de una demo, bloque **Respuesta**: Respondió / Aceptó / No aceptó / Nunca respondió, más por dónde respondió (Mail, WhatsApp, Teléfono…), cómo viene (Interesado, Lo está pensando, Pide más info, No le interesa), qué dijeron (texto libre) y, si no aceptó, el **motivo** (obligatorio). Aceptó cierra como Vendido y No aceptó / Nunca respondió como Descartado (así sigue en `candidatos.csv`). Se guarda en `data/seguimiento.json` (`respuesta`, `motivo`). Las listas están en `visor/seguimiento.mjs` (`CANALES`, `INTERES`, `MOTIVOS`): primera versión, a iterar con Marian.

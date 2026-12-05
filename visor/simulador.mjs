@@ -22,6 +22,11 @@ const GUIONES = {
   relevador: [['WebSearch', { query: `cabañas ${extra}` }], ['WebFetch', { url: 'https://www.gesell.gob.ar' }], ['Edit', { file_path: 'data/relevamiento/sitios.csv' }]],
 };
 
+if (agente === 'comando' && extra === 'medir') { // audit.mjs simulado (medición sin IA)
+  console.log('Auditando 9 sitios, 4 a la vez (tope 90 s por sitio)…');
+  for (let i = 1; i <= 9; i++) { await espera(400); console.log(`[${i}] Alojamiento ${i} (http://ejemplo-${i}.com.ar) → ${30 + i * 6} (${i > 6 ? 'A' : i > 3 ? 'B' : 'C'}) · ${8 + i} s`); }
+  console.log('✓ data/candidatos.csv (simulado)'); process.exit(0);
+}
 if (agente === 'comando') { // deploy.mjs simulado
   console.log(`[simulado] node scripts/build.mjs ${slug}`); await espera(600);
   console.log(`[simulado] node scripts/verify.mjs ${slug}\n✓ Lista para publicar: 0 errores`); await espera(800);

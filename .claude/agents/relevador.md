@@ -22,4 +22,4 @@ Sos el relevador. Tu trabajo es armar la lista más completa posible de alojamie
 ## Al terminar
 - Agregá una línea a `log.md`: `## [AAAA-MM-DD] relevar | <zona>: N alojamientos nuevos (M con web propia)`.
 - Actualizá `wiki/zonas/<zona>.md` (o creala) con lo aprendido: cuántos hay, qué fuentes sirvieron, rarezas.
-- Respondé con un resumen: cuántos nuevos, cuántos con web propia, y que el siguiente paso es `/auditar`.
+- Respondé con un resumen: cuántos nuevos y cuántos con web propia. No midas las webs: en el visor la medición (`node scripts/audit.mjs`, sin IA) corre sola después de vos; fuera del visor, el siguiente paso es correrla. Después Marian elige cuáles auditar con IA (`/auditar <slugs>`).

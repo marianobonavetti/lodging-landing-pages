@@ -86,7 +86,10 @@ export function crearTarea(tipo, arg) {
   const t = TAREAS[tipo]; if (!t) throw new Error('Tarea desconocida: ' + tipo);
   if (tipo === 'relevar' && !arg) throw new Error('Decime qué zona relevar.');
   const defs = t.pasos(arg);
-  const e = { id: nuevaId(), tipo, arg, exclusiva: true, simulada: simular || undefined, titulo: tipo === 'relevar' ? `Relevar ${arg}` : 'Auditar' + (arg ? ' ' + arg : ''),
+  const n = String(arg || '').split(',').filter(Boolean).length;
+  const titulo = { relevar: `Relevar ${arg}`, medir: arg === '--rehacer' ? 'Volver a medir todas' : 'Medir webs',
+    auditar: n === 1 ? `Auditar ${arg}` : n ? `Auditar ${n} alojamientos` : 'Auditar los medidos' }[tipo];
+  const e = { id: nuevaId(), tipo, arg, exclusiva: true, simulada: simular || undefined, titulo,
     creada: Date.now(), estado: 'en_cola', pasos: defs.map(armarPaso) };
   return registrar(e);
 }
@@ -162,7 +165,7 @@ function correr(e) {
     logPaso(e, p, 'info', `▶ Agente ${def.agente}: ${prompt}`);
   } else {
     [cmd, ...args] = def.comando(e.slug);
-    if (simular) args = [join(ROOT, 'visor/simulador.mjs'), 'comando', e.slug, p.id];
+    if (simular) args = [join(ROOT, 'visor/simulador.mjs'), 'comando', e.slug || '-', p.id];
     if (simular) cmd = process.execPath;
     logPaso(e, p, 'info', `▶ ${[cmd.split('/').pop(), ...args.map(a => a.replace(ROOT + '/', ''))].join(' ')}`);
   }
@@ -230,6 +233,10 @@ function correr(e) {
         try { await actualizarCandidato(e.slug, cambios); logPaso(e, p, 'info', `candidatos.csv → estado "${def.estadoAlTerminar}"`); }
         catch (err) { logPaso(e, p, 'err', 'No pude actualizar candidatos.csv: ' + err.message); }
       }
+    }
+    if (p.estado === 'ok' && def.alTerminar && !simular) {
+      try { const n = await def.alTerminar({ leerCandidatos, actualizarCandidato, slugDe }); logPaso(e, p, 'info', `candidatos.csv → ${n} en estado "Auditado"`); }
+      catch (err) { logPaso(e, p, 'err', 'No pude actualizar candidatos.csv: ' + err.message); }
     }
     if (p.estado === 'ok' && CONFIG.git && !simular && def.sincronizar) {
       const rutas = [...def.sincronizar(e.slug), 'data/candidatos.csv', 'log.md', 'index.md'];
