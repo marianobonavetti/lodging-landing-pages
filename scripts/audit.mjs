@@ -341,7 +341,7 @@ const filas = sitios.map(s => {
     whatsapp: m.whatsapp ? (m.whatsappLink === false ? 'Escrito, sin botón' : 'Sí') : 'No',
     precios: m.error ? '' : m.prices ? 'Sí' : m.preciosEnImagen ? 'En imagen' : 'No',
     paginas_revisadas: (m.paginasRevisadas || []).length || '',
-    video: m.error ? '' : (m.videos || []).length ? 'Sí' : 'No',
+    video: m.error || !m.videos ? '' : m.videos.length ? 'Sí' : 'No', // vacío = auditado antes de medir videos
     ubicacion: !m.ubicacion ? '' : m.ubicacion.lat != null ? `${m.ubicacion.lat},${m.ubicacion.lng}${m.ubicacion.lugar ? ' (' + m.ubicacion.lugar + ')' : ''}` : m.ubicacion.busqueda || m.ubicacion.url,
     email: s.email || m.emails[0] || '', telefono: s.telefono || m.phones[0] || '',
     seleccionado: p.seleccionado || '', estado: p.estado || 'Auditado', notas: p.notas || '', auditado: a.fecha,
