@@ -171,9 +171,11 @@ function correr(e) {
     logPaso(e, p, 'info', `▶ ${[cmd.split('/').pop(), ...args.map(a => a.replace(ROOT + '/', ''))].join(' ')}`);
   }
 
-  const hijo = spawn(cmd, args, { cwd: ROOT, env: { ...process.env, FORCE_COLOR: '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // detached: el paso corre en su propio grupo de procesos, así al cortarlo caen también los hijos
+  // que haya dejado vivos (p. ej. un `npm run preview` que el agente no pudo apagar).
+  const hijo = spawn(cmd, args, { cwd: ROOT, env: { ...process.env, FORCE_COLOR: '0' }, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   procesos.set(e.id, hijo);
-  let buf = '';
+  let buf = '', cortadoTrasResultado = false, timerCorte = null;
   hijo.stdout.on('data', d => {
     const s = d.toString(); salidaTexto += s;
     if (def.tipo !== 'agente') return logPaso(e, p, 'out', s);
@@ -193,13 +195,21 @@ function correr(e) {
         if (ev.result) textoFinal = ev.result;
         p.costo = { usd: ev.total_cost_usd, turnos: ev.num_turns, ms: ev.duration_ms, tokens: tokensDe(ev.usage) };
         for (const d of ev.permission_denials || []) logPaso(e, p, 'err', `Permiso negado: ${d.tool_name} ${JSON.stringify(d.tool_input || {}).slice(0, 200)}`);
+        // El agente ya terminó. Si en 10 s el proceso no se cierra es porque quedó colgado de algo que
+        // lanzó (un servidor, un watcher): se corta el grupo entero y el paso cuenta como terminado.
+        timerCorte = setTimeout(() => {
+          cortadoTrasResultado = true;
+          logPaso(e, p, 'info', 'El agente terminó pero dejó un proceso abierto (ej. un servidor de prueba): lo cierro.');
+          matar(hijo);
+        }, 10000);
       }
     }
   });
   hijo.stderr.on('data', d => { salidaTexto += d.toString(); logPaso(e, p, 'err', d.toString()); });
   hijo.on('error', err => { salidaTexto += '\n' + err.message; logPaso(e, p, 'err', err.message); });
   hijo.on('close', async code => {
-    procesos.delete(e.id);
+    procesos.delete(e.id); clearTimeout(timerCorte);
+    if (cortadoTrasResultado) code = 0;
     if (p.estado === 'cancelado') { finalizar(e); return; }
     p.fin = Date.now();
     if (textoFinal) p.resumen = textoFinal.trim().slice(-1500);
@@ -282,7 +292,7 @@ export function cancelar(id) {
   for (const p of e.pasos) if (['corriendo', 'en_cola', 'esperando', 'pendiente'].includes(p.estado)) {
     if (p.estado !== 'pendiente') { p.estado = 'cancelado'; p.fin = Date.now(); } else p.estado = 'saltado';
   }
-  const h = procesos.get(id); if (h) h.kill('SIGTERM');
+  const h = procesos.get(id); if (h) matar(h);
   e.estado = 'cancelada'; guardar(e, true); emitir(e); planificar(); return e;
 }
 // Reintenta desde un paso (por defecto, el que falló). Los siguientes vuelven a pendiente.
@@ -316,4 +326,6 @@ export function corridas() {
 export const listar = () => [...ejecuciones.values()].sort((a, b) => b.creada - a.creada).map(resumen);
 export const detalle = id => buscar(id);
 export const enCurso = () => [...ejecuciones.values()].filter(e => ['corriendo', 'en_cola', 'esperando'].includes(e.estado));
-export function cerrarTodo() { for (const h of procesos.values()) h.kill('SIGTERM'); for (const e of ejecuciones.values()) guardar(e, true); }
+// Corta el paso y todo lo que lanzó (su grupo de procesos); si no se puede, al menos el proceso.
+function matar(h) { try { process.kill(-h.pid, 'SIGTERM'); } catch { try { h.kill('SIGTERM'); } catch {} } }
+export function cerrarTodo() { for (const h of procesos.values()) matar(h); for (const e of ejecuciones.values()) guardar(e, true); }
