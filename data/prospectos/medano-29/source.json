@@ -1,0 +1,626 @@
+{
+  "slug": "medano-29",
+  "url": "http://www.medano29.com.ar/",
+  "fecha": "2026-12-05",
+  "nota": "Extraído con una copia de scripts/extract.mjs que saltea wapp.html: esa página redirige a api.whatsapp.com y cortaba el recorrido del script estándar (solo leía la portada). El número de WhatsApp sale de esa redirección (phone=5491140642745). Las fotos grandes de la galería y de actividades (Images/galeria/*.jpg) se bajaron aparte: la web las carga con MM_swapImage al tocar cada miniatura. Completado a mano: contactos.whatsapp (el link usa phone=+549..., con \"+\", y el regex no lo tomaba), la página wapp.html con el saludo que arma WhatsApp, y se sacó el teléfono \"29-37561041\" (era parte del ID de la página de Facebook, no un teléfono). Se descartó actividadesen-las-gaviotas.html (404). También se transcribió el texto del logo (es una imagen).",
+  "contactos": {
+    "emails": [
+      "info@medano29.com.ar"
+    ],
+    "telefonos": [
+      "+5491140642745"
+    ],
+    "whatsapp": [
+      "5491140642745"
+    ],
+    "redes": [
+      "https://www.facebook.com/Apart-M%C3%A9dano-29-375610419198633/?fref=ts"
+    ],
+    "mapas": [
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1586.179223932971!2d-57.03172281278257!3d-37.334021760968085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb96971fb756c965b!2sM%C3%A9dano+29+Apart!5e0!3m2!1ses!2sar!4v1475503372897"
+    ]
+  },
+  "precios": [],
+  "paginas": [
+    {
+      "url": "http://www.medano29.com.ar/",
+      "titulo": "Apart en Las Gaviotas | Medano29",
+      "descripcion": "Alquiler de Aparte en Las Gaviotas, Balneario de Mar Azul, Apart muy completo con Piscina, Aire Acondicionado, Hidromasaje y Parrilla individual, Si ven�s a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n\t\n Diseño y confort\n\nVer Video Completo\n\n \n\n Un lugar ideal para el descanso y el relax\n\t\t\nPiscina con deck y solárium\tParrilla cubierta Individual\ncon juego de jardín\tHidromasaje en cada unidad.\n \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "Piscina",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/index.php",
+      "titulo": "Apart en Las Gaviotas | Medano29",
+      "descripcion": "Alquiler de Aparte en Las Gaviotas, Balneario de Mar Azul, Apart muy completo con Piscina, Aire Acondicionado, Hidromasaje y Parrilla individual, Si ven�s a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n\t\n Diseño y confort\n\nVer Video Completo\n\n \n\n Un lugar ideal para el descanso y el relax\n\t\t\nPiscina con deck y solárium\tParrilla cubierta Individual\ncon juego de jardín\tHidromasaje en cada unidad.\n \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "Piscina",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "titulo": "Apart en Las Gaviotas | Medano29 | Galeria del Apart",
+      "descripcion": "Galería de Imágenes del Aparte en Las Gaviotas, Balneario de Mar Azul, Si venís a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n \t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\t\t\t\t\t\t\n \n \n\t \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Recreacion",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/comodidades-en-las-gaviotas.html",
+      "titulo": "Apart en Las Gaviotas | Medano29 | Comodidades",
+      "descripcion": "Alquiler de Aparte en Las Gaviotas, Balneario de Mar Azul, Apart con Comodidades únicas  e inmejorable Aire Acondicionado, Hidromasaje y Parrilla induviduales, Si venís a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n \t\n \n\t\t\nCocina totalmente equipada\tAmplio living y pantalla LED\tBaños con hidromasaje y antebaño\ncon secador de cabello\n \n\t\nHabitaciones\nProvistas con aire acondicionado y TV\n \n\t\nAntebaño y Baño con hidromasaje \n \n\t\nLiving Con TV led\n \n\t\nCocina completa\n \n\t\n\t\nParrilla privada\nCubierta con juego de jardin\n \n\t\nSolarium panorámico\n \n\t\nEstacionamiento Privado\n \n\t \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Recreacion",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/servicios-del-lugar.html",
+      "titulo": "Apart en Las Gaviotas | Medano29 | Servicio del Apart",
+      "descripcion": "Servicios de Nuestro Aparte en Las Gaviotas, Balneario de Mar Azul,  Nuestro Apart brinda gran variedad de Servicios, desde caja fuerte hasta Alarma monitoreada en cada Apart, Si venís a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n \t\nCAMARAS DE SEGURIDAD EN TODO EL COMPLEJO\n\t\t\nAire Acondicionado\tCaja Fuerte\tSeguridad monitoreada\n \n\t\nAire acondicionado\nCuartos con Aire aire acondicionado\n \n\t\nHidromasaje\nHidromasaje en cada unidad\n \n\t\nWi-fi\nInternet Segura y Gratuita\n \n\t\nTv led\nEn Cada ambiente\n\t\n\t\nSeguridad monitoreada\nCada unidad cuenta con su panel de Alarma\n \n\t\nCaja de seguridad\n \n \n\t\nCámaras de seguridad en todo el complejo\n \n \n\t\nPiscina con reposeras y ducha exterior \n \n \n\t \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "01",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Recreacion",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "titulo": "Apart en Las Gaviotas | Medano29 | Actividades en Las Gaviotas",
+      "descripcion": "Galería de algunas imágenes de las actividades que se pueden hacer en el Balneario Mar Azul , Las Gaviotas",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\nDisfruta de las ventajas de la ubicación del Balneario Las Gaviotas,\ncontamos con Médanos, amplias playas...\n \t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n \n\t \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "correo",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Recreacion",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [],
+      "iframes": []
+    },
+    {
+      "url": "http://www.medano29.com.ar/ubicacion-en-las-gaviotas.html",
+      "titulo": "Apart en Las Gaviotas | Medano29 | Ubicacion del Apart",
+      "descripcion": "Ubicación de Nuestro Aparte en Las Gaviotas, Balneario de Mar Azul,  Nuestro Apart está en una ubicación única y exclusiva, Si venís a Las Gaviotas, consulta por tu alquiler en el Apart Medano29",
+      "texto": "\t\n\n\n\n[Inicio] [Galería de Imágenes] [Comodidades] [Nuestros Servicios] [Actividades] [Donde estamos]\n \t\n\nGPS -37.3343779 -57.0324711\n \n\t \n\t\n\t\n\t\n\n\nDirección: Calle 29 nro 560 entre Punta del indio y Viña del mar\n\n\t\n\t\n-",
+      "alts": [
+        "Medano29",
+        "wapp",
+        "Enviar Correo",
+        "Galeria de Imagen",
+        "Nuestras Comodidades",
+        "Nuestros Servicios",
+        "Recreacion",
+        "Como Llegar",
+        "facebook"
+      ],
+      "mapa": [
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1586.179223932971!2d-57.03172281278257!3d-37.334021760968085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb96971fb756c965b!2sM%C3%A9dano+29+Apart!5e0!3m2!1ses!2sar!4v1475503372897"
+      ],
+      "iframes": [
+        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1586.179223932971!2d-57.03172281278257!3d-37.334021760968085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb96971fb756c965b!2sM%C3%A9dano+29+Apart!5e0!3m2!1ses!2sar!4v1475503372897"
+      ]
+    },
+    {
+      "url": "http://www.medano29.com.ar/wapp.html",
+      "titulo": "(redirección a WhatsApp)",
+      "descripcion": "",
+      "texto": "Botón de WhatsApp de la web: abre https://api.whatsapp.com/send/?phone=5491140642745 con el mensaje: \"Gracias por comunicarte con Medano29. Por favor, haznos saber como podemos ayudarte.\" En la portada también hay un link directo a https://api.whatsapp.com/send?phone=+5491140642745.\nVideo en la portada: medano29-25seg.mp4 (\"Ver Video Completo\").\nLogo de todas las páginas (Images/logo-02.png, leído de la imagen): \"Médano 29 · Las Gaviotas\". Facebook: \"Apart Médano 29\". Google Maps: \"Médano 29 Apart\".",
+      "alts": [],
+      "mapa": [],
+      "iframes": []
+    }
+  ],
+  "fotos": [
+    {
+      "archivo": "e7939b5a15.png",
+      "src": "http://www.medano29.com.ar/Images/logo-02.png",
+      "ancho": 542,
+      "alto": 150,
+      "alt": "Medano29",
+      "pagina": "http://www.medano29.com.ar/",
+      "bytes": 8169
+    },
+    {
+      "archivo": "1b966cd19a.jpg",
+      "src": "http://www.medano29.com.ar/Images/index/index-piscina.jpg",
+      "ancho": 280,
+      "alto": 226,
+      "alt": "Piscina",
+      "pagina": "http://www.medano29.com.ar/",
+      "bytes": 23532
+    },
+    {
+      "archivo": "66576cb756.jpg",
+      "src": "http://www.medano29.com.ar/Images/index/index-asador.jpg",
+      "ancho": 280,
+      "alto": 226,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/",
+      "bytes": 17963
+    },
+    {
+      "archivo": "d89d5bcfbc.jpg",
+      "src": "http://www.medano29.com.ar/Images/index/index-hidromasaje.jpg",
+      "ancho": 280,
+      "alto": 226,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/",
+      "bytes": 14579
+    },
+    {
+      "archivo": "8bf1d34654.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/01.jpg",
+      "ancho": 980,
+      "alto": 540,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 115214
+    },
+    {
+      "archivo": "576478580f.jpg",
+      "src": "http://www.medano29.com.ar/Images/comodidad/001.jpg",
+      "ancho": 310,
+      "alto": 250,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades-en-las-gaviotas.html",
+      "bytes": 28241
+    },
+    {
+      "archivo": "fb39692f35.jpg",
+      "src": "http://www.medano29.com.ar/Images/comodidad/003.jpg",
+      "ancho": 310,
+      "alto": 250,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades-en-las-gaviotas.html",
+      "bytes": 19782
+    },
+    {
+      "archivo": "1c07d3fa47.jpg",
+      "src": "http://www.medano29.com.ar/Images/comodidad/002.jpg",
+      "ancho": 310,
+      "alto": 250,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades-en-las-gaviotas.html",
+      "bytes": 24961
+    },
+    {
+      "archivo": "e00ac681fd.jpg",
+      "src": "http://www.medano29.com.ar/Images/servicios/servicios-01.jpg",
+      "ancho": 310,
+      "alto": 250,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/servicios-del-lugar.html",
+      "bytes": 26284
+    },
+    {
+      "archivo": "a60be0434e.jpg",
+      "src": "http://www.medano29.com.ar/Images/servicios/alarma.jpg",
+      "ancho": 310,
+      "alto": 250,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/servicios-del-lugar.html",
+      "bytes": 12564
+    },
+    {
+      "archivo": "bbaa9cf2d9.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/01.jpg",
+      "ancho": 980,
+      "alto": 540,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 78165
+    },
+    {
+      "archivo": "6b684d7179.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/002.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 107755
+    },
+    {
+      "archivo": "0516975880.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/03.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 35934
+    },
+    {
+      "archivo": "d806d3869c.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/04.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 34604
+    },
+    {
+      "archivo": "e75dc8191a.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/05.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 68019
+    },
+    {
+      "archivo": "93b52ad3f7.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/06.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 90442
+    },
+    {
+      "archivo": "f9920e3c87.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/07.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 67944
+    },
+    {
+      "archivo": "2d66543057.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/08.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 65391
+    },
+    {
+      "archivo": "546dd0c046.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/13.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 48844
+    },
+    {
+      "archivo": "0990247e15.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/09.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 71627
+    },
+    {
+      "archivo": "f4fc6ead40.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/11.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 93399
+    },
+    {
+      "archivo": "1ee7fe224f.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/quinta-980.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 30319
+    },
+    {
+      "archivo": "cf76245b23.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/12.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 89954
+    },
+    {
+      "archivo": "9afbe332ea.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/14.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 53882
+    },
+    {
+      "archivo": "2c01346636.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/15.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 67921
+    },
+    {
+      "archivo": "40b274fcc5.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/16.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 47809
+    },
+    {
+      "archivo": "60766c9f58.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/17.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 65166
+    },
+    {
+      "archivo": "2f6946d6f9.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/19.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 74968
+    },
+    {
+      "archivo": "90329f0337.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/18.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 78539
+    },
+    {
+      "archivo": "5a34c5ad81.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/cocina-980.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 81075
+    },
+    {
+      "archivo": "6d421f65a4.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/20.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 67368
+    },
+    {
+      "archivo": "061959cd9c.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/26.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 131185
+    },
+    {
+      "archivo": "93bf0b412d.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/parrilla-980.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 78098
+    },
+    {
+      "archivo": "a595f88edd.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/25.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/galeria-del-lugar.html",
+      "bytes": 93419
+    },
+    {
+      "archivo": "eaac918dc6.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/02.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 59525
+    },
+    {
+      "archivo": "4797620a88.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/03.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 246774
+    },
+    {
+      "archivo": "80625a4dff.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/04.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 209763
+    },
+    {
+      "archivo": "7e63e3d00a.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/05.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 236143
+    },
+    {
+      "archivo": "0bac220836.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/10.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 262383
+    },
+    {
+      "archivo": "764c85f375.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/07.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 215663
+    },
+    {
+      "archivo": "948448bc93.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/actividades/09.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/actividades-en-las-gaviotas.html",
+      "bytes": 265564
+    },
+    {
+      "archivo": "a78208b573.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/cocina-55.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades/servicios",
+      "bytes": 1341
+    },
+    {
+      "archivo": "9acb6d12ce.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/parrilla-55.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades/servicios",
+      "bytes": 2799
+    },
+    {
+      "archivo": "c87ad9bcdd.jpg",
+      "src": "http://www.medano29.com.ar/Images/galeria/quinta-55.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades/servicios",
+      "bytes": 1299
+    },
+    {
+      "archivo": "f33840e3a9.jpg",
+      "src": "http://www.medano29.com.ar/Images/servicios/aire-acondicionado.jpg",
+      "ancho": 0,
+      "alto": 0,
+      "alt": "",
+      "pagina": "http://www.medano29.com.ar/comodidades/servicios",
+      "bytes": 7849
+    }
+  ]
+}

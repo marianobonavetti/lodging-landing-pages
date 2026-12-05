@@ -54,3 +54,13 @@ Lo que vería el dueño:
 A favor (no decir que falta): **WhatsApp con link** en la portada (api.whatsapp.com, +54 9 11 4064-2745), mail y un video del frente.
 
 Contacto: info@medano29.com.ar · WhatsApp +54 9 11 4064-2745 · Calle 29 nº 560 entre Punta del Indio y Viña del Mar.
+
+## Demo armada (2026-12-05, constructor)
+- `source.json`: 7 secciones leídas. El `extract.mjs` estándar se cortaba en `wapp.html` (redirige a WhatsApp); se corrió una copia que la saltea y se completó a mano (nota en `source.json`): WhatsApp 5491140642745, saludo de WhatsApp, texto del logo ("Médano 29 · Las Gaviotas"); se sacó un falso teléfono (ID de Facebook). Las fotos grandes de la galería (980 px, cargadas con `MM_swapImage`) se bajaron aparte.
+- Landing: `sites/medano-29/` con 32 fotos WebP renombradas (frente, pileta, dormitorios, hidromasaje, living, cocina, parrilla, médanos, cabalgatas, cuatriciclos). Se recortó el marco negro de las dos fotos de pileta.
+- Tono: **tú cordial** (saludo de su WhatsApp: "Gracias por comunicarte con Medano29. Por favor, haznos saber como podemos ayudarte."; "Disfruta de las ventajas..."). Las meta descripciones dicen "venís": el verificador puede mirarlo.
+- Colores del logo: negro/marrón madera y naranja del sol.
+- La web no nombra unidades ni capacidades: una sola ficha "Apart Médano 29" (`#apart`) con 20 fotos; la tarjeta queda sola en la grilla de alojamientos.
+- Pendientes con el cliente: tarifas, cantidad/capacidad de unidades, distancias, fotos en alta, si atienden llamadas, video de 25 s, enlace a Facebook.
+- `verify.mjs`: 0 errores, 1 aviso (Facebook no enlazado: la plantilla no tiene lugar para redes).
+- Sigue: `/verificar medano-29`.
