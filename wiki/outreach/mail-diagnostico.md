@@ -8,8 +8,8 @@ actualizado: 2026-12-04
 
 1. Asunto personalizado con el nombre del alojamiento.
 2. Gancho: "Rehicimos la web de <alojamiento> para que veas cómo podría quedar" + link a la demo.
-3. Qué tiene de viejo su página hoy: 2 o 3 problemas concretos de [[landing-vieja]], con captura.
-4. Qué cambia en la nueva: botón de WhatsApp, fotos grandes, se ve bien en el celular, etc.
+3. Qué tiene de viejo su página hoy: 1 o 2 problemas de [[landing-vieja]] en una sola frase, sin lista.
+4. Qué cambia en la nueva, en otra frase. Desde 2026-12-05 el mail es corto (menos de 120 palabras): Marian prefiere poca fricción y menos detalle.
 4b. Que es una demo y no la página definitiva: detalles como logo o colores se ajustan juntos (ajustes simples sobre la plantilla, no un diseño a medida, que tendría otro costo). Pedido de Marian 2026-12-04.
 5. Oferta y precio (pendiente de definir).
 6. Cierre simple: responder el mail o escribir por WhatsApp.
@@ -28,13 +28,13 @@ El mail sale de una casilla de Gmail nueva (aurabit.ia@gmail.com), así que tien
 - Sin "gratis", "oferta", "promo", "descuento", "sin costo", "urgente", MAYÚSCULAS ni "!!".
 - Línea de baja: "Si no les interesa, avísennos y no les escribimos más."
 - Cierre con una pregunta simple de sí o no.
-- Menos de 180 palabras.
+- Menos de 120 palabras.
 
 ## Solo cosas verídicas (desde 2026-12-04)
 El primer mail de Entremares decía "No hay WhatsApp ni precios" y su web tenía las dos cosas en Promociones: la auditoría había mirado solo la portada. Desde ahí:
 - El auditor recorre las secciones del menú y guarda dónde encontró cada cosa ([[puntaje]]).
 - El redactor no afirma que algo falta sin evidencia en la auditoría y en `source.json`; ante la duda, elige otro problema.
-- `scripts/verificar-mensajes.mjs` (y el visor, al terminar Mail y antes de crear el borrador en Gmail) frena frases como "no tiene WhatsApp", "sin precios", "no es segura" o "no se adapta al celular" si la web dice otra cosa o no está comprobado. Lo mismo para el WhatsApp de seguimiento.
+- `scripts/verificar-mensajes.mjs` y el visor (Seguimiento) avisan, sin frenar el borrador (Marian, 2026-12-05), sobre frases como "no tiene WhatsApp", "sin precios", "no es segura" o "no se adapta al celular" si la web dice otra cosa o no está comprobado. Lo mismo para el WhatsApp de seguimiento.
 
 ## Envío
 Desde la pestaña Seguimiento del visor se edita y se crea el **borrador en Gmail** (ver [[gmail]]): sale de aurabit.ia@gmail.com con "Responder a" hola@aurabit.com.ar. Marian lo manda desde Gmail y marca "Mail enviado".

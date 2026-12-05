@@ -157,7 +157,7 @@ function tarjetaSeg(f) {
     <details class="wa-msg" ${est === 'Toca WhatsApp' ? 'open' : ''}>
       <summary>💬 Mensaje de WhatsApp <span class="sub">(${fuenteMsg})</span></summary>
       <textarea rows="5" data-msg>${esc(f.mensaje)}</textarea>
-      ${(f.avisosMensaje || []).length ? `<ul class="avisos-mail">${f.avisosMensaje.map(t => `<li class="grave">${esc(t)}</li>`).join('')}</ul>` : ''}
+      ${(f.avisosMensaje || []).length ? `<ul class="avisos-mail">${f.avisosMensaje.map(t => `<li class="revisar">${esc(t)}</li>`).join('')}</ul>` : ''}
       <div class="botones">
         <button class="wa-btn" data-seg="abrir-wa">${ICONO_WA} ${sinNumero ? 'Abrir WhatsApp y elegir contacto' : 'Abrir WhatsApp'}</button>
         <button data-seg="copiar">Copiar</button>
@@ -232,7 +232,7 @@ function pintarMail() {
     : `<div class="sub">Borradores en <b>${esc(g.cuenta)}</b> · salen desde <b>${esc(g.desde)}</b>${g.replyTo && g.replyTo !== g.desde ? ` · las respuestas van a <b>${esc(g.replyTo)}</b>` : ''} · <a href="#" data-m="desconectar">desconectar</a></div>`;
   if (!m.existe) { $('#dlgMailCuerpo').innerHTML = `${gm}<div class="vacio">Todavía no hay borrador para este prospecto. Lanzá el paso <b>✉️ Mail</b> desde Candidatos (el agente redactor lo escribe).</div>`; return; }
   const yaCreado = m.borrador ? `<div class="ya-creado">✓ Ya creaste el borrador el ${fecha(m.borrador.fecha)} para ${esc(m.borrador.para || '')}. <a href="${esc(m.borrador.link)}" target="_blank" rel="noopener">Abrir en Gmail</a><br><span class="sub">Si lo querés rehacer, tocá "Crear de nuevo": saca el anterior de Borradores y deja uno nuevo (si ya lo mandaste o lo borraste, solo crea el nuevo).</span></div>` : '';
-  const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : ''}">${esc(a.t)}</li>`).join('');
+  const avisos = m.avisos.map(a => `<li class="${a.grave ? 'grave' : a.revisar ? 'revisar' : ''}">${esc(a.t)}</li>`).join('');
   $('#dlgMailCuerpo').innerHTML = `${gm}${yaCreado}
     <div class="mail-grid">
       <div class="mail-form">

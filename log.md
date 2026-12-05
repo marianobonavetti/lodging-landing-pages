@@ -89,3 +89,6 @@ Marian vio que el mail de Entremares decía "No hay WhatsApp ni precios" y su we
 
 ## [2026-12-04] auditar | Auditoría borrada para rehacerla con el auditor nuevo
 Marian pidió (2026-12-04) borrar la auditoría hecha con el auditor viejo (solo miraba la portada) para que la próxima corrida sea precisa. Se borraron `data/auditoria/*.json` y las capturas, y `candidatos.csv` quedó solo con Entremares (en curso: demo, mail y seguimiento), sin puntaje. Se pierden las notas del auditor y `reserva_revisada` de la tanda 1; las revisiones de reserva quedan documentadas en [[puntaje]]. `sitios.csv` (relevamiento) no se tocó. `audit.mjs` ahora conserva las filas sin auditoría que ya avanzaron en el workflow. Próximo paso: "Auditar" en el visor (audita las 49 desde cero).
+
+## [2026-12-05] outreach | Mail más corto y chequeo de afirmaciones que avisa sin bloquear
+Marian (2026-12-05) no quiere que el chequeo de afirmaciones frene el borrador en Gmail ni tanta fricción en el mail. Ahora las afirmaciones sin respaldo son avisos en amarillo en Seguimiento (y advertencias del verificador); solo frenan la falta de destinatario, asunto o link. El mail baja a menos de 120 palabras: problema y mejora en dos frases, sin lista. Mail de Entremares reescrito así. Ver [[mail-diagnostico]].

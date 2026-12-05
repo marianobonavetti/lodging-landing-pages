@@ -2,7 +2,6 @@
 import { existsSync, statSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../scripts/lib/util.mjs';
-import { revisarAfirmaciones } from '../scripts/lib/afirmaciones.mjs';
 
 const prosp = (slug, f = '') => join(ROOT, 'data/prospectos', slug, f);
 const nuevo = (p, desde) => existsSync(p) && statSync(p).mtimeMs >= desde - 2000;
@@ -67,12 +66,9 @@ export const PASOS_PROSPECTO = [
   {
     id: 'mail', nombre: 'Mail', icono: '✉️', tipo: 'agente', agente: 'redactor',
     descripcion: 'Borrador del mail de diagnóstico + demo. No se envía: lo mandás vos.',
-    prompt: slug => `Redactá el mail de diagnóstico + demo para el prospecto ${slug} (borrador, no se envía). No afirmes nada de su web que no esté en data/auditoria/${slug}.json (metricas.evidencia) y que contradiga source.json: el paso falla si el mail dice que falta algo que su web tiene.`,
+    prompt: slug => `Redactá el mail de diagnóstico + demo para el prospecto ${slug} (borrador, no se envía). No afirmes que a su web le falta algo que tiene (mirá data/auditoria/${slug}.json → metricas.evidencia y source.json): el visor se lo marca a Marian.`,
     chequear(slug, inicio) {
       if (!nuevo(prosp(slug, 'mail.md'), inicio)) return { titulo: 'El redactor no dejó el borrador', detalle: `Falta data/prospectos/${slug}/mail.md`, solucion: 'Reintentá el paso. Si la demo no está publicada, el mail no tiene link: publicala primero.' };
-      const falsas = revisarAfirmaciones(slug, readFileSync(prosp(slug, 'mail.md'), 'utf8'));
-      if (falsas.length) return { titulo: 'El mail dice cosas de su web que no están comprobadas', detalle: falsas.map(a => '• ' + a.t).join('\n'),
-        solucion: 'Reintentá el paso (el redactor tiene que sacar esas frases) o corregí el mail a mano en Seguimiento. Si la auditoría es vieja, re-auditá ese sitio.' };
     },
     archivos: slug => [`data/prospectos/${slug}/mail.md`],
     sincronizar: slug => [`data/prospectos/${slug}`, `wiki/prospectos/${slug}.md`],
