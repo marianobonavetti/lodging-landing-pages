@@ -1,0 +1,263 @@
+{
+  "slug": "abuelo-berto",
+  "demo": true,
+  "nombre": "Abuelo Berto",
+  "nombre_completo": "Abuelo Berto",
+  "rubro": "Apartamentos",
+  "localidad": "Mar de las Pampas",
+  "provincia": "Buenos Aires",
+  "url_original": "https://abueloberto.com.ar/",
+  "dominio_original": "abueloberto.com.ar",
+  "seo": {
+    "title": "Abuelo Berto · Apartamentos con pileta en el bosque, Mar de las Pampas",
+    "description": "Cuatro apartamentos totalmente equipados en Mar de las Pampas, a 350 m de la playa y 50 m del centro comercial, con pileta en el bosque, Wi-Fi y deck con parrilla. Consulte disponibilidad.",
+    "og_title": "Abuelo Berto · Apartamentos en Mar de las Pampas",
+    "og_description": "A 350 m de la playa, frente a la Reserva Ecológica. Pileta entre los árboles, deck con parrilla y Wi-Fi en todo el predio."
+  },
+  "tema": {
+    "tinta": "#2b2838",
+    "principal": "#47425d",
+    "principal2": "#625c80",
+    "fondo": "#f7f5ef",
+    "claro": "#eef1e8",
+    "verde": "#3f7a3a",
+    "acento": "#d65050"
+  },
+  "tono": {
+    "trato": "usted",
+    "registro": "formal-cordial",
+    "referencia": "Servicios: \"En nuestros apartamentos encontrara todo el confort necesario para sus días de descanso\". Acerca de nosotros: \"Los esperamos para poder disfrutar de la magia de la playa y el bosque.\" Trato de usted, cálido y familiar (firman Verónica y Sergio). El único vos es el botón \"CONTACTANOS...\"."
+  },
+  "hero": {
+    "eyebrow": "Mar de las Pampas · Buenos Aires",
+    "titulo": "Relax en cada rincón del bosque,",
+    "titulo_destacado": "a 350 metros de la playa",
+    "bajada": "Cuatro apartamentos totalmente equipados en un predio parquizado de 700 m², con pileta entre los árboles, frente a la Reserva Ecológica y a 50 metros del centro comercial. El lugar ideal para un descanso soñado.",
+    "chips": ["Pileta en el bosque", "Wi-Fi en todo el predio", "Deck con parrilla propio", "Accesorios para bebé", "Calle sin salida"],
+    "badge": { "valor": "350 m", "texto": "de la playa" },
+    "fotos": [
+      { "src": "img/pileta-bosque.webp", "alt": "Pileta del complejo entre los pinos, vista desde arriba" },
+      { "src": "img/cartel-entrada.webp", "alt": "Cartel de Abuelo Berto en el bosque" },
+      { "src": "img/playa.webp", "alt": "Playa de Mar de las Pampas" }
+    ]
+  },
+  "datos": [
+    { "icono": "mar", "titulo": "350 m de la playa", "texto": "Cerca del mar" },
+    { "icono": "ubicacion", "titulo": "50 m del centro", "texto": "Del centro comercial" },
+    { "icono": "bosque", "titulo": "700 m² de parque", "texto": "Frente a la Reserva Ecológica" },
+    { "icono": "piscina", "titulo": "Pileta exterior", "texto": "Entre los árboles del bosque" },
+    { "icono": "wifi", "titulo": "Wi-Fi de alta velocidad", "texto": "En todo el predio" }
+  ],
+  "alojamientos": {
+    "titulo": "Elija su apartamento",
+    "intro": "Apartamentos de dos ambientes, en una sola planta, totalmente equipados para 2, 4, 5 y 6 personas. Cada uno con su deck techado con parrilla y juego de jardín.",
+    "unidades": [
+      {
+        "id": "apartamento-1",
+        "nombre": "Apartamento 1",
+        "nombre_consulta": "el Apartamento 1",
+        "capacidad": "Hasta 4 personas",
+        "boton": "Consultar este apartamento",
+        "boton_ficha": "Consultar disponibilidad",
+        "caracteristicas": ["Dormitorio con sommier matrimonial de 1,60 x 1,90 m", "Diván cama con carrito en el estar", "Estufa hogar", "TV LED de 32” en el estar y TV en el dormitorio"],
+        "descripcion": "Apartamento para cuatro personas: pueden alojarse hasta tres adultos y un menor, o dos adultos y dos menores. Con estufa hogar en el estar y deck techado con parrilla.",
+        "detalle": [
+          { "titulo": "Dormitorio", "items": ["Sommier matrimonial de 1,60 x 1,90 m", "TV de 21”"] },
+          { "titulo": "Estar", "items": ["Diván cama (sommier) con carrito, recomendado solo para menores", "TV LED de 32” y reproductor de DVD", "Estufa hogar"] },
+          { "titulo": "Equipamiento", "items": ["Vajilla para cuatro personas", "Calefacción a tiro balanceado y radiadores eléctricos", "Ventilador de techo en todos los ambientes"] }
+        ],
+        "fotos": [
+          { "src": "img/apto1-deck.webp", "alt": "Apartamento 1, deck techado con vista al jardín" },
+          { "src": "img/apto1-deck-parrilla.webp", "alt": "Apartamento 1, deck con parrilla y juego de jardín" },
+          { "src": "img/apto1-deck-2.webp", "alt": "Apartamento 1, deck y acceso al estar" },
+          { "src": "img/apto1-estar.webp", "alt": "Apartamento 1, estar con diván cama" },
+          { "src": "img/apto1-estar-2.webp", "alt": "Apartamento 1, estar y comedor" },
+          { "src": "img/apto1-estar-hogar.webp", "alt": "Apartamento 1, diván cama junto a la estufa hogar" },
+          { "src": "img/apto1-hogar.webp", "alt": "Apartamento 1, estufa hogar" },
+          { "src": "img/apto1-hogar-2.webp", "alt": "Apartamento 1, estar con estufa hogar" },
+          { "src": "img/apto1-estar-cocina.webp", "alt": "Apartamento 1, estar y cocina" },
+          { "src": "img/apto1-estar-3.webp", "alt": "Apartamento 1, estar" },
+          { "src": "img/apto1-cocina.webp", "alt": "Apartamento 1, cocina" },
+          { "src": "img/apto1-dormitorio.webp", "alt": "Apartamento 1, dormitorio" },
+          { "src": "img/apto1-dormitorio-2.webp", "alt": "Apartamento 1, dormitorio matrimonial" },
+          { "src": "img/apto1-dormitorio-cuna.webp", "alt": "Apartamento 1, dormitorio con cuna" },
+          { "src": "img/apto1-acceso-dormitorio.webp", "alt": "Apartamento 1, acceso al dormitorio" },
+          { "src": "img/apto1-bano.webp", "alt": "Apartamento 1, baño" }
+        ]
+      },
+      {
+        "id": "apartamento-2",
+        "nombre": "Apartamento 2",
+        "nombre_consulta": "el Apartamento 2",
+        "capacidad": "Hasta 5 personas",
+        "boton": "Consultar este apartamento",
+        "boton_ficha": "Consultar disponibilidad",
+        "caracteristicas": ["Se alojan cómodos cinco adultos", "Dormitorio con sommier matrimonial de 1,60 x 1,90 m", "Tres sommiers de una plaza en el estar", "Estufa hogar"],
+        "descripcion": "Apartamento para hasta cinco personas, donde pueden alojarse cómodos cinco adultos. Estar amplio con estufa hogar y deck techado con parrilla hacia el bosque.",
+        "detalle": [
+          { "titulo": "Dormitorio", "items": ["Sommier matrimonial de 1,60 x 1,90 m", "TV LED de 24”"] },
+          { "titulo": "Estar", "items": ["Tres sommiers individuales de una plaza", "TV LED de 32” y reproductor de DVD", "Estufa hogar"] },
+          { "titulo": "Equipamiento", "items": ["Vajilla para seis personas", "Estufas a tiro balanceado", "Ventilador de techo en todos los ambientes"] }
+        ],
+        "fotos": [
+          { "src": "img/apto2-exterior.webp", "alt": "Apartamento 2, deck y jardín" },
+          { "src": "img/apto2-deck-parrilla.webp", "alt": "Apartamento 2, deck techado con parrilla" },
+          { "src": "img/apto2-deck.webp", "alt": "Apartamento 2, deck hacia el bosque" },
+          { "src": "img/apto2-estar-hogar.webp", "alt": "Apartamento 2, estar con estufa hogar" },
+          { "src": "img/apto2-hogar.webp", "alt": "Apartamento 2, estufa hogar y TV" },
+          { "src": "img/apto2-estar.webp", "alt": "Apartamento 2, estar" },
+          { "src": "img/apto2-estar-comedor.webp", "alt": "Apartamento 2, estar y comedor" },
+          { "src": "img/apto2-camas-estar.webp", "alt": "Apartamento 2, sommiers de una plaza en el estar" },
+          { "src": "img/apto2-camas-estar-2.webp", "alt": "Apartamento 2, camas del estar" },
+          { "src": "img/apto2-cama-estar.webp", "alt": "Apartamento 2, cama de una plaza" },
+          { "src": "img/apto2-estar-2.webp", "alt": "Apartamento 2, estar con ventanal al bosque" },
+          { "src": "img/apto2-comedor.webp", "alt": "Apartamento 2, comedor" },
+          { "src": "img/apto2-cocina.webp", "alt": "Apartamento 2, cocina" },
+          { "src": "img/apto2-dormitorio.webp", "alt": "Apartamento 2, dormitorio" },
+          { "src": "img/apto2-dormitorio-cuna.webp", "alt": "Apartamento 2, dormitorio con cuna" },
+          { "src": "img/apto2-dormitorio-2.webp", "alt": "Apartamento 2, dormitorio matrimonial" },
+          { "src": "img/apto2-bano.webp", "alt": "Apartamento 2, baño" }
+        ]
+      },
+      {
+        "id": "apartamento-3",
+        "nombre": "Apartamento 3",
+        "nombre_consulta": "el Apartamento 3",
+        "capacidad": "Hasta 4 personas",
+        "boton": "Consultar este apartamento",
+        "boton_ficha": "Consultar disponibilidad",
+        "caracteristicas": ["Primer piso, por escalera", "Sommier king size de 1,80 x 1,90 m", "Diván cama de plaza y ½ con carrito en el estar", "TV LED de 32” y de 24”"],
+        "descripcion": "Apartamento en el primer piso, por escalera, para cuatro personas: pueden alojarse hasta tres adultos y un menor, o dos adultos y dos menores. Dormitorio con sommier king size y deck techado con parrilla.",
+        "detalle": [
+          { "titulo": "Dormitorio", "items": ["Sommier king size de 1,80 x 1,90 m", "TV LED de 24”"] },
+          { "titulo": "Estar", "items": ["Diván cama (sommier de plaza y ½) con carrito, recomendado solo para menores", "TV LED de 32” y reproductor de DVD"] },
+          { "titulo": "Equipamiento", "items": ["Vajilla para cuatro personas", "Calefacción con radiadores eléctricos", "Ventilador de techo en todos los ambientes"] }
+        ],
+        "fotos": [
+          { "src": "img/apto3-deck.webp", "alt": "Apartamento 3, deck techado en el primer piso" },
+          { "src": "img/apto3-deck-parrilla.webp", "alt": "Apartamento 3, comedor y deck con parrilla" },
+          { "src": "img/apto3-dormitorio.webp", "alt": "Apartamento 3, dormitorio con sommier king size" },
+          { "src": "img/apto3-dormitorio-2.webp", "alt": "Apartamento 3, dormitorio" },
+          { "src": "img/apto3-estar.webp", "alt": "Apartamento 3, estar con TV" },
+          { "src": "img/apto3-divan.webp", "alt": "Apartamento 3, diván cama del estar" },
+          { "src": "img/apto3-comedor.webp", "alt": "Apartamento 3, comedor" },
+          { "src": "img/apto3-comedor-cocina.webp", "alt": "Apartamento 3, comedor y cocina" },
+          { "src": "img/apto3-cocina.webp", "alt": "Apartamento 3, cocina" },
+          { "src": "img/apto3-cocina-2.webp", "alt": "Apartamento 3, cocina equipada" }
+        ]
+      },
+      {
+        "id": "apartamento-4",
+        "nombre": "Apartamento 4",
+        "nombre_consulta": "el Apartamento 4",
+        "capacidad": "Hasta 6 personas",
+        "boton": "Consultar este apartamento",
+        "boton_ficha": "Consultar disponibilidad",
+        "caracteristicas": ["Primer piso, por escalera", "Sommier king size de 1,80 x 1,90 m", "Dos divanes cama de plaza y ½ en el estar", "TV LED de 32” y de 24”"],
+        "descripcion": "Apartamento en el primer piso, por escalera, para seis personas: se alojan cómodos cuatro adultos y dos menores. Deck techado con parrilla y vista a la pileta.",
+        "detalle": [
+          { "titulo": "Dormitorio", "items": ["Sommier king size de 1,80 x 1,90 m", "TV LED de 24”"] },
+          { "titulo": "Estar", "items": ["Dos diván cama (sommiers individuales de plaza y ½) con carrito, recomendados solo para menores", "TV LED de 32” y reproductor de DVD"] },
+          { "titulo": "Equipamiento", "items": ["Vajilla para seis personas", "Calefacción por radiadores eléctricos", "Ventilador de techo en todos los ambientes"] }
+        ],
+        "fotos": [
+          { "src": "img/apto4-deck-pileta.webp", "alt": "Apartamento 4, deck techado con vista a la pileta" },
+          { "src": "img/apto4-deck-parrilla.webp", "alt": "Apartamento 4, deck con parrilla" },
+          { "src": "img/apto4-estar-comedor.webp", "alt": "Apartamento 4, estar y comedor" },
+          { "src": "img/apto4-estar-cocina.webp", "alt": "Apartamento 4, estar, comedor y cocina" },
+          { "src": "img/apto4-divanes.webp", "alt": "Apartamento 4, divanes cama en el estar" },
+          { "src": "img/apto4-divanes-2.webp", "alt": "Apartamento 4, estar con divanes cama" },
+          { "src": "img/apto4-estar.webp", "alt": "Apartamento 4, estar" },
+          { "src": "img/apto4-comedor.webp", "alt": "Apartamento 4, comedor" },
+          { "src": "img/apto4-comedor-2.webp", "alt": "Apartamento 4, comedor y estar" },
+          { "src": "img/apto4-comedor-deck.webp", "alt": "Apartamento 4, comedor y salida al deck" },
+          { "src": "img/apto4-cocina.webp", "alt": "Apartamento 4, cocina" },
+          { "src": "img/apto4-cocina-2.webp", "alt": "Apartamento 4, cocina equipada" },
+          { "src": "img/apto4-dormitorio.webp", "alt": "Apartamento 4, dormitorio con ventanal al bosque" },
+          { "src": "img/apto4-dormitorio-2.webp", "alt": "Apartamento 4, dormitorio con sommier king size" },
+          { "src": "img/apto4-dormitorio-3.webp", "alt": "Apartamento 4, dormitorio" },
+          { "src": "img/apto4-bano.webp", "alt": "Apartamento 4, baño con bañera" }
+        ]
+      }
+    ],
+    "incluye_titulo": "Todos los apartamentos incluyen",
+    "incluye": [
+      "Cocina completa con heladera con freezer, microondas, tostadora y cafetera eléctrica",
+      "Vajilla completa",
+      "Amplio baño con bañera y secador de cabellos",
+      "Amenities en el baño; detergente, repasador, rejilla y esponja en la cocina",
+      "Televisión por cable y reproductor de DVD",
+      "Ventilador de techo en todos los ambientes",
+      "Cortinas black out",
+      "Alarma individual y caja de seguridad para notebook",
+      "Deck individual techado con parrilla y juego de jardín",
+      "Wi-Fi de alta velocidad",
+      "Sillas, reposeras y sombrillas para playa"
+    ]
+  },
+  "servicios": {
+    "titulo": "Todo el confort para sus días de descanso",
+    "items": [
+      { "icono": "piscina", "titulo": "Pileta en el bosque", "texto": "Piscina exterior entre los árboles: un lugar de relax total y disfrute para toda la familia." },
+      { "icono": "parrilla", "titulo": "Deck con parrilla", "texto": "Cada apartamento tiene su deck individual techado, con parrilla y juego de jardín." },
+      { "icono": "wifi", "titulo": "Wi-Fi de alta velocidad", "texto": "En todo el predio. Además, televisión por cable en cada apartamento." },
+      { "icono": "cocina", "titulo": "Cocina completa", "texto": "Vajilla completa, heladera con freezer, microondas, tostadora y cafetera eléctrica." },
+      { "icono": "playa", "titulo": "Equipo de playa", "texto": "Sillas, reposeras y sombrillas para la playa, a 350 m." },
+      { "icono": "bebe", "titulo": "Accesorios para bebé", "texto": "Cuna, sillita de comer y bañadera." },
+      { "icono": "juegos", "titulo": "Juegos en el bosque", "texto": "Los niños disfrutan de los juegos y los grandes de las reposeras y sillones." },
+      { "icono": "seguridad", "titulo": "Seguridad", "texto": "Alarma individual y caja de seguridad para notebook en cada apartamento." },
+      { "icono": "limpieza", "titulo": "Amenities", "texto": "En el baño, y detergente, repasador, rejilla y esponja en la cocina." },
+      { "icono": "cochera", "titulo": "Estacionamiento", "texto": "Descubierto, en el frente del complejo." }
+    ]
+  },
+  "galeria_titulo": "El complejo y su entorno",
+  "galeria": [
+    { "src": "img/pileta.webp", "alt": "Pileta con reposeras entre los pinos", "cap": "La pileta, en el medio del bosque", "tam": "w t", "etiqueta": "La pileta" },
+    { "src": "img/hogar-encendido.webp", "alt": "Estufa hogar encendida", "cap": "Estufa hogar encendida" },
+    { "src": "img/reposeras-agapantos.webp", "alt": "Reposeras junto a los agapantos", "cap": "Reposeras junto a la pileta" },
+    { "src": "img/apartamentos-pinos.webp", "alt": "Los apartamentos entre los pinos", "cap": "Los apartamentos entre los pinos" },
+    { "src": "img/juegos-bosque.webp", "alt": "Hamaca y sillones en el bosque", "cap": "Juegos y sillones en el bosque" },
+    { "src": "img/playa.webp", "alt": "Playa de Mar de las Pampas en verano", "cap": "La playa, a 350 m", "tam": "w", "etiqueta": "La playa" },
+    { "src": "img/parque-sillones.webp", "alt": "Sillones en el parque, con la pileta al fondo", "cap": "El parque" },
+    { "src": "img/fachada-balcones.webp", "alt": "Frente de los apartamentos con sus decks", "cap": "Decks techados de los apartamentos" },
+    { "src": "img/escalera-primer-piso.webp", "alt": "Escalera a los apartamentos del primer piso", "cap": "Escalera al primer piso" },
+    { "src": "img/pasarela.webp", "alt": "Pasarela de madera entre la vegetación", "cap": "Pasarela entre el verde" },
+    { "src": "img/atardecer-playa.webp", "alt": "Atardecer en la playa", "cap": "Atardecer en la playa", "tam": "w", "etiqueta": "Atardecer" },
+    { "src": "img/pileta-desde-arriba.webp", "alt": "La pileta vista desde arriba, entre los pinos", "cap": "La pileta desde los apartamentos" },
+    { "src": "img/exterior-planta-baja.webp", "alt": "Entrada a un apartamento con jardín", "cap": "Jardines del complejo" },
+    { "src": "img/pileta-reposeras.webp", "alt": "Pileta con reposeras", "cap": "Relax en cada rincón del bosque" },
+    { "src": "img/parque-cesped.webp", "alt": "Parque con césped entre los árboles", "cap": "El parque del complejo" }
+  ],
+  "ubicacion": {
+    "titulo": "Yaganes y Querandíes, Mar de las Pampas",
+    "direccion": "Yaganes y Querandíes",
+    "direccion_mapa": "Yaganes y Querandíes, Mar de las Pampas, Buenos Aires, Argentina",
+    "texto": "En una calle sin salida (cul-de-sac) y frente a la Reserva Ecológica de Mar de las Pampas: una zona muy tranquila, pero cerca de todo.",
+    "distancias": [
+      { "valor": "350 m", "texto": "de la playa" },
+      { "valor": "50 m", "texto": "del centro comercial" },
+      { "valor": "700 m²", "texto": "de predio parquizado" },
+      { "valor": "Frente", "texto": "a la Reserva Ecológica" }
+    ]
+  },
+  "contacto": {
+    "whatsapp": "",
+    "telefono": "+542255475970",
+    "telefono_visible": "(2255) 475970",
+    "telefono_etiqueta": "Teléfono en Mar de las Pampas",
+    "email": "reservasabueloberto@gmail.com",
+    "max_personas": 6,
+    "titulo": "Escríbanos y le responderemos a la brevedad",
+    "texto": "Cuéntenos sus fechas y cuántas personas viajan, y le enviamos disponibilidad. También puede llamarnos al (221) 459-6239 o al (221) 459-6220. Los esperamos para disfrutar de la magia de la playa y el bosque.",
+    "aviso_destacado": "Atención directa de sus dueños.",
+    "aviso": "Verónica y Sergio reciben a sus huéspedes desde 2008, rodeados de la paz de “Vivir Sin Prisa”."
+  },
+  "pendientes_con_cliente": [
+    "WhatsApp: la web no publica ningún WhatsApp. Preguntar si (221) 459-6239, (221) 459-6220 u otro número lo tiene; con eso se activan el botón flotante, los botones de consulta y el formulario que arma el mensaje.",
+    "Tarifas: la web no publica precios. Pedir tarifas de temporada 2027 o al menos un \"desde $\".",
+    "Fotos nuevas en alta resolución: las de los apartamentos y la galería son de 800 x 600 px (de 2019-2020).",
+    "Redes: la web enlaza facebook.com/abueloberto e instagram.com/AbueloBerto; la plantilla todavía no muestra redes (sumarlas o confirmar que siguen activas).",
+    "Opiniones de huéspedes (Rama Puga, Ale Orosa, Carmen Urondo) y la historia \"Acerca de nosotros\": la plantilla no tiene sección para testimonios; ver si quieren sumarlos.",
+    "Confirmar en qué planta están los Apartamentos 1 y 2 (la web solo aclara que el 3 y el 4 son en primer piso, por escalera)."
+  ]
+}

@@ -101,3 +101,9 @@ Menú lateral, ficha por alojamiento, Candidatos con avance y próximo paso, Seg
 
 ## [2026-12-05] herramienta | Relevar mide solo; Auditar = revisión con IA de los elegidos
 Marian: el relevamiento termina con la medición sin IA (audit.mjs, estado Medido) y la auditoría con IA corre solo sobre los que elige en Candidatos (estado Auditado). Visor: filtro Sin auditar, botón Auditar con IA, Volver a medir. Agentes auditor y relevador actualizados.
+
+## [2026-12-05] construir | Demo de Médano 29 armada
+`source.json` con las 7 secciones (copia de `extract.mjs` que saltea `wapp.html`, que redirige a WhatsApp y cortaba el recorrido; completado a mano con nota). 32 fotos WebP de 980 px, tono tú cordial (saludo de su WhatsApp), colores del logo, una ficha `#apart` con 20 fotos porque la web no nombra unidades. Sin tarifas ni distancias en la web: van a `pendientes_con_cliente`. `verify.mjs` 0 errores, 1 aviso (Facebook). Revisado en 1280 y 390 con Playwright. Sigue `/verificar medano-29`. Ver [[medano-29]].
+
+## [2026-12-05] construir | Demo de Abuelo Berto armada
+`source.json` de `extract.mjs` más la galería FooGallery (49 fotos con carga diferida), que se bajó a mano y lleva nota. 77 fotos WebP y 4 fichas `#apartamento-N` agrupadas según los carruseles de la web. Tono usted formal-cordial y colores de su web (#47425d, #d65050). La web no publica WhatsApp ni tarifas: van a `pendientes_con_cliente`. Sin WhatsApp, la plantilla no muestra el formulario y los botones verdes llevan a #contacto. `verify.mjs` 0 errores, 0 avisos. Revisado en 1280 y 390 con Playwright. Sigue `/verificar abuelo-berto`. Ver [[abuelo-berto]].
