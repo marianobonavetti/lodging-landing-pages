@@ -47,7 +47,7 @@ export function emails(slug, fila) {
 
 // ---------- Reglas anti-spam (avisos, no bloquean) ----------
 const PALABRAS = ['gratis', 'gratuito', 'gratuita', 'oferta', 'promo', 'promoción', 'descuento', 'oportunidad única', 'urgente', 'ganá', 'gana dinero', 'sin costo', 'imperdible', '100%', 'garantizado', 'click aquí', 'hacé click', 'clic aquí'];
-// Con slug, además cruza lo que el mail dice de su web con source.json y la auditoría (graves: frenan el borrador).
+// Con slug, además cruza lo que el mail dice de su web con source.json y la auditoría (avisos "revisar": se muestran, no frenan el borrador).
 export function revisar({ para, asunto, cuerpo }, demo, slug) {
   const avisos = slug ? revisarAfirmaciones(slug, `${asunto}\n${cuerpo}`) : [], t = `${asunto}\n${cuerpo}`.toLowerCase();
   if (!para) avisos.push({ grave: true, t: 'Falta el email del prospecto: no está en su web ni en candidatos.csv. Conseguilo (Facebook, Google Maps) y escribilo en "Para".' });
@@ -64,7 +64,7 @@ export function revisar({ para, asunto, cuerpo }, demo, slug) {
   if (!/\?/.test(cuerpo.split('\n').filter(l => l.trim()).slice(-6).join(' '))) avisos.push({ t: 'Conviene cerrar con una pregunta simple.' });
   if (/!{2,}|\b[A-ZÁÉÍÓÚÑ]{6,}\b/.test(`${asunto}\n${cuerpo}`)) avisos.push({ t: 'Evitá MAYÚSCULAS y signos de exclamación repetidos.' });
   const palabras = cuerpo.split(/\s+/).filter(Boolean).length;
-  if (palabras > 200) avisos.push({ t: `Es largo (${palabras} palabras): mejor menos de 180.` });
+  if (palabras > 150) avisos.push({ t: `Es largo (${palabras} palabras): mejor menos de 120.` });
   return avisos;
 }
 

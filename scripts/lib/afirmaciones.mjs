@@ -3,6 +3,7 @@
 // y las cruza con lo que hay en su web: source.json (lo que juntó el constructor recorriendo toda la web)
 // y data/auditoria/<slug>.json (lo que midió el auditor, con las páginas que revisó).
 // Regla de Marian (2026-12-04): nunca se afirma que algo falta sin haberlo comprobado. Ante la duda, se saca.
+// Desde 2026-12-05 es un aviso: el visor lo muestra en amarillo y deja crear el borrador igual.
 import { join } from 'node:path';
 import { ROOT, readJSON } from './util.mjs';
 
@@ -61,7 +62,8 @@ export function evidencia(slug) {
   };
 }
 
-// Devuelve [{ grave, t }] con cada afirmación que no está respaldada. grave = frena el borrador / la verificación.
+// Devuelve [{ revisar: true, t }] con cada afirmación que no está respaldada. Son avisos para Marian, no frenan nada
+// (Marian, 2026-12-05: que avise pero deje crear el borrador).
 // valor === undefined → no se pudo comprobar; null → comprobado que falta; string → existe (la afirmación es falsa).
 export function revisarAfirmaciones(slug, texto) {
   const ev = evidencia(slug);
@@ -75,9 +77,9 @@ export function revisarAfirmaciones(slug, texto) {
     // "El WhatsApp está escrito pero no se puede tocar": cierto si hay número pero no link.
     if (a.id === 'whatsapp' && v && !ev.whatsappLink && /boton|tocar|link|enlace|directo|un toque|clic/.test(frase)) v = null;
     if (typeof v === 'string')
-      avisos.push({ grave: true, t: `El mail dice ${a.nombre} y no es cierto: ${v}. Sacalo o corregilo. Frase: ${cita}` });
+      avisos.push({ revisar: true, t: `El mail dice ${a.nombre} y no es cierto: ${v}. Sacalo o corregilo. Frase: ${cita}` });
     else if (v === undefined)
-      avisos.push({ grave: true, t: `El mail dice ${a.nombre}, pero no se pudo comprobar (${ev.hayAuditoria ? 'la auditoría solo miró la portada' : 'no hay auditoría'}). Re-auditá (node scripts/audit.mjs --solo ${slug} --rehacer) o sacalo. Frase: ${cita}` });
+      avisos.push({ revisar: true, t: `El mail dice ${a.nombre}, pero no se pudo comprobar (${ev.hayAuditoria ? 'la auditoría solo miró la portada' : 'no hay auditoría'}). Re-auditá (node scripts/audit.mjs --solo ${slug} --rehacer) o sacalo. Frase: ${cita}` });
   }
   return avisos;
 }

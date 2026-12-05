@@ -22,7 +22,7 @@ Todo en español rioplatense. Cualquier sesión de Claude que trabaje acá lee e
 La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo armada → Verificada → Publicada → Borrador creado → Mail enviado → Respondió / Vendido / Descartado`. Después de publicar, el detalle (fechas de mail y WhatsApp, "Toca WhatsApp") vive en `data/seguimiento.json` y se maneja desde la pestaña Seguimiento del visor ([[whatsapp-seguimiento]]).
 
 ## Reglas que no se rompen
-- **El mail solo dice cosas verídicas de su web.** El auditor recorre la portada y las secciones del menú; nada de "no tiene X" sin evidencia en `data/auditoria/<slug>.json` y `source.json`.
+- **El mail solo dice cosas verídicas de su web.** El auditor recorre la portada y las secciones del menú; nada de "no tiene X" sin evidencia en `data/auditoria/<slug>.json` y `source.json`. El visor lo avisa, no bloquea: Marian decide.
 - **Nunca se inventan datos.** Contactos, precios, m², capacidades, distancias y servicios salen de la web original (`source.json`). Lo que falta va a `pendientes_con_cliente`. `scripts/verify.mjs` lo controla y `deploy.mjs` no publica si hay errores.
 - **Marian elige** qué candidatos se construyen (`seleccionado`), aprueba cada publicación y **cada mail y WhatsApp**. Ningún agente contacta a nadie: el visor solo abre WhatsApp con el mensaje y Marian toca Enviar.
 - Las demos usan el nombre y las fotos reales del alojamiento: se publican solo en Cloudflare Pages con `noindex` y la cinta de "Demo", nunca como artefacto público ni en otro lado.
@@ -34,7 +34,7 @@ La columna `estado` de `candidatos.csv` sigue el recorrido: `Auditado → Demo a
 - `python3 scripts/fotos.py <slug> [--recorte-arriba N --recorte-abajo M]` — limpia y pasa fotos a WebP.
 - `node scripts/build.mjs <slug> [--final]` — `content.json` + `templates/lodging/` → `sites/<slug>/index.html`.
 - `node scripts/verify.mjs <slug>` — web vieja vs landing nueva.
-- `node scripts/verificar-mensajes.mjs <slug>` — el mail y el WhatsApp no dicen nada falso de su web ("no tiene WhatsApp", "sin precios"…). El visor lo corre al terminar Mail y antes de crear el borrador en Gmail.
+- `node scripts/verificar-mensajes.mjs <slug>` — el mail y el WhatsApp no dicen nada falso de su web ("no tiene WhatsApp", "sin precios"…). El visor muestra los avisos en Seguimiento, sin frenar el borrador.
 - `node scripts/deploy.mjs <slug> [--final]` — build + verify + Cloudflare Pages.
 - `npm run preview` — sirve `sites/` en http://localhost:4173.
 - `npm run visor [-- --simular]` — visor del workflow en http://localhost:4321 (código en `visor/`).

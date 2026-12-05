@@ -177,6 +177,7 @@ button.wa-btn { background: #1fa855; border-color: #1fa855; color: #fff; font-we
 .mail-img .vacio { padding: 30px 10px; border: 1px dashed var(--borde); border-radius: 10px; margin: 6px 0; }
 .avisos-mail { margin: 4px 0; padding-left: 18px; color: var(--wait); font-size: 13px; }
 .avisos-mail li.grave { color: var(--err); font-weight: 600; }
+.avisos-mail li.revisar { font-weight: 600; }
 .ok-mail { color: var(--ok); }
 .aviso-mail { background: var(--wait-bg); color: var(--wait); border-radius: 8px; padding: 8px 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .seg .botones a { font-size: 13px; }
